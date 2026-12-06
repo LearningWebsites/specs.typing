@@ -514,34 +514,98 @@
                 </div>
               </div>
 
-              <!-- OPTION 2: Policy-Compliant External Streaming Embeds (Spotify, SoundCloud, Web-Only YouTube Mini-Player) -->
+              <!-- OPTION 2: Spotify Embed + Built-In Radio Browser Live Search -->
               <div id="audio-panel-external" class="hidden flex-col gap-3">
-                <div class="flex items-center gap-1.5">
+                <div class="grid grid-cols-2 gap-1.5">
                   <button id="btn-stream-spotify" onclick="setExternalPlatform('spotify')" type="button"
-                    class="flex-1 py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold">Spotify</button>
-                  <button id="btn-stream-soundcloud" onclick="setExternalPlatform('soundcloud')" type="button"
-                    class="flex-1 py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold">SoundCloud</button>
-                  <button id="btn-stream-youtube" onclick="setExternalPlatform('youtube')" type="button"
-                    class="flex-1 py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold">YouTube (Web)</button>
+                    class="py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold transition-all">Spotify</button>
+                  <button id="btn-stream-radio" onclick="setExternalPlatform('radio')" type="button"
+                    class="py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-[11px] font-semibold transition-all">Radio Browser</button>
                 </div>
 
-                <!-- Paste Stream Link -->
-                <div class="flex items-center gap-1.5 p-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant/25">
-                  <span class="material-symbols-outlined text-[16px] text-outline ml-1">link</span>
-                  <input id="stream-url-field" type="text" placeholder="Paste Spotify, SoundCloud, or YouTube link..."
-                    value="https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS"
-                    class="bg-transparent text-xs text-on-surface w-full focus:outline-none" />
-                  <button onclick="loadExternalStream()" type="button"
-                    class="px-3 py-1 rounded-lg bg-primary text-on-primary text-[11px] font-semibold hover:bg-primary-container shrink-0">
-                    Load
-                  </button>
+                <!-- Sub-panel A: Spotify -->
+                <div id="ext-panel-spotify" class="flex flex-col gap-3">
+                  <div class="flex items-center gap-1.5 p-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant/25">
+                    <span class="material-symbols-outlined text-[16px] text-outline ml-1">link</span>
+                    <input id="stream-url-field" type="text" placeholder="Paste Spotify track, album, or playlist link..."
+                      value="https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS"
+                      onkeydown="if(event.key==='Enter') loadExternalStream()"
+                      class="bg-transparent text-xs text-on-surface w-full focus:outline-none" />
+                    <button onclick="loadExternalStream()" type="button"
+                      class="px-3 py-1 rounded-lg bg-primary text-on-primary text-[11px] font-semibold hover:bg-primary-container shrink-0">
+                      Load
+                    </button>
+                  </div>
+
+                  <div id="embed-player-container" class="w-full rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/20 flex items-center justify-center min-h-[152px]">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8Uebhn9wzrS?utm_source=generator&theme=0"
+                      width="100%" height="152" frameborder="0"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                  </div>
                 </div>
 
-                <!-- Live Embedded Player Container -->
-                <div id="embed-player-container" class="w-full rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/20 flex items-center justify-center min-h-[152px]">
-                  <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8Uebhn9wzrS?utm_source=generator&theme=0"
-                    width="100%" height="152" frameborder="0"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                <!-- Sub-panel B: Radio Browser (In-Page Live Search & Player) -->
+                <div id="ext-panel-radio" class="hidden flex-col gap-2.5">
+                  <audio id="radio-audio-player" preload="none"></audio>
+
+                  <!-- Search Bar -->
+                  <div class="flex items-center gap-1.5 p-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant/25">
+                    <span class="material-symbols-outlined text-[16px] text-outline ml-1">radio</span>
+                    <input id="radio-search-field" type="text" placeholder="Search stations (lofi, piano, classical, jazz...)"
+                      onkeydown="if(event.key==='Enter') searchRadioStations()"
+                      class="bg-transparent text-xs text-on-surface w-full focus:outline-none" />
+                    <button onclick="searchRadioStations()" type="button"
+                      class="px-3 py-1 rounded-lg bg-primary text-on-primary text-[11px] font-semibold hover:bg-primary-container shrink-0">
+                      Search
+                    </button>
+                  </div>
+
+                  <!-- Quick Genre Chips -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="quickSearchRadio('lofi')" type="button"
+                      class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-[10px] font-semibold transition-colors">Lo-Fi</button>
+                    <button onclick="quickSearchRadio('piano')" type="button"
+                      class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-[10px] font-semibold transition-colors">Piano</button>
+                    <button onclick="quickSearchRadio('ambient')" type="button"
+                      class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-[10px] font-semibold transition-colors">Ambient</button>
+                    <button onclick="quickSearchRadio('classical')" type="button"
+                      class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-[10px] font-semibold transition-colors">Classical</button>
+                    <button onclick="quickSearchRadio('jazz')" type="button"
+                      class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-[10px] font-semibold transition-colors">Jazz</button>
+                  </div>
+
+                  <!-- Active Radio Mini-Player Bar -->
+                  <div id="radio-now-playing" class="hidden p-2.5 rounded-xl bg-surface-container-lowest border border-tertiary-container/30 items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <button onclick="toggleRadioPlayback()" type="button" aria-label="Play or pause radio station"
+                        class="w-8 h-8 rounded-full bg-tertiary-container text-on-primary flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity">
+                        <span id="radio-play-icon" class="material-symbols-outlined text-[18px]">pause</span>
+                      </button>
+                      <div class="flex flex-col min-w-0">
+                        <span id="radio-station-title" class="text-xs font-medium text-primary truncate">Station Name</span>
+                        <span id="radio-station-meta" class="font-mono text-[10px] text-outline truncate">Live Radio</span>
+                      </div>
+                    </div>
+                    <button onclick="stopRadioPlayback()" type="button" title="Stop radio"
+                      class="p-1.5 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors shrink-0">
+                      <span class="material-symbols-outlined text-[16px]">stop</span>
+                    </button>
+                  </div>
+
+                  <!-- Station Results List -->
+                  <div id="radio-results-list" class="max-h-44 overflow-y-auto rounded-xl bg-surface-container-lowest border border-outline-variant/20 divide-y divide-outline-variant/15">
+                    <div class="p-4 text-center text-xs text-on-surface-variant">
+                      Search a mood, instrument, or language above — or pick a quick tag — to browse live stations right here.
+                    </div>
+                  </div>
+
+                  <!-- Radio Volume Slider -->
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[16px] text-outline">volume_down</span>
+                    <input type="range" min="0" max="100" value="70" oninput="updateRadioVolume(this.value)"
+                      class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-tertiary-container" />
+                    <span id="radio-volume-indicator" class="font-mono text-[11px] text-outline w-9 text-right">70%</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -860,6 +924,12 @@
         }
       };
 
+      const RADIO_MIRRORS = [
+        "https://de1.api.radio-browser.info",
+        "https://de2.api.radio-browser.info",
+        "https://fi1.api.radio-browser.info"
+      ];
+
       // 2. CENTRALIZED APPLICATION STATE
       const state = {
         title: SAMPLE_PASSAGES.poe.title,
@@ -889,7 +959,10 @@
         hasCustomAudio: false,
         ambientCtx: null,
         ambientGain: null,
-        platform: "spotify"
+        platform: "spotify",
+        radioResults: [],
+        activeRadioIdx: -1,
+        radioPlaying: false
       };
 
       // 3. GRAPHEME SEGMENTER (Handles English, Hindi matras & Bengali conjuncts accurately)
@@ -1200,6 +1273,7 @@
         state.showWpm = !state.showWpm;
         const wpmBox = document.getElementById("hud-wpm-box");
         wpmBox.classList.toggle("hidden", !state.showWpm);
+        wpmBox.classList.toggle("flex", state.showWpm);
         showToast(state.showWpm ? "WPM readout shown" : "WPM readout hidden");
       };
 
@@ -1337,7 +1411,7 @@
         applyCanvasAppearance();
       };
 
-      // 10. AUDIO ENGINE (Local Loop + Built-In Ambient Rain + Policy-Safe Embeds)
+      // 10. AUDIO ENGINE (Local Loop + Built-In Ambient Rain + Spotify + Radio Browser)
       function startBuiltInRain() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1388,8 +1462,9 @@
         body.classList.toggle("opacity-40", !enabled);
         body.classList.toggle("pointer-events-none", !enabled);
 
-        if (!enabled && state.audioPlaying) {
-          window.toggleAudioPlayback();
+        if (!enabled) {
+          if (state.audioPlaying) window.toggleAudioPlayback();
+          if (state.radioPlaying) window.stopRadioPlayback();
         }
       };
 
@@ -1401,6 +1476,7 @@
 
         state.audioPlaying = !state.audioPlaying;
         if (state.audioPlaying) {
+          if (state.radioPlaying) window.stopRadioPlayback();
           if (state.hasCustomAudio) {
             player.play().catch(() => {});
           } else {
@@ -1449,11 +1525,14 @@
 
         if (tab === "local") {
           localPanel.classList.remove("hidden");
+          localPanel.classList.add("flex");
           extPanel.classList.add("hidden");
+          extPanel.classList.remove("flex");
           tabLocal.className = "py-1.5 rounded-lg bg-surface-container-high text-primary text-xs font-medium transition-all";
           tabExt.className = "py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all";
         } else {
           localPanel.classList.add("hidden");
+          localPanel.classList.remove("flex");
           extPanel.classList.remove("hidden");
           extPanel.classList.add("flex");
           tabExt.className = "py-1.5 rounded-lg bg-surface-container-high text-primary text-xs font-medium transition-all";
@@ -1461,60 +1540,227 @@
         }
       };
 
-      // Android Standalone / TWA Safeguard: Hide YouTube tab when installed as an app
-      function applyPlayStorePolicyGuard() {
-        const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-        const isAndroidWebView = /Android/.test(navigator.userAgent) && /; wv\)/.test(navigator.userAgent);
-        if (isStandalone || isAndroidWebView) {
-          const ytBtn = document.getElementById("btn-stream-youtube");
-          if (ytBtn) ytBtn.classList.add("hidden");
-        }
-      }
-
       window.setExternalPlatform = function (plat) {
         state.platform = plat;
-        ["spotify", "soundcloud", "youtube"].forEach(p => {
-          const btn = document.getElementById("btn-stream-" + p);
-          if (btn) {
-            btn.className = p === plat
-              ? "flex-1 py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold"
-              : "flex-1 py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold";
-          }
-        });
-        const input = document.getElementById("stream-url-field");
-        if (plat === "spotify") input.value = "https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS";
-        if (plat === "soundcloud") input.value = "https://soundcloud.com/chillhopdotcom/sets/lofi-beats";
-        if (plat === "youtube") input.value = "https://www.youtube.com/watch?v=jfKfPfyJRdk";
-        window.loadExternalStream();
+        const spotifyBtn = document.getElementById("btn-stream-spotify");
+        const radioBtn = document.getElementById("btn-stream-radio");
+        const spotifyPanel = document.getElementById("ext-panel-spotify");
+        const radioPanel = document.getElementById("ext-panel-radio");
+
+        if (plat === "spotify") {
+          spotifyBtn.className = "py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold transition-all";
+          radioBtn.className = "py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-[11px] font-semibold transition-all";
+          spotifyPanel.classList.remove("hidden");
+          spotifyPanel.classList.add("flex");
+          radioPanel.classList.add("hidden");
+          radioPanel.classList.remove("flex");
+        } else {
+          radioBtn.className = "py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold transition-all";
+          spotifyBtn.className = "py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-[11px] font-semibold transition-all";
+          radioPanel.classList.remove("hidden");
+          radioPanel.classList.add("flex");
+          spotifyPanel.classList.add("hidden");
+          spotifyPanel.classList.remove("flex");
+        }
       };
 
       window.loadExternalStream = function () {
         const rawUrl = document.getElementById("stream-url-field").value.trim();
         const container = document.getElementById("embed-player-container");
-        if (!rawUrl) return;
+        if (!rawUrl) {
+          showToast("Paste a Spotify link first");
+          return;
+        }
 
-        // Spotify Embed
-        const spotifyMatch = rawUrl.match(/open\.spotify\.com\/(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
+        const spotifyMatch = rawUrl.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
         if (spotifyMatch) {
           container.innerHTML = `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/${spotifyMatch[1]}/${spotifyMatch[2]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+          showToast("Spotify player updated");
           return;
         }
 
-        // SoundCloud Embed
-        if (rawUrl.includes("soundcloud.com/")) {
-          const scSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(rawUrl)}&color=%23ffb59a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
-          container.innerHTML = `<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="${scSrc}"></iframe>`;
+        showToast("Please paste a valid Spotify track, album, or playlist link");
+      };
+
+      // RADIO BROWSER ENGINE (Live Search & HTTPS Stream Player)
+      async function fetchFromRadioMirrors(path) {
+        for (const base of RADIO_MIRRORS) {
+          try {
+            const res = await fetch(`${base}${path}`);
+            if (res.ok) return await res.json();
+          } catch (err) {
+            // Try next mirror
+          }
+        }
+        throw new Error("Radio directory temporarily unreachable");
+      }
+
+      window.quickSearchRadio = function (tag) {
+        const field = document.getElementById("radio-search-field");
+        if (field) field.value = tag;
+        window.searchRadioStations(tag);
+      };
+
+      window.searchRadioStations = async function (overrideQuery) {
+        const field = document.getElementById("radio-search-field");
+        const listEl = document.getElementById("radio-results-list");
+        const query = (typeof overrideQuery === "string" ? overrideQuery : field.value).trim();
+
+        if (!query) {
+          showToast("Type a mood, genre, or station name to search");
           return;
         }
 
-        // Visible YouTube Mini-Player (Minimum 280x200px for YouTube embed policy compliance)
-        const ytMatch = rawUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-        if (ytMatch) {
-          container.innerHTML = `<div class="p-2 flex justify-center w-full"><iframe width="280" height="200" src="https://www.youtube-nocookie.com/embed/${ytMatch[1]}" title="YouTube player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" class="rounded-lg"></iframe></div>`;
-          return;
-        }
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-outline">Searching live stations for "${escapeHtml(query)}"...</div>`;
 
-        showToast("Please paste a valid Spotify, SoundCloud, or YouTube URL");
+        try {
+          const encoded = encodeURIComponent(query);
+          const [byTag, byName] = await Promise.allSettled([
+            fetchFromRadioMirrors(`/json/stations/search?tag=${encoded}&hidebroken=true&order=clickcount&reverse=true&limit=20`),
+            fetchFromRadioMirrors(`/json/stations/search?name=${encoded}&hidebroken=true&order=clickcount&reverse=true&limit=20`)
+          ]);
+
+          const combined = [
+            ...(byTag.status === "fulfilled" && Array.isArray(byTag.value) ? byTag.value : []),
+            ...(byName.status === "fulfilled" && Array.isArray(byName.value) ? byName.value : [])
+          ];
+
+          const seen = new Set();
+          const filtered = [];
+
+          for (const st of combined) {
+            const url = (st.url_resolved || st.url || "").trim();
+            const lowerUrl = url.toLowerCase();
+            if (!url.startsWith("https://")) continue;
+            if (lowerUrl.endsWith(".m3u8") || lowerUrl.endsWith(".pls") || lowerUrl.endsWith(".m3u")) continue;
+            if (seen.has(st.stationuuid || url)) continue;
+            seen.add(st.stationuuid || url);
+
+            filtered.push({
+              name: (st.name || "Untitled Station").trim(),
+              url,
+              country: (st.countrycode || st.country || "").trim(),
+              bitrate: st.bitrate || 0,
+              codec: (st.codec || "").trim(),
+              tags: (st.tags || "").split(",").filter(Boolean).slice(0, 2).join(" • ")
+            });
+            if (filtered.length >= 12) break;
+          }
+
+          state.radioResults = filtered;
+          state.activeRadioIdx = -1;
+
+          if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="p-4 text-center text-xs text-on-surface-variant">No playable HTTPS stations found for "${escapeHtml(query)}". Try another word like lofi, piano, jazz, or classical.</div>`;
+            return;
+          }
+
+          renderRadioResults();
+        } catch (err) {
+          listEl.innerHTML = `<div class="p-4 text-center text-xs text-error">Could not reach Radio Browser right now. Please try again in a moment.</div>`;
+        }
+      };
+
+      function renderRadioResults() {
+        const listEl = document.getElementById("radio-results-list");
+        if (!listEl) return;
+
+        listEl.innerHTML = state.radioResults.map((st, idx) => {
+          const isCurrent = idx === state.activeRadioIdx && state.radioPlaying;
+          const metaParts = [st.country, st.tags, st.bitrate ? `${st.bitrate} kbps` : ""].filter(Boolean);
+          return `<button onclick="playRadioStation(${idx})" type="button"
+            class="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-surface-container transition-colors ${isCurrent ? "bg-surface-container-high/70" : ""}">
+            <div class="flex flex-col min-w-0">
+              <span class="text-xs font-medium ${isCurrent ? "text-tertiary-container" : "text-on-surface"} truncate">${escapeHtml(st.name)}</span>
+              <span class="font-mono text-[10px] text-outline truncate">${escapeHtml(metaParts.join(" • ") || "Live Stream")}</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] ${isCurrent ? "text-tertiary-container" : "text-outline"} shrink-0">${isCurrent ? "graphic_eq" : "play_circle"}</span>
+          </button>`;
+        }).join("");
+      }
+
+      window.playRadioStation = function (idx) {
+        const station = state.radioResults[idx];
+        const radioPlayer = document.getElementById("radio-audio-player");
+        if (!station || !radioPlayer) return;
+
+        if (state.audioPlaying) window.toggleAudioPlayback();
+
+        state.activeRadioIdx = idx;
+        state.radioPlaying = true;
+
+        const bar = document.getElementById("radio-now-playing");
+        bar.classList.remove("hidden");
+        bar.classList.add("flex");
+        document.getElementById("radio-station-title").textContent = station.name;
+        document.getElementById("radio-station-meta").textContent = "Connecting...";
+        document.getElementById("radio-play-icon").textContent = "pause";
+
+        const volSlider = document.getElementById("radio-volume-indicator");
+        const volVal = volSlider ? parseInt(volSlider.textContent, 10) || 70 : 70;
+        radioPlayer.volume = volVal / 100;
+        radioPlayer.src = station.url;
+
+        radioPlayer.play().then(() => {
+          if (state.activeRadioIdx !== idx) return;
+          document.getElementById("radio-station-meta").textContent =
+            [station.country, station.bitrate ? `${station.bitrate} kbps` : "Live"].filter(Boolean).join(" • ");
+          renderRadioResults();
+        }).catch((err) => {
+          if (err && err.name === "AbortError") return;
+          if (state.activeRadioIdx !== idx) return;
+          state.radioPlaying = false;
+          document.getElementById("radio-play-icon").textContent = "play_arrow";
+          document.getElementById("radio-station-meta").textContent = "Stream unavailable — try another";
+          showToast("That station is offline — try another one");
+          renderRadioResults();
+        });
+      };
+
+      window.toggleRadioPlayback = function () {
+        const radioPlayer = document.getElementById("radio-audio-player");
+        if (!radioPlayer || !radioPlayer.src) return;
+
+        if (state.radioPlaying) {
+          radioPlayer.pause();
+          state.radioPlaying = false;
+          document.getElementById("radio-play-icon").textContent = "play_arrow";
+          document.getElementById("radio-station-meta").textContent = "Paused";
+        } else {
+          if (state.audioPlaying) window.toggleAudioPlayback();
+          radioPlayer.play().then(() => {
+            state.radioPlaying = true;
+            document.getElementById("radio-play-icon").textContent = "pause";
+            document.getElementById("radio-station-meta").textContent = "Live";
+            renderRadioResults();
+          }).catch(() => {
+            showToast("Could not resume stream — pick a station");
+          });
+        }
+        renderRadioResults();
+      };
+
+      window.stopRadioPlayback = function () {
+        const radioPlayer = document.getElementById("radio-audio-player");
+        if (radioPlayer) {
+          radioPlayer.pause();
+          radioPlayer.removeAttribute("src");
+          radioPlayer.load();
+        }
+        state.radioPlaying = false;
+        state.activeRadioIdx = -1;
+        const bar = document.getElementById("radio-now-playing");
+        if (bar) {
+          bar.classList.add("hidden");
+          bar.classList.remove("flex");
+        }
+        if (state.radioResults.length > 0) renderRadioResults();
+      };
+
+      window.updateRadioVolume = function (val) {
+        document.getElementById("radio-volume-indicator").textContent = `${val}%`;
+        const radioPlayer = document.getElementById("radio-audio-player");
+        if (radioPlayer) radioPlayer.volume = val / 100;
       };
 
       // 11. REAL FILE INGESTION (.txt, .docx, .pdf)
@@ -1679,7 +1925,6 @@
       };
 
       // Boot Application
-      applyPlayStorePolicyGuard();
       applyCanvasAppearance();
       loadPassage(SAMPLE_PASSAGES.poe.text, SAMPLE_PASSAGES.poe.title, "en");
     })();
