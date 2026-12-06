@@ -159,7 +159,7 @@
           <button onclick="openCommentsModal()" type="button"
             class="nav-item w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
             <span class="material-symbols-outlined text-[18px]">forum</span>
-            <span>Guestbook</span>
+            <span>Comments</span>
           </button>
         </nav>
       </div>
@@ -896,7 +896,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: NO-LOGIN GUESTBOOK / COMMENTS -->
+  <!-- MODAL 3: NO-LOGIN COMMENTS -->
   <div id="comments-modal" onclick="if(event.target === this) closeCommentsModal()"
     class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="w-full max-w-xl max-h-[85vh] bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
@@ -904,7 +904,7 @@
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-[22px] text-tertiary-container">forum</span>
           <div>
-            <h3 class="font-display text-lg text-primary font-semibold leading-tight">Visitor Guestbook</h3>
+            <h3 class="font-display text-lg text-primary font-semibold leading-tight">Comments</h3>
             <span class="text-[11px] text-outline">No login needed • Comments appear after review</span>
           </div>
         </div>
@@ -917,7 +917,7 @@
       <form id="guestbook-form" onsubmit="submitGuestbookComment(event)" class="flex flex-col gap-2.5">
         <input id="gb-name" type="text" maxlength="60" placeholder="Your name (optional — defaults to Anonymous)"
           class="w-full px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface focus:outline-none focus:border-tertiary-container" />
-        <textarea id="gb-message" rows="3" maxlength="500" required placeholder="Leave a note, suggestion, or thought..."
+        <textarea id="gb-message" rows="3" maxlength="500" required placeholder="Leave a comment, suggestion, or thought..."
           class="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface focus:outline-none focus:border-tertiary-container resize-none"></textarea>
         <!-- Hidden spam-bot honeypot -->
         <input id="gb-website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
@@ -932,9 +932,9 @@
 
       <!-- Approved Comments Feed -->
       <div class="flex flex-col gap-1.5 min-h-0">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Recent Notes</span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Recent Comments</span>
         <div id="gb-comments-list" class="max-h-56 overflow-y-auto rounded-xl bg-surface-container-lowest border border-outline-variant/20 divide-y divide-outline-variant/15">
-          <div class="p-4 text-center text-xs text-outline">Loading notes...</div>
+          <div class="p-4 text-center text-xs text-outline">Loading comments...</div>
         </div>
       </div>
     </div>
@@ -1973,7 +1973,7 @@
         window.toggleMobileSidebar(false);
       };
 
-      // 14. GUESTBOOK / COMMENTS (Google Sheets + Apps Script)
+      // 14. COMMENTS (Google Sheets + Apps Script)
       const COMMENTS_API_URL = "https://script.google.com/macros/s/AKfycbwKaUVMHZwYCx-LtMY_kLz3g0xCAqAby9N2lTMtTra5qtHBVOYZxcELgv19rNsiP-Yq4A/exec";
 
       window.openCommentsModal = function () {
@@ -1992,7 +1992,7 @@
 
       async function loadGuestbookComments() {
         const listEl = document.getElementById("gb-comments-list");
-        listEl.innerHTML = `<div class="p-4 text-center text-xs text-outline">Loading notes...</div>`;
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-outline">Loading comments...</div>`;
         try {
           const res = await fetch(COMMENTS_API_URL, { redirect: "follow" });
           if (!res.ok) throw new Error("HTTP " + res.status);
@@ -2001,7 +2001,7 @@
           const items = Array.isArray(data.comments) ? data.comments : [];
 
           if (items.length === 0) {
-            listEl.innerHTML = `<div class="p-4 text-center text-xs text-on-surface-variant">No notes yet. Be the first to leave a message.</div>`;
+            listEl.innerHTML = `<div class="p-4 text-center text-xs text-on-surface-variant">No comments yet. Be the first to leave a message.</div>`;
             return;
           }
 
@@ -2015,7 +2015,7 @@
             </div>
           `).join("");
         } catch (err) {
-          listEl.innerHTML = `<div class="p-4 text-center text-xs text-error">Could not load notes right now.</div>`;
+          listEl.innerHTML = `<div class="p-4 text-center text-xs text-error">Could not load comments right now.</div>`;
         }
       }
 
