@@ -1,4 +1,4 @@
-const CACHE_NAME = 'typers-world-v2';
+const CACHE_NAME = 'specs-typing-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
