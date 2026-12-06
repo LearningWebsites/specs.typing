@@ -1,7 +1,7 @@
 {
-  "name": "Typers' World",
-  "short_name": "TypersWorld",
-  "description": "Progressive reveal typing studio and creator recording workspace.",
+  "name": "Specs.typing",
+  "short_name": "Specs.typing",
+  "description": "A calm, readymade big-font typing website built for spectacle wearers.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
