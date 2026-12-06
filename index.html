@@ -156,6 +156,11 @@
             <span class="material-symbols-outlined text-[18px]">aspect_ratio</span>
             <span>Recording Frames</span>
           </a>
+          <button onclick="openCommentsModal()" type="button"
+            class="nav-item w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[18px]">forum</span>
+            <span>Guestbook</span>
+          </button>
         </nav>
       </div>
 
@@ -887,6 +892,50 @@
           <span class="material-symbols-outlined text-[16px]">replay</span>
           <span>Type Again</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: NO-LOGIN GUESTBOOK / COMMENTS -->
+  <div id="comments-modal" onclick="if(event.target === this) closeCommentsModal()"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-xl max-h-[85vh] bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[22px] text-tertiary-container">forum</span>
+          <div>
+            <h3 class="font-display text-lg text-primary font-semibold leading-tight">Visitor Guestbook</h3>
+            <span class="text-[11px] text-outline">No login needed • Comments appear after review</span>
+          </div>
+        </div>
+        <button onclick="closeCommentsModal()" type="button" class="p-1.5 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Comment Form -->
+      <form id="guestbook-form" onsubmit="submitGuestbookComment(event)" class="flex flex-col gap-2.5">
+        <input id="gb-name" type="text" maxlength="60" placeholder="Your name (optional — defaults to Anonymous)"
+          class="w-full px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface focus:outline-none focus:border-tertiary-container" />
+        <textarea id="gb-message" rows="3" maxlength="500" required placeholder="Leave a note, suggestion, or thought..."
+          class="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface focus:outline-none focus:border-tertiary-container resize-none"></textarea>
+        <!-- Hidden spam-bot honeypot -->
+        <input id="gb-website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <div class="flex items-center justify-between gap-2">
+          <span id="gb-status" class="text-[11px] text-outline"></span>
+          <button id="gb-submit-btn" type="submit"
+            class="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors shrink-0">
+            Post Comment
+          </button>
+        </div>
+      </form>
+
+      <!-- Approved Comments Feed -->
+      <div class="flex flex-col gap-1.5 min-h-0">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Recent Notes</span>
+        <div id="gb-comments-list" class="max-h-56 overflow-y-auto rounded-xl bg-surface-container-lowest border border-outline-variant/20 divide-y divide-outline-variant/15">
+          <div class="p-4 text-center text-xs text-outline">Loading notes...</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1922,6 +1971,95 @@
             : "nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors";
         });
         window.toggleMobileSidebar(false);
+      };
+
+      // 14. GUESTBOOK / COMMENTS (Google Sheets + Apps Script)
+      const COMMENTS_API_URL = "https://script.google.com/macros/s/AKfycbwKaUVMHZwYCx-LtMY_kLz3g0xCAqAby9N2lTMtTra5qtHBVOYZxcELgv19rNsiP-Yq4A/exec";
+
+      window.openCommentsModal = function () {
+        const m = document.getElementById("comments-modal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+        window.toggleMobileSidebar(false);
+        loadGuestbookComments();
+      };
+
+      window.closeCommentsModal = function () {
+        const m = document.getElementById("comments-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+
+      async function loadGuestbookComments() {
+        const listEl = document.getElementById("gb-comments-list");
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-outline">Loading notes...</div>`;
+        try {
+          const res = await fetch(COMMENTS_API_URL, { redirect: "follow" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || "Failed to load");
+          const items = Array.isArray(data.comments) ? data.comments : [];
+
+          if (items.length === 0) {
+            listEl.innerHTML = `<div class="p-4 text-center text-xs text-on-surface-variant">No notes yet. Be the first to leave a message.</div>`;
+            return;
+          }
+
+          listEl.innerHTML = items.map(item => `
+            <div class="p-3 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-primary truncate">${escapeHtml(item.name || "Anonymous")}</span>
+                <span class="font-mono text-[10px] text-outline shrink-0">${escapeHtml(item.date || "")}</span>
+              </div>
+              <p class="text-xs text-on-surface-variant leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.message || "")}</p>
+            </div>
+          `).join("");
+        } catch (err) {
+          listEl.innerHTML = `<div class="p-4 text-center text-xs text-error">Could not load notes right now.</div>`;
+        }
+      }
+
+      window.submitGuestbookComment = async function (e) {
+        e.preventDefault();
+        const nameInput = document.getElementById("gb-name");
+        const msgInput = document.getElementById("gb-message");
+        const trapInput = document.getElementById("gb-website");
+        const statusEl = document.getElementById("gb-status");
+        const btn = document.getElementById("gb-submit-btn");
+
+        const message = msgInput.value.trim();
+        if (!message) return;
+
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+        statusEl.textContent = "";
+
+        try {
+          const res = await fetch(COMMENTS_API_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              name: nameInput.value.trim() || "Anonymous",
+              message,
+              website: trapInput.value
+            })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || "Submission failed");
+
+          nameInput.value = "";
+          msgInput.value = "";
+          statusEl.textContent = "Sent! It will appear once approved.";
+          showToast("Comment submitted for review");
+        } catch (err) {
+          statusEl.textContent = "Could not send right now. Please try again.";
+          showToast("Failed to post comment");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Post Comment";
+        }
       };
 
       // Boot Application
