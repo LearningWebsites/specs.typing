@@ -1,4 +1,4 @@
-const CACHE_NAME = 'typers-world-v1';
+const CACHE_NAME = 'typers-world-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -29,18 +29,17 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch: use network first so edits appear immediately, fall back to cache offline
+// Fetch: handle only same-origin files (network first, offline cache fallback)
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        if (
-          networkResponse &&
-          networkResponse.ok &&
-          event.request.url.startsWith(self.location.origin)
-        ) {
+        if (networkResponse && networkResponse.ok) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, responseClone);
