@@ -111,7 +111,7 @@
 
   <style>
     /* =========================================================================
-       COHESIVE FULL-PAGE THEMES (Dark Default | Light Cream | Matte Slate)
+       COHESIVE FULL-PAGE THEMES (Dark | Light | Pastel Matte 12-Swatch)
        ========================================================================= */
     :root, [data-theme="dark"] {
       --surface: #10141a;
@@ -134,52 +134,76 @@
       --error: #ffb4ab;
       --canvas-bg: #0a0e14;
       --canvas-ink: #ffffff;
+      --input-bg: #131820;
+      --input-text: #f3f5f8;
+      --input-placeholder: #8e95a3;
+      --input-border: rgba(149, 144, 134, 0.35);
     }
 
     [data-theme="light"] {
-      --surface: #efe7d6;
-      --surface-lowest: #f7f1e3;
-      --surface-low: #e8dec9;
-      --surface-mid: #dfd4bc;
-      --surface-high: #d5c8ae;
-      --surface-highest: #c9baa0;
+      --surface: #f2efe9;
+      --surface-lowest: #f8f6f2;
+      --surface-low: #ebe7df;
+      --surface-mid: #e3ded4;
+      --surface-high: #d8d2c6;
+      --surface-highest: #ccc5b8;
       --primary: #1f1b16;
-      --on-primary: #f7f1e3;
+      --on-primary: #f8f6f2;
       --secondary: #9a4728;
-      --secondary-container: #e6cbc0;
+      --secondary-container: #e8cfc5;
       --on-secondary-container: #5c240f;
       --tertiary: #197859;
       --tertiary-dim: #146349;
-      --on-surface: #2d261e;
-      --on-surface-variant: #4f463b;
-      --outline: #706558;
-      --outline-variant: #bfb39c;
+      --on-surface: #26211b;
+      --on-surface-variant: #4b4339;
+      --outline: #6c6256;
+      --outline-variant: #c4bcae;
       --error: #b3261e;
-      --canvas-bg: #f7f1e3;
+      --canvas-bg: #f8f6f2;
       --canvas-ink: #1f1b16;
+      --input-bg: #ffffff;
+      --input-text: #1f1b16;
+      --input-placeholder: #787065;
+      --input-border: rgba(108, 98, 86, 0.35);
     }
 
-    [data-theme="matte"] {
-      --surface: #1c1f26;
-      --surface-lowest: #22262f;
-      --surface-low: #262a34;
-      --surface-mid: #2c313d;
-      --surface-high: #343a48;
-      --surface-highest: #3e4556;
-      --primary: #e6e1d3;
-      --on-primary: #1c1f26;
-      --secondary: #d9a78b;
-      --secondary-container: #4f382d;
-      --on-secondary-container: #f0c9b4;
-      --tertiary: #7cc9ab;
-      --tertiary-dim: #64b394;
-      --on-surface: #dcd7c9;
-      --on-surface-variant: #b8b2a5;
-      --outline: #8f8a7f;
-      --outline-variant: #434a59;
-      --error: #e08282;
-      --canvas-bg: #22262f;
-      --canvas-ink: #e6e1d3;
+    [data-theme="pastel"] {
+      --surface: #f5eee1;
+      --surface-lowest: #fbf7ef;
+      --surface-low: #ede4d4;
+      --surface-mid: #e5dac7;
+      --surface-high: #dbceb8;
+      --surface-highest: #cfc0a7;
+      --primary: #221e18;
+      --on-primary: #fbf7ef;
+      --secondary: #8c4a32;
+      --secondary-container: #e6d1c6;
+      --on-secondary-container: #4f2314;
+      --tertiary: #1f6e56;
+      --tertiary-dim: #185c47;
+      --on-surface: #28231c;
+      --on-surface-variant: #4f473d;
+      --outline: #6b6155;
+      --outline-variant: rgba(65, 55, 45, 0.24);
+      --error: #b3261e;
+      --canvas-bg: #fbf7ef;
+      --canvas-ink: #221e18;
+      --input-bg: #fbf7ef;
+      --input-text: #221e18;
+      --input-placeholder: #73695d;
+      --input-border: rgba(65, 55, 45, 0.3);
+    }
+
+    /* Guaranteed high-contrast theme-aware inputs & textareas */
+    .theme-input {
+      background-color: var(--input-bg) !important;
+      color: var(--input-text) !important;
+      border-color: var(--input-border) !important;
+      caret-color: var(--secondary);
+    }
+    .theme-input::placeholder {
+      color: var(--input-placeholder) !important;
+      opacity: 1;
     }
 
     html, body {
@@ -336,16 +360,16 @@
           <span class="text-[10px] opacity-70">Original</span>
         </button>
         <button onclick="chooseFirstVisitTheme('light')" type="button"
-          class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#f7f1e3] text-[#1f1b16] border border-[#bfb39c] hover:border-[#9a4728] transition-all">
+          class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#f8f6f2] text-[#1f1b16] border border-[#c4bcae] hover:border-[#9a4728] transition-all">
           <span class="material-symbols-outlined text-[22px] text-[#9a4728]">light_mode</span>
           <span class="text-xs font-semibold">Light</span>
-          <span class="text-[10px] opacity-75">Warm Cream</span>
+          <span class="text-[10px] opacity-75">Bright Ivory</span>
         </button>
-        <button onclick="chooseFirstVisitTheme('matte')" type="button"
-          class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#22262f] text-[#e6e1d3] border border-[#434a59] hover:border-[#7cc9ab] transition-all">
-          <span class="material-symbols-outlined text-[22px] text-[#7cc9ab]">contrast</span>
-          <span class="text-xs font-semibold">Matte</span>
-          <span class="text-[10px] opacity-75">Low Glare</span>
+        <button onclick="chooseFirstVisitTheme('pastel')" type="button"
+          class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#f5eee1] text-[#221e18] border border-[#cfc0a7] hover:border-[#1f6e56] transition-all">
+          <span class="material-symbols-outlined text-[22px] text-[#1f6e56]">palette</span>
+          <span class="text-xs font-semibold">Pastel Matte</span>
+          <span class="text-[10px] opacity-75">12 Soft Colors</span>
         </button>
       </div>
     </div>
@@ -354,7 +378,7 @@
   <!-- TOP FIXED HEADER -->
   <header id="app-header"
     class="sticky top-0 z-40 h-16 bg-surface/92 backdrop-blur-xl border-b border-outline-variant/20 px-3 sm:px-5 lg:px-7 flex items-center justify-between gap-2">
-    <!-- Left: Brand + Instant Dark | Light | Matte Toggle -->
+    <!-- Left: Brand + Instant Dark | Light | Pastel Matte Toggle -->
     <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
       <div class="flex items-center gap-2 shrink-0">
         <img src="./icon-192.png" alt="Specs.typing" onerror="this.style.display='none'"
@@ -362,14 +386,14 @@
         <span class="font-display text-sm sm:text-base font-semibold tracking-wide text-primary">Specs.typing</span>
       </div>
 
-      <!-- Instant Dark | Light | Matte Switch -->
+      <!-- Instant Dark | Light | Pastel Matte Switch -->
       <div class="inline-flex p-0.5 rounded-full bg-surface-container-lowest border border-outline-variant/25 shrink-0" role="group" aria-label="Surface theme">
         <button id="theme-btn-dark" onclick="setPageTheme('dark')" type="button"
           class="px-2.5 py-1 rounded-full bg-surface-container-highest text-primary text-[11px] font-semibold transition-all">Dark</button>
         <button id="theme-btn-light" onclick="setPageTheme('light')" type="button"
           class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold transition-all">Light</button>
-        <button id="theme-btn-matte" onclick="setPageTheme('matte')" type="button"
-          class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold transition-all">Matte</button>
+        <button id="theme-btn-pastel" onclick="setPageTheme('pastel')" type="button"
+          class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold transition-all">Pastel Matte</button>
       </div>
     </div>
 
@@ -412,6 +436,18 @@
       </button>
     </div>
   </header>
+
+  <!-- PASTEL MATTE 12-SWATCH BAR (Appears cleanly when Pastel Matte is selected) -->
+  <div id="pastel-swatch-bar" class="hidden w-full bg-surface-container-low/90 border-b border-outline-variant/20 px-3 sm:px-5 lg:px-8 py-2">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[16px] text-secondary">palette</span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Pastel Matte:</span>
+        <span id="active-pastel-name" class="text-xs font-semibold text-primary">Warm Cream</span>
+      </div>
+      <div id="header-pastel-swatches" class="flex items-center gap-1.5 flex-wrap"></div>
+    </div>
+  </div>
 
   <!-- MAIN WORKSPACE -->
   <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-5 flex flex-col gap-4">
@@ -664,12 +700,19 @@
           <div id="stu-normal-qbox" class="rounded-xl bg-surface-container/75 border border-outline-variant/25 p-3.5">
             <div id="student-q-edit" class="flex flex-col gap-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Question / Topic</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Question / Topic</span>
+                  <button onclick="toggleStudentInfo('normal')" type="button" aria-label="How to use Study Mode" title="How to use Study Mode"
+                    class="w-5 h-5 rounded-full bg-surface-container-high hover:bg-secondary hover:text-on-secondary text-primary text-[11px] font-bold flex items-center justify-center transition-colors">i</button>
+                </div>
                 <button onclick="pinStudentQuestion()" type="button"
                   class="px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors">Pin Question</button>
               </div>
+              <div id="stu-normal-info" class="hidden p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface-variant leading-relaxed">
+                Type or paste your question below and click <strong>Pin Question</strong> to keep it visible while you write. Choose a timer below — it starts automatically on your first keystroke.
+              </div>
               <textarea id="student-q-input" rows="2" placeholder="Paste or type your question here, then click Pin Question..."
-                class="w-full p-2.5 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/25 text-sm text-primary placeholder:text-outline focus:outline-none resize-y"></textarea>
+                class="theme-input w-full p-2.5 rounded-lg border text-sm focus:outline-none resize-y"></textarea>
             </div>
             <div id="student-q-pinned" class="hidden items-start justify-between gap-3">
               <div class="flex-1 min-w-0">
@@ -681,36 +724,64 @@
             </div>
           </div>
 
-          <!-- Exam Active Question Display -->
-          <div id="stu-exam-qbox" class="hidden rounded-xl bg-surface-container/75 border border-outline-variant/25 p-3.5">
-            <span id="stu-exam-qnum" class="text-[10px] font-semibold uppercase tracking-wider text-secondary block mb-1">Question 1</span>
-            <p id="stu-exam-qtext" class="text-primary font-medium leading-relaxed break-words text-sm"></p>
+          <!-- Exam Active Question Editable Box + (i) How-To Guide -->
+          <div id="stu-exam-qbox" class="hidden rounded-xl bg-surface-container/75 border border-outline-variant/25 p-3.5 flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="stu-exam-qnum" class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Question 1 of 1</span>
+                <button onclick="toggleStudentInfo('exam')" type="button" aria-label="How to use Exam Mode" title="How to use Exam Mode"
+                  class="w-5 h-5 rounded-full bg-surface-container-high hover:bg-secondary hover:text-on-secondary text-primary text-[11px] font-bold flex items-center justify-center transition-colors">i</button>
+              </div>
+              <button id="stu-exam-del-btn" onclick="deleteCurrentExamQuestion()" type="button"
+                class="hidden px-2.5 py-0.5 rounded-full bg-surface-container-high hover:bg-error-container text-on-surface-variant hover:text-primary text-[11px] font-medium transition-colors">Delete Q</button>
+            </div>
+            <div id="stu-exam-info" class="hidden p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface-variant leading-relaxed space-y-1">
+              <p><strong class="text-primary">How to use Exam Mode:</strong></p>
+              <p>1. Type your question directly below, or click <strong>Load Question Paper</strong> to upload a <code>.txt</code>/<code>.docx</code>/<code>.pdf</code> or paste multiple questions.</p>
+              <p>2. Click <strong>+ Add Question</strong> anytime to add Q2, Q3, Q4… cleanly.</p>
+              <p>3. Pick an exam timer (15m to 3 hrs) and switch freely between questions — all answers auto-save.</p>
+            </div>
+            <textarea id="stu-exam-q-input" rows="2" placeholder="Type Question 1 here..."
+              class="theme-input w-full p-2.5 rounded-lg border text-sm focus:outline-none resize-y"></textarea>
           </div>
 
           <!-- Answer Sheet -->
           <textarea id="student-answer-input" spellcheck="true"
             placeholder="Begin writing your answer here... Timer starts automatically on your first keystroke."
-            class="flex-1 w-full min-h-[30vh] bg-transparent focus:outline-none resize-none leading-relaxed placeholder:text-outline/60"></textarea>
+            class="theme-input flex-1 w-full min-h-[30vh] p-3.5 rounded-xl border focus:outline-none resize-none leading-relaxed"></textarea>
 
-          <!-- Student Timer & Export Footer -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-outline-variant/20 text-xs">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span id="student-timer-display" class="font-mono text-sm font-bold text-primary px-3 py-1 rounded-full bg-surface-container border border-outline-variant/25 tabular-nums">00:00</span>
-              <select id="student-timer-preset" aria-label="Exam timer" onchange="changeStudentTimerPreset(this.value)"
-                class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/25 text-on-surface text-xs focus:outline-none cursor-pointer">
-                <option class="bg-surface-container text-on-surface" value="0">Stopwatch</option>
-                <option class="bg-surface-container text-on-surface" value="900">15 min</option>
-                <option class="bg-surface-container text-on-surface" value="1800">30 min</option>
-                <option class="bg-surface-container text-on-surface" value="3600">1 hr</option>
-                <option class="bg-surface-container text-on-surface" value="7200">2 hrs</option>
-                <option class="bg-surface-container text-on-surface" value="9000">2.30 hrs</option>
-                <option class="bg-surface-container text-on-surface" value="10800">3 hrs</option>
-                <option class="bg-surface-container text-on-surface" value="custom">Custom (mins)</option>
+          <!-- Student Timer & Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-outline-variant/15 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/25">
+                <span class="material-symbols-outlined text-[15px] text-secondary">timer</span>
+                <span id="student-timer" class="font-mono font-bold text-primary tabular-nums">00:00</span>
+              </div>
+
+              <select id="student-timer-select" onchange="setStudentTimerPreset(this.value)" aria-label="Exam timer preset"
+                class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/25 text-xs text-primary font-medium focus:outline-none cursor-pointer">
+                <option value="0">Stopwatch</option>
+                <option value="15">15 min</option>
+                <option value="30">30 min</option>
+                <option value="60">1 hr</option>
+                <option value="120">2 hrs</option>
+                <option value="150">2.30 hrs</option>
+                <option value="180">3 hrs</option>
+                <option value="custom">Custom (mins)</option>
               </select>
-              <input id="student-custom-mins" type="number" min="1" max="600" placeholder="Mins" onchange="applyCustomStudentMins(this.value)"
-                class="hidden w-16 px-2 py-1 rounded-full bg-surface-container border border-outline-variant/25 text-xs text-primary focus:outline-none" />
-              <button id="student-pause-btn" onclick="toggleStudentPause()" type="button" class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-medium">Pause</button>
-              <button onclick="resetStudentSession()" type="button" class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-medium">Reset</button>
+
+              <div id="student-custom-wrap" class="hidden items-center gap-1">
+                <input id="student-custom-mins" type="number" min="1" max="360" placeholder="Mins"
+                  onkeydown="if(event.key==='Enter') applyCustomStudentMinutes()"
+                  class="theme-input w-16 px-2 py-1 rounded-lg border text-xs focus:outline-none" />
+                <button onclick="applyCustomStudentMinutes()" type="button"
+                  class="px-2.5 py-1 rounded-lg bg-primary text-on-primary text-[11px] font-semibold">Set</button>
+              </div>
+
+              <button id="stu-pause-btn" onclick="toggleStuTimer()" type="button"
+                class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-medium">Start</button>
+              <button onclick="resetStuTimer()" type="button"
+                class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-medium">Reset</button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 text-outline tabular-nums">
@@ -939,6 +1010,11 @@
       <!-- 3. MOODS & CANVAS SURFACES -->
       <section class="flex flex-col gap-3 pt-4 border-t border-outline-variant/20">
         <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-outline">Pastel Matte Palette (12 Colors)</span>
+        </div>
+        <div id="drawer-pastel-swatches" class="grid grid-cols-6 gap-2 p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20"></div>
+
+        <div class="flex items-center justify-between pt-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-outline">Genre Moods</span>
           <button onclick="applyGenrePreset('none')" type="button" class="text-[11px] text-outline hover:text-primary underline">Reset</button>
         </div>
@@ -1014,8 +1090,8 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div class="flex gap-2">
-          <button onclick="setPageTheme('light')" type="button" class="px-3 py-1.5 rounded-full bg-surface-container text-xs font-medium text-on-surface">Warm Cream</button>
-          <button onclick="setPageTheme('matte')" type="button" class="px-3 py-1.5 rounded-full bg-surface-container text-xs font-medium text-on-surface">Matte Slate</button>
+          <button onclick="selectPastelSwatch('warm-cream')" type="button" class="px-3 py-1.5 rounded-full bg-surface-container text-xs font-medium text-on-surface">Warm Cream</button>
+          <button onclick="selectPastelSwatch('soft-sage')" type="button" class="px-3 py-1.5 rounded-full bg-surface-container text-xs font-medium text-on-surface">Soft Sage</button>
         </div>
         <button onclick="resetEyePower()" type="button" class="text-xs font-semibold text-outline hover:text-primary underline">Reset Default</button>
       </div>
@@ -1096,18 +1172,18 @@
         <h3 class="font-display text-lg text-primary font-semibold">Load Question Paper</h3>
         <button onclick="closeExamPaperModal()" type="button" class="p-1.5 rounded-full text-outline hover:text-primary"><span class="material-symbols-outlined text-[20px]">close</span></button>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="loadSampleExamPaper()" type="button" class="px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Try Sample Exam Paper</button>
-        <label class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-primary text-xs font-semibold cursor-pointer">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-on-surface-variant">Upload a file or paste numbered questions below.</span>
+        <label class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-primary text-xs font-semibold cursor-pointer border border-outline-variant/25">
           Upload .txt / .docx / .pdf
           <input type="file" accept=".txt,.docx,.pdf" onchange="handleExamFileUpload(event)" class="hidden" />
         </label>
       </div>
       <textarea id="exam-paper-paste" rows="5" placeholder="Paste numbered questions (e.g. Q1. ... Q2. ... or 1. ... 2. ...) or separate questions with blank lines..."
-        class="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface focus:outline-none resize-none"></textarea>
+        class="theme-input w-full p-3 rounded-xl border text-xs focus:outline-none resize-none"></textarea>
       <div class="flex items-center justify-between gap-2">
-        <button onclick="addManualExamQuestion()" type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium">+ Add Single Q</button>
-        <button onclick="commitExamPaperPaste()" type="button" class="px-5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold">Start Exam Paper</button>
+        <button onclick="addExamQuestionSlot(); closeExamPaperModal();" type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium">+ Add Blank Question</button>
+        <button onclick="commitExamPaperPaste()" type="button" class="px-5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold">Load Questions</button>
       </div>
     </div>
   </div>
@@ -1211,7 +1287,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL: ABOUT (creator.jpg beside "Why Specs.typing?" + Creator Links)
+       MODAL: ABOUT (creator.jpeg beside "Why Specs.typing?" + Creator Links)
        ========================================================================= -->
   <div id="about-modal" onclick="if(event.target===this) closeAboutModal()" role="dialog" aria-modal="true"
     class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
@@ -1488,10 +1564,26 @@
         { id: "10xl", label: "10XL", rem: 7.2 }
       ];
 
+      const PASTEL_PALETTES = [
+        { id: "warm-cream", name: "Warm Cream", bg: "#f5eee1", card: "#fbf7ef", ink: "#221e18", mid: "#e8decb", high: "#dcd0b9", accent: "#8c4a32" },
+        { id: "soft-sage", name: "Soft Sage", bg: "#e5efe5", card: "#f0f6f0", ink: "#1c261e", mid: "#d4e3d4", high: "#c5d8c5", accent: "#2b6b4c" },
+        { id: "dusty-rose", name: "Dusty Rose", bg: "#f4e5e8", card: "#faf0f2", ink: "#2a1d21", mid: "#e8d3d8", high: "#dcc2c8", accent: "#8f3b52" },
+        { id: "lavender-mist", name: "Lavender Mist", bg: "#ece7f5", card: "#f5f2fa", ink: "#211c2b", mid: "#dcd4ec", high: "#cec3e3", accent: "#5c4294" },
+        { id: "powder-blue", name: "Powder Blue", bg: "#e4edf6", card: "#eff5fb", ink: "#19242e", mid: "#d1e0ee", high: "#c0d3e6", accent: "#2c5f8a" },
+        { id: "butter-vanilla", name: "Butter Vanilla", bg: "#f7f1db", card: "#fcf9eb", ink: "#262216", mid: "#ebe2c2", high: "#dfd3ac", accent: "#85631b" },
+        { id: "peach-sorbet", name: "Peach Sorbet", bg: "#f7e9e0", card: "#fcf3ed", ink: "#2b1f19", mid: "#ebd6c9", high: "#dfc4b3", accent: "#9e4d29" },
+        { id: "mint-frost", name: "Mint Frost", bg: "#e2f0ec", card: "#edf7f4", ink: "#182724", mid: "#cfe4de", high: "#bdd8d0", accent: "#1f705e" },
+        { id: "lilac-blush", name: "Lilac Blush", bg: "#f1e6f2", card: "#f9f1f9", ink: "#281d28", mid: "#e4d2e6", high: "#d8c0da", accent: "#7c3f82" },
+        { id: "apricot-sand", name: "Apricot Sand", bg: "#f4e7d6", card: "#faf1e6", ink: "#292016", mid: "#e8d5bd", high: "#dcc4a6", accent: "#8f5424" },
+        { id: "periwinkle-fog", name: "Periwinkle Fog", bg: "#e5e9f6", card: "#eff2fb", ink: "#1c2130", mid: "#d3daf0", high: "#c2cbe8", accent: "#3c5096" },
+        { id: "pistachio-tea", name: "Pistachio Tea", bg: "#ebf2e0", card: "#f4f8eb", ink: "#202618", mid: "#dce6cc", high: "#cddbb8", accent: "#4b6e24" }
+      ];
+
       // 4. STATE
       const state = {
         mode: "practice", // practice | free | student | code
-        theme: "dark",    // dark | light | matte
+        theme: "dark",    // dark | light | pastel
+        pastelId: "warm-cream",
         canvasSurface: "default",
         genre: "none",
         aspectRatio: "fluid",
@@ -1539,18 +1631,28 @@
         stuTimer: null,
         stuHistory: [],
         stuPeak: 0,
-        examQuestions: [],
-        examAnswers: {},
+        examItems: [{ question: "", answer: "" }],
         examActiveIdx: 0,
 
         // Code Writer
-        codeStart: null, codeElapsed: 0, codeTimer: null, codeHistory: [], codePeak: 0, codeTabSpaces: 2,
+        codeStart: null,
+        codeElapsed: 0,
+        codeTimer: null,
+        codeHistory: [],
+        codePeak: 0,
+        codeTabSpaces: 2,
 
-        // Audio
-        audioMasterOn: true, audioPlaying: false, hasCustomAudio: false, ambientCtx: null, ambientGain: null,
-        platform: "spotify", radioResults: [], activeRadioIdx: -1, radioPlaying: false,
+        // Audio & Radio
+        audioMasterOn: true,
+        audioPlaying: false,
+        hasCustomAudio: false,
+        ambientCtx: null,
+        ambientGain: null,
+        radioResults: [],
+        activeRadioIdx: -1,
+        radioPlaying: false,
 
-        // Last report text
+        // Report
         lastReportText: ""
       };
 
@@ -1575,9 +1677,10 @@
       }
 
       function fmtTime(sec) {
-        const h = Math.floor(sec / 3600);
-        const m = Math.floor((sec % 3600) / 60);
-        const s = sec % 60;
+        const safe = Math.max(0, Math.floor(sec));
+        const h = Math.floor(safe / 3600);
+        const m = Math.floor((safe % 3600) / 60);
+        const s = safe % 60;
         return h > 0
           ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
           : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
@@ -1616,21 +1719,81 @@
         document.getElementById("audio-live-dot").classList.toggle("hidden", !(state.audioPlaying || state.radioPlaying));
       }
 
-      // 6. THEME & FIRST-VISIT COMFORT
-      const THEME_HEX = { dark: "#10141a", light: "#efe7d6", matte: "#1c1f26" };
+      // 6. THEME & FIRST-VISIT COMFORT (Dark | Light | Pastel Matte 12 Swatches)
+      const THEME_HEX = { dark: "#10141a", light: "#f2efe9", pastel: "#f5eee1" };
+
+      function applyPastelVars(id) {
+        const p = PASTEL_PALETTES.find(x => x.id === id) || PASTEL_PALETTES[0];
+        state.pastelId = p.id;
+        const root = document.documentElement;
+        if (state.theme === "pastel") {
+          root.style.setProperty("--surface", p.bg);
+          root.style.setProperty("--surface-lowest", p.card);
+          root.style.setProperty("--surface-low", p.mid);
+          root.style.setProperty("--surface-mid", p.mid);
+          root.style.setProperty("--surface-high", p.high);
+          root.style.setProperty("--surface-highest", p.high);
+          root.style.setProperty("--primary", p.ink);
+          root.style.setProperty("--on-primary", p.card);
+          root.style.setProperty("--secondary", p.accent);
+          root.style.setProperty("--on-surface", p.ink);
+          root.style.setProperty("--on-surface-variant", p.ink);
+          root.style.setProperty("--canvas-bg", p.card);
+          root.style.setProperty("--canvas-ink", p.ink);
+          root.style.setProperty("--input-bg", p.card);
+          root.style.setProperty("--input-text", p.ink);
+          root.style.setProperty("--input-border", "rgba(40, 35, 30, 0.28)");
+          document.getElementById("meta-theme-color").setAttribute("content", p.bg);
+        } else {
+          ["--surface", "--surface-lowest", "--surface-low", "--surface-mid", "--surface-high", "--surface-highest",
+           "--primary", "--on-primary", "--secondary", "--on-surface", "--on-surface-variant",
+           "--canvas-bg", "--canvas-ink", "--input-bg", "--input-text", "--input-border"].forEach(k => root.style.removeProperty(k));
+        }
+        const nameEl = document.getElementById("active-pastel-name");
+        if (nameEl) nameEl.textContent = p.name;
+        renderPastelSwatches();
+      }
+
+      function renderPastelSwatches() {
+        const makeBtn = (p, sizeCls) => `
+          <button onclick="selectPastelSwatch('${p.id}')" type="button" title="${p.name}" aria-label="${p.name}"
+            class="${sizeCls} rounded-full border transition-transform hover:scale-110 ${state.theme === "pastel" && state.pastelId === p.id ? "ring-2 ring-offset-1 ring-primary scale-110" : "border-black/20"}"
+            style="background:${p.bg};"></button>`;
+        const hEl = document.getElementById("header-pastel-swatches");
+        const dEl = document.getElementById("drawer-pastel-swatches");
+        if (hEl) hEl.innerHTML = PASTEL_PALETTES.map(p => makeBtn(p, "w-5 h-5")).join("");
+        if (dEl) dEl.innerHTML = PASTEL_PALETTES.map(p => makeBtn(p, "w-7 h-7 mx-auto")).join("");
+      }
+
+      window.selectPastelSwatch = function (id, silent) {
+        state.pastelId = id;
+        try { localStorage.setItem("specs_pastel_pref", id); } catch (e) {}
+        if (state.theme !== "pastel") {
+          window.setPageTheme("pastel", true);
+        } else {
+          applyPastelVars(id);
+          applyAppearance();
+        }
+        const p = PASTEL_PALETTES.find(x => x.id === id);
+        if (!silent && p) showToast(`Pastel Matte: ${p.name}`);
+      };
+
       window.setPageTheme = function (theme, silent) {
-        state.theme = theme;
-        document.documentElement.setAttribute("data-theme", theme);
-        document.getElementById("meta-theme-color").setAttribute("content", THEME_HEX[theme] || "#10141a");
-        ["dark", "light", "matte"].forEach(t => {
+        const cleanTheme = theme === "matte" ? "pastel" : theme;
+        state.theme = cleanTheme;
+        document.documentElement.setAttribute("data-theme", cleanTheme);
+        document.getElementById("meta-theme-color").setAttribute("content", THEME_HEX[cleanTheme] || "#10141a");
+        ["dark", "light", "pastel"].forEach(t => {
           const b = document.getElementById("theme-btn-" + t);
-          if (b) b.className = t === theme
+          if (b) b.className = t === cleanTheme
             ? "px-2.5 py-1 rounded-full bg-surface-container-highest text-primary text-[11px] font-semibold transition-all"
             : "px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold transition-all";
         });
-        try { localStorage.setItem("specs_theme_pref", theme); } catch (e) {}
+        document.getElementById("pastel-swatch-bar").classList.toggle("hidden", cleanTheme !== "pastel");
+        applyPastelVars(state.pastelId);
+        try { localStorage.setItem("specs_theme_pref", cleanTheme); } catch (e) {}
         applyAppearance();
-        if (!silent) showToast(`Surface: ${theme.charAt(0).toUpperCase() + theme.slice(1)}`);
+        if (!silent) showToast(`Surface: ${cleanTheme === "pastel" ? "Pastel Matte" : cleanTheme.charAt(0).toUpperCase() + cleanTheme.slice(1)}`);
       };
 
       window.chooseFirstVisitTheme = function (theme) {
@@ -2039,18 +2202,33 @@
 
       // 11. STUDENT MODE (Normal Study + Exam Paper Mode + Full Timers)
       const stuAnswer = document.getElementById("student-answer-input");
+      const stuExamQInput = document.getElementById("stu-exam-q-input");
+
+      window.toggleStudentInfo = function (which) {
+        const el = document.getElementById(which === "exam" ? "stu-exam-info" : "stu-normal-info");
+        if (el) el.classList.toggle("hidden");
+      };
+
       window.setStudentSubMode = function (sub) {
         state.stuSubMode = sub;
         const isEx = sub === "exam";
-        document.getElementById("stu-sub-normal").className = !isEx ? "px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold" : "px-3 py-1 rounded-full text-on-surface-variant text-xs font-semibold";
-        document.getElementById("stu-sub-exam").className = isEx ? "px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold" : "px-3 py-1 rounded-full text-on-surface-variant text-xs font-semibold";
+        document.getElementById("stu-sub-normal").className = !isEx
+          ? "px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all"
+          : "px-3 py-1 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all";
+        document.getElementById("stu-sub-exam").className = isEx
+          ? "px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all"
+          : "px-3 py-1 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all";
         document.getElementById("stu-exam-actions").classList.toggle("hidden", !isEx);
         document.getElementById("stu-exam-actions").classList.toggle("flex", isEx);
         document.getElementById("stu-normal-qbox").classList.toggle("hidden", isEx);
-        document.getElementById("stu-exam-nav").classList.toggle("hidden", !(isEx && state.examQuestions.length));
-        document.getElementById("stu-exam-nav").classList.toggle("flex", isEx && state.examQuestions.length > 0);
-        document.getElementById("stu-exam-qbox").classList.toggle("hidden", !(isEx && state.examQuestions.length));
-        if (isEx && state.examQuestions.length === 0) window.openExamPaperModal();
+        document.getElementById("stu-exam-nav").classList.toggle("hidden", !isEx);
+        document.getElementById("stu-exam-nav").classList.toggle("flex", isEx);
+        document.getElementById("stu-exam-qbox").classList.toggle("hidden", !isEx);
+        document.getElementById("stu-exam-qbox").classList.toggle("flex", isEx);
+        if (isEx) {
+          if (!state.examItems.length) state.examItems = [{ question: "", answer: "" }];
+          selectExamQuestion(Math.min(state.examActiveIdx, state.examItems.length - 1));
+        }
       };
 
       window.pinStudentQuestion = function () {
@@ -2069,23 +2247,106 @@
         document.getElementById("student-q-pinned").classList.add("hidden");
         document.getElementById("student-q-pinned").classList.remove("flex");
         document.getElementById("student-q-edit").classList.remove("hidden");
+        document.getElementById("student-q-input").focus();
       };
 
-      function updateStuTimerUI() {
-        const el = document.getElementById("student-timer-display");
+      function updateStuTimerDisplay() {
+        const disp = document.getElementById("student-timer");
+        if (!disp) return;
         if (state.stuPreset > 0) {
           const rem = Math.max(0, state.stuPreset - state.stuElapsed);
-          el.textContent = fmtTime(rem);
-          if (rem === 300 && !state.stuWarned) { state.stuWarned = true; showToast("5 minutes remaining"); }
-          if (rem === 0 && state.stuRunning) {
-            state.stuRunning = false; state.stuFinished = true; clearInterval(state.stuTimer);
-            document.getElementById("stu-timeup-banner").classList.remove("hidden");
-            document.getElementById("stu-timeup-banner").classList.add("flex");
-          }
+          disp.textContent = fmtTime(rem);
+          disp.classList.toggle("text-error", rem <= 300 && rem > 0);
         } else {
-          el.textContent = fmtTime(state.stuElapsed);
+          disp.textContent = fmtTime(state.stuElapsed);
+          disp.classList.remove("text-error");
         }
       }
+
+      window.setStudentTimerPreset = function (val) {
+        const customWrap = document.getElementById("student-custom-wrap");
+        if (val === "custom") {
+          customWrap.classList.remove("hidden");
+          customWrap.classList.add("flex");
+          document.getElementById("student-custom-mins").focus();
+          return;
+        }
+        customWrap.classList.add("hidden");
+        customWrap.classList.remove("flex");
+        state.stuPreset = (parseInt(val, 10) || 0) * 60;
+        window.resetStuTimer(true);
+        showToast(state.stuPreset > 0 ? `Exam timer set: ${val} min` : "Stopwatch mode active");
+      };
+
+      window.applyCustomStudentMinutes = function () {
+        const mins = parseInt(document.getElementById("student-custom-mins").value, 10);
+        if (!mins || mins < 1) return showToast("Enter valid minutes (1–360)");
+        state.stuPreset = Math.min(360, mins) * 60;
+        window.resetStuTimer(true);
+        showToast(`Custom timer set: ${Math.min(360, mins)} min`);
+      };
+
+      function startStuTimer() {
+        if (state.stuRunning) return;
+        state.stuRunning = true;
+        state.stuFinished = false;
+        const btn = document.getElementById("stu-pause-btn");
+        if (btn) btn.textContent = "Pause";
+        state.stuTimer = setInterval(() => {
+          state.stuElapsed++;
+          const txt = stuAnswer.value.trim();
+          const words = txt ? txt.split(/\s+/).length : 0;
+          const wpm = state.stuElapsed > 0 ? Math.round(words / (state.stuElapsed / 60)) : 0;
+          if (wpm > 0) {
+            state.stuHistory.push(wpm);
+            if (wpm > state.stuPeak) state.stuPeak = wpm;
+          }
+          if (state.stuPreset > 0) {
+            const rem = state.stuPreset - state.stuElapsed;
+            if (rem === 300 && !state.stuWarned) {
+              state.stuWarned = true;
+              showToast("5 minutes remaining");
+            }
+            if (rem <= 0) {
+              clearInterval(state.stuTimer);
+              state.stuRunning = false;
+              state.stuFinished = true;
+              if (btn) btn.textContent = "Start";
+              const banner = document.getElementById("stu-timeup-banner");
+              banner.classList.remove("hidden");
+              banner.classList.add("flex");
+            }
+          }
+          updateStuTimerDisplay();
+        }, 1000);
+      }
+
+      window.toggleStuTimer = function () {
+        const btn = document.getElementById("stu-pause-btn");
+        if (state.stuRunning) {
+          clearInterval(state.stuTimer);
+          state.stuRunning = false;
+          if (btn) btn.textContent = "Resume";
+        } else {
+          startStuTimer();
+        }
+      };
+
+      window.resetStuTimer = function (silent) {
+        clearInterval(state.stuTimer);
+        state.stuRunning = false;
+        state.stuFinished = false;
+        state.stuWarned = false;
+        state.stuElapsed = 0;
+        state.stuHistory = [];
+        state.stuPeak = 0;
+        const btn = document.getElementById("stu-pause-btn");
+        if (btn) btn.textContent = "Start";
+        document.getElementById("stu-timeup-banner").classList.add("hidden");
+        document.getElementById("stu-timeup-banner").classList.remove("flex");
+        updateStuTimerDisplay();
+        if (!silent) showToast("Timer reset");
+      };
 
       function updateStuStats() {
         const v = stuAnswer.value;
@@ -2094,126 +2355,99 @@
         document.getElementById("student-chars").textContent = v.length;
       }
 
-      function startStuTimer() {
-        if (state.stuRunning || state.stuFinished) return;
-        state.stuRunning = true;
-        document.getElementById("student-pause-btn").textContent = "Pause";
-        clearInterval(state.stuTimer);
-        state.stuTimer = setInterval(() => {
-          state.stuElapsed++;
-          const w = stuAnswer.value.trim() ? stuAnswer.value.trim().split(/\s+/).length : 0;
-          const wpm = state.stuElapsed > 0 ? Math.round(w / (state.stuElapsed / 60)) : 0;
-          if (wpm > 0) { state.stuHistory.push(wpm); if (wpm > state.stuPeak) state.stuPeak = wpm; }
-          updateStuTimerUI();
-        }, 1000);
-      }
-
       stuAnswer.addEventListener("input", () => {
         if (!state.stuRunning && !state.stuFinished && stuAnswer.value.length > 0) startStuTimer();
-        if (state.stuSubMode === "exam" && state.examQuestions.length) {
-          state.examAnswers[state.examActiveIdx] = stuAnswer.value;
-          try { localStorage.setItem("specs_exam_answers", JSON.stringify(state.examAnswers)); } catch (e) {}
+        if (state.stuSubMode === "exam" && state.examItems[state.examActiveIdx]) {
+          state.examItems[state.examActiveIdx].answer = stuAnswer.value;
+          try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
         }
         updateStuStats();
       });
 
-      window.changeStudentTimerPreset = function (val) {
-        const customEl = document.getElementById("student-custom-mins");
-        if (val === "custom") { customEl.classList.remove("hidden"); customEl.focus(); return; }
-        customEl.classList.add("hidden");
-        state.stuPreset = parseInt(val, 10) || 0;
-        state.stuElapsed = 0; state.stuRunning = false; state.stuFinished = false; state.stuWarned = false;
-        clearInterval(state.stuTimer);
-        updateStuTimerUI();
-      };
+      stuExamQInput.addEventListener("input", () => {
+        if (state.examItems[state.examActiveIdx]) {
+          state.examItems[state.examActiveIdx].question = stuExamQInput.value;
+          refreshFullPaperPreview();
+          try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
+        }
+      });
 
-      window.applyCustomStudentMins = function (mins) {
-        const m = parseInt(mins, 10);
-        if (!m || m < 1) return;
-        state.stuPreset = m * 60;
-        state.stuElapsed = 0; state.stuRunning = false; state.stuFinished = false; state.stuWarned = false;
-        clearInterval(state.stuTimer);
-        updateStuTimerUI();
+      window.openExamPaperModal = () => {
+        document.getElementById("exam-paper-modal").classList.remove("hidden");
+        document.getElementById("exam-paper-modal").classList.add("flex");
       };
-
-      window.toggleStudentPause = function () {
-        if (state.stuRunning) {
-          state.stuRunning = false; clearInterval(state.stuTimer);
-          document.getElementById("student-pause-btn").textContent = "Resume";
-        } else if (!state.stuFinished && state.stuElapsed > 0) startStuTimer();
+      window.closeExamPaperModal = () => {
+        document.getElementById("exam-paper-modal").classList.add("hidden");
+        document.getElementById("exam-paper-modal").classList.remove("flex");
       };
-
-      window.resetStudentSession = function () {
-        clearInterval(state.stuTimer);
-        state.stuRunning = false; state.stuFinished = false; state.stuElapsed = 0; state.stuWarned = false;
-        state.stuHistory = []; state.stuPeak = 0;
-        stuAnswer.value = "";
-        document.getElementById("stu-timeup-banner").classList.add("hidden");
-        updateStuTimerUI(); updateStuStats();
-      };
-
-      // Exam Paper Loader
-      window.openExamPaperModal = () => { document.getElementById("exam-paper-modal").classList.remove("hidden"); document.getElementById("exam-paper-modal").classList.add("flex"); };
-      window.closeExamPaperModal = () => { document.getElementById("exam-paper-modal").classList.add("hidden"); document.getElementById("exam-paper-modal").classList.remove("flex"); };
 
       function parseExamQuestions(raw) {
-        const byNum = raw.split(/\n(?=(?:Q\s*\d+|Question\s*\d+|\d+[\.\)])\s*)/i).map(s => s.trim()).filter(Boolean);
-        if (byNum.length > 1) return byNum;
-        const byBlank = raw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-        return byBlank.length ? byBlank : [raw.trim()];
+        const cleaned = raw.replace(/\r\n/g, "\n").trim();
+        const byPrefix = cleaned.split(/\n(?=(?:Q\s*\d+[\.\):]?|\d+[\.\)])\s+)/i).map(s => s.trim()).filter(Boolean);
+        if (byPrefix.length > 1) return byPrefix;
+        const byBlank = cleaned.split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
+        return byBlank.length ? byBlank : [cleaned];
       }
 
       function activateExamQuestions(qs) {
-        state.examQuestions = qs;
-        state.examAnswers = {};
+        state.examItems = qs.map(q => ({ question: q, answer: "" }));
         state.examActiveIdx = 0;
-        renderExamNav();
+        try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
+        refreshFullPaperPreview();
         selectExamQuestion(0);
-        document.getElementById("stu-exam-nav").classList.remove("hidden");
-        document.getElementById("stu-exam-nav").classList.add("flex");
-        document.getElementById("stu-exam-qbox").classList.remove("hidden");
-        document.getElementById("stu-full-paper-box").innerHTML = qs.map((q, i) => `<div><strong class="text-secondary">Q${i + 1}:</strong> ${esc(q)}</div>`).join("");
         window.closeExamPaperModal();
+      }
+
+      function refreshFullPaperPreview() {
+        document.getElementById("stu-full-paper-box").innerHTML = state.examItems.map((item, i) =>
+          `<div><strong class="text-secondary">Q${i + 1}:</strong> ${esc(item.question || "(No question text yet)")}</div>`
+        ).join("");
       }
 
       function renderExamNav() {
         const nav = document.getElementById("stu-exam-nav");
-        nav.innerHTML = state.examQuestions.map((_, i) => `
+        nav.innerHTML = state.examItems.map((_, i) => `
           <button onclick="selectExamQuestion(${i})" type="button"
             class="px-3 py-1 rounded-full text-xs font-semibold transition-all ${i === state.examActiveIdx ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface-variant hover:text-primary"}">Q${i + 1}</button>
-        `).join("") + `<button onclick="addManualExamQuestion()" type="button" class="px-2.5 py-1 rounded-full bg-surface-container text-xs text-outline hover:text-primary">+ Q</button>`;
+        `).join("") + `<button onclick="addExamQuestionSlot()" type="button" class="px-3 py-1 rounded-full bg-secondary-container/80 hover:bg-secondary text-on-secondary-container hover:text-on-secondary text-xs font-semibold transition-colors">+ Add Question</button>`;
       }
 
-      window.selectExamQuestion = function (idx) {
-        state.examActiveIdx = idx;
-        document.getElementById("stu-exam-qnum").textContent = `Question ${idx + 1} of ${state.examQuestions.length}`;
-        document.getElementById("stu-exam-qtext").textContent = state.examQuestions[idx] || "";
-        stuAnswer.value = state.examAnswers[idx] || "";
+      window.selectExamQuestion = function (idx, focusQuestion = false) {
+        if (!state.examItems.length) state.examItems = [{ question: "", answer: "" }];
+        state.examActiveIdx = Math.max(0, Math.min(state.examItems.length - 1, idx));
+        const current = state.examItems[state.examActiveIdx];
+        document.getElementById("stu-exam-qnum").textContent = `Question ${state.examActiveIdx + 1} of ${state.examItems.length}`;
+        stuExamQInput.placeholder = `Type Question ${state.examActiveIdx + 1} here...`;
+        stuExamQInput.value = current.question || "";
+        stuAnswer.value = current.answer || "";
+        document.getElementById("stu-exam-del-btn").classList.toggle("hidden", state.examItems.length <= 1);
         renderExamNav();
+        refreshFullPaperPreview();
         updateStuStats();
-        stuAnswer.focus();
+        if (focusQuestion) stuExamQInput.focus(); else stuAnswer.focus();
       };
 
-      window.loadSampleExamPaper = function () {
-        activateExamQuestions([
-          "Explain how ocean currents influence global shipping routes and coastal climates. (150 words)",
-          "Compare the benefits of storing whole coffee beans versus pre-ground coffee in terms of flavor preservation.",
-          "Why are expansion joints essential in large bridges and elevated highways? Illustrate with seasonal temperature changes."
-        ]);
-        showToast("Sample exam paper loaded");
+      window.addExamQuestionSlot = function () {
+        state.examItems.push({ question: "", answer: "" });
+        try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
+        selectExamQuestion(state.examItems.length - 1, true);
+        showToast(`Added Question ${state.examItems.length}`);
+      };
+
+      window.deleteCurrentExamQuestion = function () {
+        if (state.examItems.length <= 1) return;
+        state.examItems.splice(state.examActiveIdx, 1);
+        try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
+        selectExamQuestion(Math.max(0, state.examActiveIdx - 1));
+        showToast("Question removed");
       };
 
       window.commitExamPaperPaste = function () {
         const raw = document.getElementById("exam-paper-paste").value.trim();
         if (!raw) return showToast("Paste questions first");
         activateExamQuestions(parseExamQuestions(raw));
-      };
-
-      window.addManualExamQuestion = function () {
-        const raw = document.getElementById("exam-paper-paste").value.trim() || `Question ${state.examQuestions.length + 1}`;
-        state.examQuestions.push(raw);
         document.getElementById("exam-paper-paste").value = "";
-        activateExamQuestions(state.examQuestions);
+        showToast(`Loaded ${state.examItems.length} questions`);
       };
 
       window.toggleFullPaperPreview = () => document.getElementById("stu-full-paper-box").classList.toggle("hidden");
@@ -2228,8 +2462,8 @@
       };
 
       function buildStudentExportText() {
-        if (state.stuSubMode === "exam" && state.examQuestions.length) {
-          return state.examQuestions.map((q, i) => `Q${i + 1}: ${q}\nAnswer:\n${state.examAnswers[i] || "(Unanswered)"}\n`).join("\n---\n\n");
+        if (state.stuSubMode === "exam" && state.examItems.length) {
+          return state.examItems.map((item, i) => `Q${i + 1}: ${item.question || "(No question)"}\nAnswer:\n${item.answer || "(Unanswered)"}\n`).join("\n---\n\n");
         }
         const q = document.getElementById("student-q-input").value.trim();
         return (q ? `Question:\n${q}\n\n` : "") + `Answer:\n${stuAnswer.value}`;
@@ -2251,22 +2485,11 @@
         document.getElementById("code-lines").textContent = lines;
         document.getElementById("code-chars").textContent = v.length;
         document.getElementById("code-words").textContent = words;
-        let g = "";
-        for (let i = 1; i <= lines; i++) g += i + "\n";
-        codeGutter.textContent = g;
+        const nums = [];
+        for (let i = 1; i <= lines; i++) nums.push(i);
+        codeGutter.textContent = nums.join("\n");
       }
 
-      codeInput.addEventListener("scroll", () => { codeGutter.scrollTop = codeInput.scrollTop; });
-      codeInput.addEventListener("keydown", e => {
-        if (e.key === "Tab") {
-          e.preventDefault();
-          const s = codeInput.selectionStart, end = codeInput.selectionEnd;
-          const pad = " ".repeat(state.codeTabSpaces);
-          codeInput.value = codeInput.value.substring(0, s) + pad + codeInput.value.substring(end);
-          codeInput.selectionStart = codeInput.selectionEnd = s + state.codeTabSpaces;
-          updateCodeStats();
-        }
-      });
       codeInput.addEventListener("input", () => {
         if (!state.codeStart && codeInput.value.length > 0) {
           state.codeStart = Date.now();
@@ -2274,11 +2497,30 @@
             state.codeElapsed = Math.floor((Date.now() - state.codeStart) / 1000);
             const w = codeInput.value.trim() ? codeInput.value.trim().split(/\s+/).length : 0;
             const wpm = state.codeElapsed > 0 ? Math.round(w / (state.codeElapsed / 60)) : 0;
-            if (wpm > 0) { state.codeHistory.push(wpm); if (wpm > state.codePeak) state.codePeak = wpm; }
+            if (wpm > 0) {
+              state.codeHistory.push(wpm);
+              if (wpm > state.codePeak) state.codePeak = wpm;
+            }
             updateCodeStats();
           }, 1000);
         }
         updateCodeStats();
+      });
+
+      codeInput.addEventListener("keydown", e => {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const start = codeInput.selectionStart;
+          const end = codeInput.selectionEnd;
+          const spaces = " ".repeat(state.codeTabSpaces);
+          codeInput.value = codeInput.value.substring(0, start) + spaces + codeInput.value.substring(end);
+          codeInput.selectionStart = codeInput.selectionEnd = start + spaces.length;
+          updateCodeStats();
+        }
+      });
+
+      codeInput.addEventListener("scroll", () => {
+        codeGutter.scrollTop = codeInput.scrollTop;
       });
 
       window.toggleCodeTabSize = function () {
@@ -2321,7 +2563,7 @@
           const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
           wpm = state.stuElapsed > 0 ? Math.round(words / (state.stuElapsed / 60)) : 0;
           peak = Math.max(wpm, state.stuPeak);
-          m2L = "Words"; m2V = words; m2S = state.stuSubMode === "exam" ? `${state.examQuestions.length} Qs` : "Study session";
+          m2L = "Words"; m2V = words; m2S = state.stuSubMode === "exam" ? `${state.examItems.length} Qs` : "Study session";
           m3L = "Characters"; m3V = txt.length; m3S = "Written";
           time = state.stuElapsed; hist = state.stuHistory;
         } else if (src === "code") {
@@ -2451,7 +2693,12 @@
         freeInput.style.fontSize = `${cappedRem}rem`;
         freeInput.style.color = ink;
         stuAnswer.style.fontSize = `${cappedRem}rem`;
-        stuAnswer.style.color = ink;
+        stuAnswer.style.setProperty("color", ink, "important");
+        const stuQInput = document.getElementById("student-q-input");
+        const stuQDisp = document.getElementById("student-q-display");
+        if (stuQInput) stuQInput.style.setProperty("color", ink, "important");
+        if (stuExamQInput) stuExamQInput.style.setProperty("color", ink, "important");
+        if (stuQDisp) stuQDisp.style.color = ink;
         codeInput.style.fontSize = `${Math.min(cappedRem, 3.5)}rem`;
         codeGutter.style.fontSize = `${Math.min(cappedRem, 3.5)}rem`;
         codeInput.style.lineHeight = "1.6";
@@ -2799,7 +3046,10 @@
 
       // 19. BOOT
       buildFontScaleGrid();
+      renderPastelSwatches();
       window.renderDykList("en");
+      const savedPastel = (() => { try { return localStorage.getItem("specs_pastel_pref"); } catch (e) { return null; } })();
+      if (savedPastel) state.pastelId = savedPastel;
       const savedTheme = (() => { try { return localStorage.getItem("specs_theme_pref"); } catch (e) { return null; } })();
       window.setPageTheme(savedTheme || "dark", true);
       const hasChosen = (() => { try { return localStorage.getItem("specs_theme_chosen") === "1"; } catch (e) { return true; } })();
@@ -2809,6 +3059,15 @@
       }
       const touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
       window.setDeviceMode(touch && window.innerWidth < 768 ? "mobile" : (touch && window.innerWidth <= 1180 ? "tab" : "pc"), true);
+      try {
+        const savedExam = localStorage.getItem("specs_exam_items");
+        if (savedExam) {
+          const parsed = JSON.parse(savedExam);
+          if (Array.isArray(parsed) && parsed.length) state.examItems = parsed;
+        }
+      } catch (e) {}
+      updateStuTimerDisplay();
+      updateCodeStats();
       loadPassage(CLASSICS.poe.text, CLASSICS.poe.title, "en", false);
     })();
   </script>
