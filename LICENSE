@@ -1,0 +1,40 @@
+Copyright (c) 2026 Anamika Mukherji — Specs.typing
+Website: https://learningwebsites.github.io/specs.typing/
+
+ALL RIGHTS RESERVED.
+
+1. Ownership & Scope
+All original source code (HTML, CSS, JavaScript, service workers, and manifest
+files), visual design, layout, custom branding, logos (icon-192.png,
+icon-512.png), and original written copy in this repository are the exclusive
+intellectual property of Anamika Mukherji.
+
+2. Restrictions
+No license or permission is granted to any person or organization to copy,
+reproduce, modify, adapt, publish, distribute, sublicense, sell, or use any
+part of this repository—whether for commercial or non-commercial purposes—
+without prior written permission from the copyright holder. This includes
+re-hosting the application, cloning its design, or repurposing the codebase
+for profit.
+
+3. GitHub Public Repository Notice
+Because this repository is hosted publicly on GitHub, other users may view
+and fork it solely as permitted by the GitHub Terms of Service. That platform
+functionality does not grant any legal right or license to copy, modify,
+redistribute, publish, or use this code outside GitHub's baseline terms.
+
+4. Third-Party Resources & Public-Domain Works
+External libraries, stylesheets, fonts, icons, and APIs referenced by this
+application (including Tailwind CSS, Google Fonts, Material Symbols,
+Mammoth.js, PDF.js, Spotify embeds, and Radio Browser) remain the property
+of their respective owners and are governed by their own licenses. Classical
+literary excerpts included as typing passages remain in the public domain.
+
+5. Disclaimer of Warranty
+This software is provided "as is", without warranty of any kind, express or
+implied. The author is not liable for any claim, damages, or other liability
+arising from the use of this website or repository.
+
+6. Permission Requests
+For licensing inquiries or written permission, contact:
+Anamika Mukherji — [professionalanamikamukherji@gmail.com or @specs.typing]
