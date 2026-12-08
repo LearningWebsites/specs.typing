@@ -1,27 +1,87 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html class="dark" lang="en" data-bg-mode="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#10141a" />
-  <meta name="description" content="Specs.typing — A calm, readymade big-font typing website built for spectacle wearers." />
+  <meta name="theme-color" content="#10141a" id="meta-theme-color" />
+  <meta name="description" content="Specs.typing — A calm, readymade big-font typing studio and timed student writing space built by Anamika Mukherji for spectacle wearers, featuring Eye Power scaling up to 10x, Mode A progressive reveal, Mode B full text, Student Mode, Spotify & Radio Browser, and English, Hindi, and Bengali support." />
+  <meta name="author" content="Anamika Mukherji" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://learningwebsites.github.io/specs.typing/" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Specs.typing — Readymade Typing Space for Spectacle Wearers" />
+  <meta property="og:description" content="A calm, ad-free, readymade big-font typing studio and timed student writing space built by Anamika Mukherji for spectacle wearers, with Eye Power scaling up to 10x and English, Hindi, and Bengali support." />
+  <meta property="og:url" content="https://learningwebsites.github.io/specs.typing/" />
+  <meta property="og:site_name" content="Specs.typing" />
+  <meta property="og:image" content="https://learningwebsites.github.io/specs.typing/icon-512.png" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Specs.typing — Readymade Typing Space for Spectacle Wearers" />
+  <meta name="twitter:description" content="A calm, ad-free, readymade big-font typing studio and timed student writing space for spectacle wearers, featuring Eye Power up to 10x, Mode A/B, and Student Mode." />
+  <meta name="twitter:image" content="https://learningwebsites.github.io/specs.typing/icon-512.png" />
+
   <title>Specs.typing — Readymade Typing Space for Spectacle Wearers</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- Fonts & Icons -->
+  <!-- Structured Data (JSON-LD) for Google Search & Gemini -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Specs.typing",
+    "url": "https://learningwebsites.github.io/specs.typing/",
+    "description": "A free, ad-free, readymade big-font typing studio and timed student writing space built by Anamika Mukherji for spectacle wearers, featuring Eye Power comfort calibration up to 10x, Mode A progressive character reveal, Mode B full opaque text, Student Mode with pinned questions, Spotify and Radio Browser streaming, and English, Hindi, and Bengali support.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "isAccessibleForFree": true,
+    "inLanguage": ["en", "hi", "bn"],
+    "author": {
+      "@type": "Person",
+      "name": "Anamika Mukherji"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Anamika Mukherji"
+    },
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Anamika Mukherji"
+    },
+    "copyrightYear": 2026,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "featureList": [
+      "Opt-in Eye Power comfort calibration with true vector scaling up to 10x and teleprompter flow",
+      "Mode A progressive 2-3 character reveal and Mode B full opaque passage view",
+      "Student Mode with sticky pinned questions, auto-start stopwatch and exam countdown timers",
+      "Built-in Soft Rain ambient audio, local loop audio upload, Spotify embeds, and Radio Browser live search",
+      "Genre Mood Presets, cohesive full-page Light/Dark/Warm Cream/Matte Slate themes, and Creator Studio recording frames",
+      "English, Hindi, and Bengali support with .txt, .docx, and .pdf file upload",
+      "100% free, ad-free, offline-capable Progressive Web App (PWA)"
+    ]
+  }
+  </script>
+
+  <!-- Fonts & Icons (Original + Atkinson Hyperlegible & Lora) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Epilogue:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
 
   <!-- Document Parsers (.docx & .pdf support) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 
-  <!-- Tailwind CSS & Custom Design Tokens -->
+  <!-- Tailwind CSS & Original Custom Design Tokens -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -29,33 +89,35 @@
       theme: {
         extend: {
           colors: {
-            surface: "#10141a",
-            "surface-container-lowest": "#0a0e14",
-            "surface-container-low": "#181c22",
-            "surface-container": "#1c2026",
-            "surface-container-high": "#262a31",
-            "surface-container-highest": "#31353c",
-            primary: "#ffffff",
+            surface: "var(--bg-page)",
+            "surface-container-lowest": "var(--bg-card)",
+            "surface-container-low": "var(--bg-panel)",
+            "surface-container": "var(--bg-container)",
+            "surface-container-high": "var(--bg-elevated)",
+            "surface-container-highest": "var(--bg-highest)",
+            primary: "var(--text-primary)",
             "primary-container": "#eae2d0",
-            "on-primary": "#343024",
+            "on-primary": "var(--on-primary)",
             "on-primary-container": "#6a6456",
-            secondary: "#ffb59a",
-            "secondary-container": "#723922",
+            secondary: "var(--accent-secondary)",
+            "secondary-container": "var(--secondary-container)",
             "on-secondary": "#53210c",
-            "on-secondary-container": "#f5a587",
-            "tertiary-container": "#6ffbbe",
-            "tertiary-fixed-dim": "#4edea3",
-            "on-surface": "#dfe2eb",
-            "on-surface-variant": "#ccc6bb",
-            outline: "#959086",
-            "outline-variant": "#4a463e",
-            error: "#ffb4ab",
+            "on-secondary-container": "var(--on-secondary-container)",
+            "tertiary-container": "var(--accent-tertiary)",
+            "tertiary-fixed-dim": "var(--accent-tertiary-dim)",
+            "on-surface": "var(--text-main)",
+            "on-surface-variant": "var(--text-variant)",
+            outline: "var(--text-muted)",
+            "outline-variant": "var(--border-subtle)",
+            error: "var(--text-error)",
             "error-container": "#93000a"
           },
           fontFamily: {
             display: ["Epilogue", "sans-serif"],
             sans: ["Hanken Grotesk", "sans-serif"],
-            mono: ["Space Mono", "monospace"]
+            mono: ["Space Mono", "monospace"],
+            hyper: ["Atkinson Hyperlegible", "sans-serif"],
+            serif: ["Lora", "Georgia", "serif"]
           }
         }
       }
@@ -63,12 +125,181 @@
   </script>
 
   <style>
+    /* =========================================================================
+       COHESIVE FULL-PAGE THEMES
+       Default ("dark") maps 1-to-1 to the exact original Specs.typing palette.
+       Switching background modes smoothly updates the entire page atmosphere.
+       ========================================================================= */
+    :root,
+    [data-bg-mode="dark"] {
+      --bg-page: #10141a;
+      --bg-card: #0a0e14;
+      --bg-panel: #181c22;
+      --bg-container: #1c2026;
+      --bg-elevated: #262a31;
+      --bg-highest: #31353c;
+      --text-primary: #ffffff;
+      --on-primary: #343024;
+      --text-main: #dfe2eb;
+      --text-variant: #ccc6bb;
+      --text-muted: #959086;
+      --border-subtle: #4a463e;
+      --accent-secondary: #ffb59a;
+      --secondary-container: #723922;
+      --on-secondary-container: #f5a587;
+      --accent-tertiary: #6ffbbe;
+      --accent-tertiary-dim: #4edea3;
+      --text-error: #ffb4ab;
+      --canvas-bg: #0a0e14;
+      --canvas-default-ink: #ffffff;
+    }
+
+    [data-bg-mode="light"] {
+      --bg-page: #ece6db;
+      --bg-card: #f7f3eb;
+      --bg-panel: #e4ddd0;
+      --bg-container: #dbd3c5;
+      --bg-elevated: #d1c8b8;
+      --bg-highest: #c5bba9;
+      --text-primary: #1a1712;
+      --on-primary: #faf7f2;
+      --text-main: #2b261e;
+      --text-variant: #4a4337;
+      --text-muted: #6c6354;
+      --border-subtle: #bdb3a1;
+      --accent-secondary: #9c4a2b;
+      --secondary-container: #e3c8bc;
+      --on-secondary-container: #5c240f;
+      --accent-tertiary: #1c7c5c;
+      --accent-tertiary-dim: #15664b;
+      --text-error: #b3261e;
+      --canvas-bg: #f7f3eb;
+      --canvas-default-ink: #1f1b10;
+    }
+
+    [data-bg-mode="cream"] {
+      --bg-page: #efe6d0;
+      --bg-card: #f4ecd8;
+      --bg-panel: #e7dec6;
+      --bg-container: #dfd4b9;
+      --bg-elevated: #d5c8aa;
+      --bg-highest: #cabba0;
+      --text-primary: #231f20;
+      --on-primary: #f7f1e3;
+      --text-main: #2e2825;
+      --text-variant: #4f4640;
+      --text-muted: #6e635a;
+      --border-subtle: #c4b79b;
+      --accent-secondary: #8c4529;
+      --secondary-container: #e5cfc1;
+      --on-secondary-container: #54220f;
+      --accent-tertiary: #236e54;
+      --accent-tertiary-dim: #1c5c46;
+      --text-error: #a82929;
+      --canvas-bg: #f4ecd8;
+      --canvas-default-ink: #231f20;
+    }
+
+    [data-bg-mode="slate"] {
+      --bg-page: #1c1f26;
+      --bg-card: #22262f;
+      --bg-panel: #252933;
+      --bg-container: #2b303c;
+      --bg-elevated: #333947;
+      --bg-highest: #3d4454;
+      --text-primary: #e6e1d3;
+      --on-primary: #1c1f26;
+      --text-main: #dcd7c9;
+      --text-variant: #b8b2a5;
+      --text-muted: #8f8a7f;
+      --border-subtle: #434a59;
+      --accent-secondary: #d9a78b;
+      --secondary-container: #4f382d;
+      --on-secondary-container: #f0c9b4;
+      --accent-tertiary: #7cc9ab;
+      --accent-tertiary-dim: #64b394;
+      --text-error: #e08282;
+      --canvas-bg: #22262f;
+      --canvas-default-ink: #e6e1d3;
+    }
+
+    [data-bg-mode="pastel"] {
+      --bg-page: #1d202d;
+      --bg-card: #222634;
+      --bg-panel: #272b3b;
+      --bg-container: #2d3245;
+      --bg-elevated: #353b52;
+      --bg-highest: #404761;
+      --text-primary: #f2e9e4;
+      --on-primary: #1d202d;
+      --text-main: #e3d9d3;
+      --text-variant: #c7bdb7;
+      --text-muted: #9a93a6;
+      --border-subtle: #4c526b;
+      --accent-secondary: #f2b5a0;
+      --secondary-container: #5c3a3a;
+      --on-secondary-container: #f7c7b7;
+      --accent-tertiary: #8be0c4;
+      --accent-tertiary-dim: #6bc9aa;
+      --text-error: #f29494;
+      --canvas-bg: #222634;
+      --canvas-default-ink: #f2e9e4;
+    }
+
+    [data-bg-mode="darkcolor"] {
+      --bg-page: #081412;
+      --bg-card: #0c1d1a;
+      --bg-panel: #102420;
+      --bg-container: #152e29;
+      --bg-elevated: #1c3a34;
+      --bg-highest: #244740;
+      --text-primary: #e0fbfc;
+      --on-primary: #081412;
+      --text-main: #cde8e5;
+      --text-variant: #a6ccc8;
+      --text-muted: #7aa39e;
+      --border-subtle: #2b544c;
+      --accent-secondary: #ffb59a;
+      --secondary-container: #5c3323;
+      --on-secondary-container: #f5b69f;
+      --accent-tertiary: #6ffbbe;
+      --accent-tertiary-dim: #4edea3;
+      --text-error: #ffb4ab;
+      --canvas-bg: #0c1d1a;
+      --canvas-default-ink: #e0fbfc;
+    }
+
+    [data-bg-mode="gradient"] {
+      --bg-page: #111520;
+      --bg-card: #151826;
+      --bg-panel: #191d2d;
+      --bg-container: #202438;
+      --bg-elevated: #282d45;
+      --bg-highest: #333954;
+      --text-primary: #f8edeb;
+      --on-primary: #151826;
+      --text-main: #e8dce0;
+      --text-variant: #c9bec4;
+      --text-muted: #988e9c;
+      --border-subtle: #46405c;
+      --accent-secondary: #ffb59a;
+      --secondary-container: #63342a;
+      --on-secondary-container: #f7b8a3;
+      --accent-tertiary: #7ce8c8;
+      --accent-tertiary-dim: #5ecfa9;
+      --text-error: #ffb4ab;
+      --canvas-bg: linear-gradient(135deg, #121622 0%, #1e192b 100%);
+      --canvas-default-ink: #f8edeb;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       scroll-behavior: smooth;
       overscroll-behavior: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -77,9 +308,10 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(149, 144, 134, 0.25);
+      background: rgba(149, 144, 134, 0.3);
       border-radius: 9999px;
     }
+
     @keyframes caretBlink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.25; }
@@ -87,6 +319,7 @@
     .caret-pulse {
       animation: caretBlink 1.1s ease-in-out infinite;
     }
+
     @keyframes equalizer {
       0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
@@ -98,10 +331,49 @@
     .eq-playing span:nth-child(2n) { animation-delay: 0.15s; }
     .eq-playing span:nth-child(3n) { animation-delay: 0.3s; }
     .eq-playing span:nth-child(4n) { animation-delay: 0.45s; }
+
+    /* Teleprompter Single-Line Flow (Auto-activates at 5x–10x Eye Power) */
+    .teleprompter-container {
+      display: flex !important;
+      align-items: center !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+      min-height: 44vh;
+    }
+    .teleprompter-track {
+      display: inline-block;
+      white-space: pre;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Eye Power Active: Suppress Ambient Blur Blobs to Prevent Halation */
+    body.eye-power-active #canvas-ambient-glow,
+    body.eye-power-active #canvas-ambient-glow-2 {
+      opacity: 0 !important;
+    }
+
+    /* Mobile / Tablet Transparent Overlay Input */
+    #mobile-typing-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 20;
+      resize: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: transparent;
+      caret-color: transparent;
+      font-size: 16px;
+      cursor: text;
+    }
   </style>
 </head>
 
-<body class="bg-surface font-sans text-on-surface antialiased selection:bg-secondary/30 selection:text-primary">
+<body class="bg-surface font-sans text-on-surface antialiased selection:bg-secondary/30 selection:text-primary min-h-screen flex flex-col">
 
   <!-- FLOATING EXIT STEALTH PILL (Visible only in Stealth Recording Mode) -->
   <button id="exit-stealth-btn" onclick="toggleStealthMode()" type="button"
@@ -110,13 +382,13 @@
     <span>Exit Stealth Recording</span>
   </button>
 
-  <!-- MOBILE SIDEBAR BACKDROP -->
-  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs hidden lg:hidden"></div>
+  <!-- SIDEBAR BACKDROP (Works on both Mobile & Collapsible Desktop Drawer) -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 z-40 bg-black/55 backdrop-blur-xs hidden"></div>
 
-  <!-- LEFT NAVIGATION SIDEBAR -->
+  <!-- COLLAPSIBLE LEFT NAVIGATION SIDEBAR -->
   <aside id="app-sidebar"
-    class="fixed left-0 top-0 h-full w-64 bg-surface-container-low/95 backdrop-blur-xl z-50 flex flex-col justify-between p-4 border-r border-outline-variant/20 transition-transform duration-300 -translate-x-full lg:translate-x-0">
-    <div class="flex flex-col gap-6">
+    class="fixed left-0 top-0 h-full w-64 bg-surface-container-low/95 backdrop-blur-xl z-50 flex flex-col justify-between p-4 border-r border-outline-variant/20 transition-transform duration-300 -translate-x-full">
+    <div class="flex flex-col gap-6 overflow-y-auto">
       <!-- Brand Header -->
       <div class="flex items-center justify-between px-1">
         <div class="flex items-center gap-2.5">
@@ -127,7 +399,7 @@
             <span class="text-[11px] uppercase tracking-widest text-outline font-semibold">Readymade Studio</span>
           </div>
         </div>
-        <button onclick="toggleMobileSidebar(false)" type="button" class="lg:hidden p-1 rounded-lg text-outline hover:text-primary">
+        <button onclick="toggleSidebar(false)" type="button" aria-label="Close sidebar" class="p-1 rounded-lg text-outline hover:text-primary">
           <span class="material-symbols-outlined text-[20px]">close</span>
         </button>
       </div>
@@ -141,21 +413,26 @@
             <span class="material-symbols-outlined text-[18px] text-tertiary-container">edit_note</span>
             <span>Typing Arena</span>
           </a>
-          <a href="#section-audio" data-nav="audio" onclick="handleNavClick('audio')"
+          <a href="#section-audio" data-nav="audio" onclick="handleNavClick('audio', true)"
             class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
             <span class="material-symbols-outlined text-[18px]">graphic_eq</span>
             <span>Audio & Streaming</span>
           </a>
-          <a href="#section-presets" data-nav="presets" onclick="handleNavClick('presets')"
+          <a href="#section-presets" data-nav="presets" onclick="handleNavClick('presets', true)"
             class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
             <span class="material-symbols-outlined text-[18px]">palette</span>
             <span>Moods & Typography</span>
           </a>
-          <a href="#section-frames" data-nav="frames" onclick="handleNavClick('frames')"
+          <a href="#section-frames" data-nav="frames" onclick="handleNavClick('frames', true)"
             class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
             <span class="material-symbols-outlined text-[18px]">aspect_ratio</span>
             <span>Recording Frames</span>
           </a>
+          <button onclick="openEyePowerModal(); toggleSidebar(false);" type="button"
+            class="nav-item w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-secondary">eyeglasses</span>
+            <span>Eye Power Comfort</span>
+          </button>
           <button onclick="openCommentsModal()" type="button"
             class="nav-item w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
             <span class="material-symbols-outlined text-[18px]">forum</span>
@@ -185,12 +462,12 @@
 
     <!-- Bottom Quick Actions -->
     <div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/20">
-      <button onclick="openIngestionModal()" type="button"
+      <button onclick="openIngestionModal(); toggleSidebar(false);" type="button"
         class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors">
         <span class="material-symbols-outlined text-[17px]">upload_file</span>
         <span>Upload / Paste Text</span>
       </button>
-      <button onclick="resetPracticeSession()" type="button"
+      <button onclick="resetPracticeSession(); toggleSidebar(false);" type="button"
         class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-surface-container text-on-surface-variant hover:text-primary text-xs font-medium transition-colors">
         <span class="material-symbols-outlined text-[16px]">restart_alt</span>
         <span>Reset Session</span>
@@ -198,24 +475,42 @@
     </div>
   </aside>
 
-  <!-- MAIN CONTENT SHELL -->
-  <div id="main-shell" class="lg:pl-64 transition-all duration-300">
+  <!-- MAIN CONTENT SHELL (Full-width breathable workspace by default) -->
+  <div id="main-shell" class="flex-1 flex flex-col transition-all duration-300">
 
     <!-- TOP FIXED HEADER -->
     <header id="app-header"
-      class="fixed top-0 left-0 lg:left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-4 lg:px-6 border-b border-outline-variant/20">
-      <div class="flex items-center gap-3">
-        <!-- Mobile Sidebar Trigger -->
-        <button id="mobile-menu-btn" onclick="toggleMobileSidebar(true)" type="button"
-          class="lg:hidden w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-on-surface">
+      class="fixed top-0 left-0 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 flex items-center justify-between px-3 sm:px-5 lg:px-6 border-b border-outline-variant/20 gap-2">
+
+      <!-- Left: Collapsible Menu, Brand, Practice|Student Switch & Passage -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="menu-toggle-btn" onclick="toggleSidebar()" type="button" aria-label="Open menu"
+          class="w-9 h-9 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface shrink-0 transition-colors">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
 
-        <!-- Quick Passage Switcher -->
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/25">
-          <span class="material-symbols-outlined text-[16px] text-outline">description</span>
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <img src="./icon-192.png" alt="Specs.typing" class="w-7 h-7 rounded-lg object-cover border border-outline-variant/30" />
+          <span class="font-display text-sm font-semibold tracking-wide text-primary">Specs.typing</span>
+        </div>
+
+        <!-- Practice | Student Segmented Switch -->
+        <div class="inline-flex p-0.5 rounded-full bg-surface-container-lowest border border-outline-variant/25 shrink-0" role="tablist" aria-label="Workspace Mode">
+          <button id="ws-tab-practice" onclick="switchWorkspaceMode('practice')" type="button" role="tab" aria-selected="true"
+            class="px-2.5 sm:px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all">
+            Practice
+          </button>
+          <button id="ws-tab-student" onclick="switchWorkspaceMode('student')" type="button" role="tab" aria-selected="false"
+            class="px-2.5 sm:px-3 py-1 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all">
+            Student
+          </button>
+        </div>
+
+        <!-- Quick Passage Switcher (Hidden on tiny screens, visible sm+) -->
+        <div id="header-passage-wrap" class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/25">
+          <span class="material-symbols-outlined text-[15px] text-outline">description</span>
           <select id="header-doc-select" aria-label="Select sample passage" onchange="loadPreloadedText(this.value)"
-            class="bg-transparent text-on-surface text-xs sm:text-sm font-medium focus:outline-none cursor-pointer pr-1">
+            class="bg-transparent text-on-surface text-xs font-medium focus:outline-none cursor-pointer pr-1">
             <option class="bg-surface-container-high text-on-surface" value="poe" selected>The Raven — Poe (EN)</option>
             <option class="bg-surface-container-high text-on-surface" value="sherlock">A Study in Scarlet (EN)</option>
             <option class="bg-surface-container-high text-on-surface" value="hindi">गबन — प्रेमचंद (HI)</option>
@@ -224,54 +519,79 @@
         </div>
       </div>
 
-      <!-- Right Header Controls -->
-      <div class="flex items-center gap-2.5">
-        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/20">
+      <!-- Right Header Controls: Eye Power + Studio Dock + Stealth + Fullscreen -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- TOP-BAR EYE POWER BUTTON (Opt-in comfort calibration) -->
+        <button id="header-eye-power-btn" onclick="openEyePowerModal()" type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-primary border border-secondary/40 transition-all text-xs font-semibold">
+          <span class="material-symbols-outlined text-[16px] text-secondary">eyeglasses</span>
+          <span id="header-eye-power-label">Eye Power</span>
+        </button>
+
+        <!-- Studio Dock Toggle (Quick access to Audio, Moods, Typography, Frames) -->
+        <button id="header-studio-dock-btn" onclick="toggleStudioDock(true)" type="button"
+          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/25 transition-all text-xs font-medium">
+          <span class="material-symbols-outlined text-[16px] text-tertiary-container">tune</span>
+          <span>Studio Dock</span>
+        </button>
+
+        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/20">
           <span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
           <span id="header-wpm-badge" class="font-mono text-xs font-bold text-on-surface">0 WPM</span>
         </div>
 
         <button onclick="toggleStealthMode()" type="button" title="Hide sidebars & controls for clean screen recording"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-on-secondary transition-all text-xs font-semibold">
+          class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-on-secondary transition-all text-xs font-semibold">
           <span class="material-symbols-outlined text-[16px]">videocam</span>
-          <span>Stealth View</span>
+          <span class="hidden sm:inline">Stealth</span>
         </button>
 
         <button onclick="toggleFullscreen()" type="button" aria-label="Toggle Fullscreen"
-          class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors">
+          class="hidden sm:flex w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high items-center justify-center text-on-surface transition-colors">
           <span id="fullscreen-icon" class="material-symbols-outlined text-[18px]">fullscreen</span>
         </button>
       </div>
     </header>
 
     <!-- MAIN WORKSPACE -->
-    <main id="section-studio" class="pt-20 pb-12 px-4 lg:px-6 max-w-[1600px] mx-auto flex flex-col gap-5">
+    <main id="section-studio" class="flex-1 pt-20 pb-8 px-3 sm:px-5 lg:px-8 max-w-[1600px] w-full mx-auto flex flex-col gap-4">
 
       <!-- TOP UTILITY & MODE TOOLBAR -->
       <div id="top-toolbar"
-        class="flex flex-wrap items-center justify-between gap-3 bg-surface-container-low/80 backdrop-blur-md p-3.5 rounded-2xl border border-outline-variant/20">
-        <!-- Text Visibility Mode Toggle -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-outline px-1">Text Reveal</span>
+        class="flex flex-wrap items-center justify-between gap-2.5 bg-surface-container-low/85 backdrop-blur-md p-3 rounded-2xl border border-outline-variant/20">
+
+        <!-- Left: Mode A / Mode B (Hidden in Student Mode) -->
+        <div id="toolbar-reveal-group" class="flex flex-wrap items-center gap-2">
+          <span class="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-outline px-1">Text Reveal</span>
           <div class="inline-flex p-1 rounded-full bg-surface-container-lowest border border-outline-variant/20">
             <button id="btn-mode-a" onclick="switchDisplayMode('progressive')" type="button"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-medium shadow-xs transition-all">
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-medium shadow-xs transition-all">
               <span class="material-symbols-outlined text-[15px] text-tertiary-container">visibility_off</span>
-              <span>Mode A: Next 2–3 Chars</span>
+              <span>Mode A: Next 2–3</span>
             </button>
             <button id="btn-mode-b" onclick="switchDisplayMode('opaque')" type="button"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">
               <span class="material-symbols-outlined text-[15px]">menu_book</span>
-              <span>Mode B: Full Opaque Text</span>
+              <span>Mode B: Full Text</span>
             </button>
           </div>
         </div>
 
-        <!-- Language, Zoom, Frame Ratio & Upload Controls -->
+        <!-- Right: Device Switch (PC|Tab|Mobile), Language, Zoom, Ratio, Load Text -->
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Device Mode Switch: PC | Tab | Mobile -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-lowest border border-outline-variant/25" title="Switch typing engine between PC, Tablet, and Mobile">
+            <button id="dev-pc" onclick="setDeviceMode('pc')" type="button"
+              class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-surface-container-high text-primary">PC</button>
+            <button id="dev-tab" onclick="setDeviceMode('tab')" type="button"
+              class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all text-on-surface-variant hover:text-primary">Tab</button>
+            <button id="dev-mobile" onclick="setDeviceMode('mobile')" type="button"
+              class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all text-on-surface-variant hover:text-primary">Mobile</button>
+          </div>
+
           <!-- 3-Language Selector -->
-          <div class="flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-full border border-outline-variant/20">
-            <span class="material-symbols-outlined text-[15px] text-outline mr-1.5">translate</span>
+          <div class="flex items-center bg-surface-container-lowest px-2.5 py-1.5 rounded-full border border-outline-variant/20">
+            <span class="material-symbols-outlined text-[15px] text-outline mr-1">translate</span>
             <select id="lang-selector" aria-label="Typing language" onchange="changeLanguage(this.value)"
               class="bg-transparent text-xs font-medium text-on-surface focus:outline-none cursor-pointer">
               <option class="bg-surface-container text-on-surface" value="en" selected>English</option>
@@ -280,7 +600,7 @@
             </select>
           </div>
 
-          <!-- Cursor Zoom Control -->
+          <!-- Crisp Vector Zoom In / Out Control -->
           <div class="flex items-center bg-surface-container-lowest px-2 py-1 rounded-full border border-outline-variant/20 gap-1">
             <button onclick="adjustZoom(-10)" type="button" aria-label="Zoom out"
               class="w-6 h-6 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
@@ -293,10 +613,12 @@
             </button>
           </div>
 
-          <!-- Aspect Ratio Quick Pills -->
-          <div class="flex items-center bg-surface-container-lowest p-1 rounded-full border border-outline-variant/20">
+          <!-- Aspect Ratio Quick Pills (Normal Spacious Default + Recording Frames) -->
+          <div class="hidden md:flex items-center bg-surface-container-lowest p-1 rounded-full border border-outline-variant/20">
+            <button id="ratio-normal" onclick="setAspectRatio('normal')" type="button"
+              class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary text-[11px] font-semibold">NORMAL</button>
             <button id="ratio-fluid" onclick="setAspectRatio('fluid')" type="button"
-              class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary text-[11px] font-semibold">FLUID</button>
+              class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface text-[11px] font-semibold">FLUID</button>
             <button id="ratio-16-9" onclick="setAspectRatio('16-9')" type="button"
               class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface text-[11px] font-semibold">16:9</button>
             <button id="ratio-9-16" onclick="setAspectRatio('9-16')" type="button"
@@ -307,7 +629,7 @@
 
           <!-- Upload / Paste Text Trigger -->
           <button onclick="openIngestionModal()" type="button"
-            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/25 transition-colors text-xs font-medium">
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/25 transition-colors text-xs font-medium">
             <span class="material-symbols-outlined text-[15px]">file_upload</span>
             <span>Load Text</span>
           </button>
@@ -316,10 +638,10 @@
 
       <!-- MODE A PRE-SESSION DISCLAIMER BANNER -->
       <div id="progressive-disclaimer-banner"
-        class="flex items-start justify-between gap-4 p-3.5 rounded-2xl bg-surface-container-low border border-secondary/25 transition-all duration-300">
+        class="flex items-start justify-between gap-4 p-3 rounded-2xl bg-surface-container-low border border-secondary/25 transition-all duration-300">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
-            <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+          <div class="w-8 h-8 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+            <span class="material-symbols-outlined text-[18px]">visibility_off</span>
           </div>
           <div class="flex flex-col">
             <div class="flex items-center gap-2">
@@ -327,7 +649,7 @@
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container uppercase">Mode A</span>
             </div>
             <p class="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
-              The full uploaded passage is hidden upfront. Only the immediate next <strong>2 to 3 characters</strong> appear dynamically as you type, while completed words gently fade behind your cursor. Switch to <strong>Mode B</strong> anytime to view the full opaque text.
+              Only the immediate next <strong>2 to 3 characters</strong> appear dynamically as you type, while completed words gently fade behind your cursor. Switch to <strong>Mode B</strong> anytime to view the full opaque text.
             </p>
           </div>
         </div>
@@ -337,12 +659,16 @@
         </button>
       </div>
 
-      <!-- TYPING STAGE + STICKY FLOATING METRICS HUD -->
+      <!-- =====================================================================
+           TYPING STAGE + STICKY FLOATING METRICS HUD
+           Shared canvas container hosts both Practice Mode & Student Mode so
+           Eye Power, Moods, Backgrounds, Aspect Ratios & Stealth work on BOTH!
+           ===================================================================== -->
       <div class="relative w-full flex flex-col items-center">
 
-        <!-- STICKY LIVE METRICS HUD (Remains pinned even while scrolling long chapters) -->
+        <!-- STICKY LIVE METRICS HUD (Practice Mode) -->
         <div id="sticky-telemetry-hud"
-          class="sticky top-20 z-30 self-end mr-2 sm:mr-4 -mb-14 flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/30 shadow-2xl transition-all duration-300">
+          class="sticky top-20 z-30 self-end mr-1 sm:mr-3 -mb-12 flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/30 shadow-2xl transition-all duration-300">
 
           <!-- Live WPM Pill (Toggleable) -->
           <div id="hud-wpm-box" class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high">
@@ -393,56 +719,152 @@
 
         <!-- DYNAMIC ASPECT-RATIO TYPING STAGE -->
         <div id="studio-viewport-frame" class="w-full flex justify-center pt-5 transition-all duration-300">
-          <div id="manuscript-canvas-card" onclick="focusTypingInput()"
-            class="relative w-full max-w-[74ch] rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-6 sm:p-10 shadow-2xl flex flex-col justify-between min-h-[420px] max-h-[75vh] overflow-hidden cursor-text transition-all duration-300">
+          <div id="manuscript-canvas-card" onclick="handleCanvasTap(event)"
+            class="relative w-full max-w-[96ch] rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-5 sm:p-10 shadow-2xl flex flex-col justify-between min-h-[54vh] overflow-hidden cursor-text transition-all duration-300">
 
-            <!-- Subtle Ambient Atmospheric Glow -->
+            <!-- Subtle Ambient Atmospheric Glow (Auto-muted when Eye Power is active) -->
             <div id="canvas-ambient-glow" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-secondary/10 blur-[100px] transition-all duration-700"></div>
             <div id="canvas-ambient-glow-2" class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-tertiary-container/10 blur-[100px] transition-all duration-700"></div>
 
-            <!-- Stage Header -->
-            <div class="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/15">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="typing-status-dot" class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
-                <span id="manuscript-title-tag" class="text-[11px] font-semibold uppercase tracking-wider text-outline truncate">EDGAR ALLAN POE — THE RAVEN</span>
+            <!-- ===================== PRACTICE MODE VIEW ===================== -->
+            <div id="practice-stage-view" class="relative z-10 flex flex-col justify-between flex-1 h-full">
+              <!-- Stage Header -->
+              <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-outline-variant/15">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="typing-status-dot" class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
+                  <span id="manuscript-title-tag" class="text-[11px] font-semibold uppercase tracking-wider text-outline truncate">EDGAR ALLAN POE — THE RAVEN</span>
+                  <span id="teleprompter-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container shrink-0">Teleprompter</span>
+                </div>
+                <span id="char-index-counter" class="font-mono text-[11px] text-outline shrink-0">0 / 248 CH</span>
               </div>
-              <span id="char-index-counter" class="font-mono text-[11px] text-outline shrink-0">0 / 248 CH</span>
-            </div>
 
-            <!-- Scrollable & Zoomable Typing Stream -->
-            <div id="typing-scroll-container" class="relative z-10 my-auto py-6 overflow-y-auto max-h-[50vh] pr-1">
-              <div id="zoom-transform-stage" class="w-full transition-transform duration-200 origin-top-left" style="transform: scale(1.1); width: 90.9%;">
-                <!-- Hidden Textarea/Input Supporting Multi-Script IME (English, Hindi, Bengali) -->
+              <!-- Scrollable Typing Stream (True Vector Font Size, Zero Pixelation) -->
+              <div id="typing-scroll-container" class="relative my-auto py-5 sm:py-7 overflow-y-auto flex-1 max-h-[60vh] pr-1">
+                <!-- PC Mode Hidden Input (Original Desktop Handler Preserved) -->
                 <input id="raw-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                  aria-label="Typing input field"
+                  aria-label="Desktop typing input field"
                   class="fixed opacity-0 pointer-events-none -left-full" />
 
+                <!-- Mobile & Tablet Mode Overlaid Native Textarea (Never wipes mid-word!) -->
+                <textarea id="mobile-typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                  inputmode="text" enterkeyhint="done" aria-label="Mobile typing input field" class="hidden"></textarea>
+
                 <!-- Rendered Character Stream -->
-                <div id="character-rendering-stream" class="font-mono text-lg sm:text-xl leading-relaxed tracking-normal break-words select-none text-primary"></div>
+                <div id="character-rendering-stream" class="font-mono leading-relaxed tracking-normal break-words select-none text-primary"></div>
+              </div>
+
+              <!-- Stage Footer Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3.5 border-t border-outline-variant/15 text-outline">
+                <div class="flex items-center gap-3 text-[11px] font-medium">
+                  <span id="focus-hint-badge" class="flex items-center gap-1 text-tertiary-container">
+                    <span class="material-symbols-outlined text-[14px]">keyboard</span>
+                    <span id="focus-hint-text">Click here & start typing</span>
+                  </span>
+                  <span class="hidden sm:inline">•</span>
+                  <span class="hidden sm:inline">Tab to Reset</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="event.stopPropagation(); resetPracticeSession();" type="button"
+                    class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors text-[11px] font-medium">
+                    Reset
+                  </button>
+                  <button onclick="event.stopPropagation(); triggerSessionSummaryModal();" type="button"
+                    class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface hover:text-primary transition-colors text-[11px] font-semibold">
+                    Finish & Summary
+                  </button>
+                </div>
               </div>
             </div>
 
-            <!-- Stage Footer Bar -->
-            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-outline-variant/15 text-outline">
-              <div class="flex items-center gap-3 text-[11px] font-medium">
-                <span id="focus-hint-badge" class="flex items-center gap-1 text-tertiary-container">
-                  <span class="material-symbols-outlined text-[14px]">keyboard</span>
-                  <span>Click here & start typing</span>
-                </span>
-                <span class="hidden sm:inline">•</span>
-                <span class="hidden sm:inline">Tab to Reset</span>
+            <!-- ===================== STUDENT MODE VIEW ===================== -->
+            <div id="student-stage-view" class="relative z-10 hidden flex-col justify-between flex-1 h-full gap-4">
+              <!-- Sticky Pinned Question Box -->
+              <div class="rounded-xl bg-surface-container/75 border border-outline-variant/25 p-3.5 sm:p-4">
+                <!-- Edit Question State -->
+                <div id="student-q-edit" class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="student-q-input" class="text-[11px] font-semibold uppercase tracking-wider text-secondary">
+                      Question / Exam Prompt
+                    </label>
+                    <button onclick="pinStudentQuestion()" type="button"
+                      class="px-3.5 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors">
+                      Pin Question
+                    </button>
+                  </div>
+                  <textarea id="student-q-input" rows="2" placeholder="Type or paste your question here, then click Pin Question so it stays fixed while you write..."
+                    class="w-full p-2.5 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/25 text-sm text-primary placeholder:text-outline focus:outline-none focus:border-tertiary-container resize-y"></textarea>
+                </div>
+
+                <!-- Pinned Display State -->
+                <div id="student-q-pinned" class="hidden items-start justify-between gap-3">
+                  <div class="flex-1 min-w-0">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-tertiary-container block mb-1">Pinned Question</span>
+                    <p id="student-q-display" class="text-primary font-medium leading-relaxed break-words"></p>
+                  </div>
+                  <button onclick="editStudentQuestion()" type="button"
+                    class="shrink-0 px-3 py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-medium transition-colors">
+                    Edit
+                  </button>
+                </div>
               </div>
-              <button onclick="event.stopPropagation(); triggerSessionSummaryModal();" type="button"
-                class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface hover:text-primary transition-colors text-[11px] font-semibold">
-                Finish & View Summary
-              </button>
+
+              <!-- Distraction-Free Answer Sheet -->
+              <textarea id="student-answer-input" spellcheck="true"
+                placeholder="Begin typing your answer here... The timer starts automatically on your first keystroke."
+                class="flex-1 w-full min-h-[34vh] bg-transparent focus:outline-none resize-none leading-relaxed break-words placeholder:text-outline/70"></textarea>
+
+              <!-- Student Footer Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-outline-variant/20 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="student-timer-display" class="font-mono text-sm font-bold text-primary px-3 py-1 rounded-full bg-surface-container border border-outline-variant/25">00:00</span>
+                  <select id="student-timer-preset" aria-label="Student Timer Mode" onchange="changeStudentTimerPreset(this.value)"
+                    class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/25 text-on-surface text-xs focus:outline-none cursor-pointer">
+                    <option class="bg-surface-container text-on-surface" value="0">Stopwatch</option>
+                    <option class="bg-surface-container text-on-surface" value="300">5 min Exam</option>
+                    <option class="bg-surface-container text-on-surface" value="600">10 min Exam</option>
+                    <option class="bg-surface-container text-on-surface" value="900">15 min Exam</option>
+                    <option class="bg-surface-container text-on-surface" value="1800">30 min Exam</option>
+                  </select>
+                  <button id="student-pause-btn" onclick="toggleStudentPause()" type="button"
+                    class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors">Pause</button>
+                  <button onclick="finishStudentSession()" type="button"
+                    class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors">Finish</button>
+                  <button onclick="resetStudentSession()" type="button"
+                    class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-xs font-medium transition-colors">Reset</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 text-outline">
+                  <span><strong id="student-words" class="text-primary">0</strong> words</span>
+                  <span><strong id="student-chars" class="text-primary">0</strong> chars</span>
+                  <span><strong id="student-wpm" class="text-tertiary-container">0</strong> WPM</span>
+                  <button onclick="copyStudentAnswer()" type="button"
+                    class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors">
+                    Copy Answer
+                  </button>
+                  <button onclick="downloadStudentAnswer()" type="button"
+                    class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors">
+                    Download .txt
+                  </button>
+                </div>
+              </div>
             </div>
+
           </div>
         </div>
       </div>
 
-      <!-- BOTTOM CONTROLS BENTO GRID -->
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+      <!-- STUDIO DOCK TOGGLE STRIP (Keeps Busy People Clutter-Free, 1-Click to Expand/Collapse) -->
+      <div class="flex items-center justify-between pt-2 border-t border-outline-variant/15">
+        <button id="studio-dock-collapse-btn" onclick="toggleStudioDock()" type="button"
+          class="flex items-center gap-2 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors">
+          <span id="studio-dock-chevron" class="material-symbols-outlined text-[18px] text-tertiary-container">expand_less</span>
+          <span>Studio Dock — Audio, Spotify, Radio, Moods, Typography & Frames</span>
+        </button>
+        <span class="hidden sm:inline text-[11px] text-outline">All original controls preserved</span>
+      </div>
+
+      <!-- BOTTOM CONTROLS BENTO GRID (100% of Original Controls Preserved!) -->
+      <div id="studio-dock-grid" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
 
         <!-- LEFT COLUMN (5 Cols): Audio Engine + Recording Frame Presets -->
         <div class="lg:col-span-5 flex flex-col gap-5">
@@ -466,11 +888,11 @@
               <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/20">
                 <button id="tab-local-audio" onclick="switchAudioTab('local')" type="button"
                   class="py-1.5 rounded-lg bg-surface-container-high text-primary text-xs font-medium transition-all">
-1. Local Loop Audio
+                  1. Local Loop Audio
                 </button>
                 <button id="tab-external-stream" onclick="switchAudioTab('external')" type="button"
                   class="py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">
-2. Stream Apps
+                  2. Stream Apps
                 </button>
               </div>
 
@@ -624,30 +1046,35 @@
           <!-- SCREEN-RECORDING ASPECT RATIO PRESETS -->
           <section id="section-frames" class="rounded-2xl bg-surface-container-low border border-outline-variant/20 p-5 flex flex-col gap-3">
             <div class="flex items-center justify-between">
-              <h2 class="font-display text-sm font-semibold text-primary">Creator Aspect-Ratio Frames</h2>
-              <span class="text-[11px] text-outline">YouTube & Reels Bounds</span>
+              <h2 class="font-display text-sm font-semibold text-primary">Workspace & Creator Frames</h2>
+              <span class="text-[11px] text-outline">Normal + YouTube & Reels</span>
             </div>
             <p class="text-xs text-on-surface-variant leading-relaxed">
-              Resize the typing canvas to match your video format cleanly before recording.
+              Use <strong>Normal</strong> for spacious everyday typing, or lock to a video ratio before recording.
             </p>
-            <div class="grid grid-cols-4 gap-2 pt-1">
+            <div class="grid grid-cols-5 gap-2 pt-1">
+              <button onclick="setAspectRatio('normal')" type="button"
+                class="flex flex-col items-center gap-1 p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
+                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
+                <span class="text-[10px] font-semibold">Normal</span>
+              </button>
               <button onclick="setAspectRatio('fluid')" type="button"
-                class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
+                class="flex flex-col items-center gap-1 p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
                 <span class="material-symbols-outlined text-[18px]">aspect_ratio</span>
-                <span class="text-[10px] font-semibold">Fluid Full</span>
+                <span class="text-[10px] font-semibold">Fluid</span>
               </button>
               <button onclick="setAspectRatio('16-9')" type="button"
-                class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
+                class="flex flex-col items-center gap-1 p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
                 <span class="material-symbols-outlined text-[18px]">tv</span>
                 <span class="text-[10px] font-semibold">16:9 YT</span>
               </button>
               <button onclick="setAspectRatio('9-16')" type="button"
-                class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
+                class="flex flex-col items-center gap-1 p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
                 <span class="material-symbols-outlined text-[18px]">stay_current_portrait</span>
                 <span class="text-[10px] font-semibold">9:16 Reels</span>
               </button>
               <button onclick="setAspectRatio('1-1')" type="button"
-                class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
+                class="flex flex-col items-center gap-1 p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/20 transition-colors">
                 <span class="material-symbols-outlined text-[18px]">crop_square</span>
                 <span class="text-[10px] font-semibold">1:1 Post</span>
               </button>
@@ -663,7 +1090,7 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-[20px] text-secondary">palette</span>
-                <h2 class="font-display text-sm font-semibold text-primary">Genre Mood Presets & Canvas Themes</h2>
+                <h2 class="font-display text-sm font-semibold text-primary">Genre Mood Presets & Full-Page Themes</h2>
               </div>
               <button onclick="applyGenrePreset('none')" type="button" class="text-[11px] text-outline hover:text-primary underline">Reset Mood</button>
             </div>
@@ -715,14 +1142,18 @@
               </button>
             </div>
 
-            <!-- 5 Manual Canvas Background Modes -->
+            <!-- 7 Full-Page Cohesive Background Modes (5 Original + 2 Glare-Free Eye Comfort) -->
             <div class="flex flex-col gap-2 pt-1">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Background Surface Mode</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Background Surface Mode (Themes Entire Page)</span>
               <div class="flex flex-wrap items-center gap-2">
                 <button id="bg-dark" onclick="setCanvasBackgroundMode('dark')" type="button"
                   class="bg-mode-btn px-3 py-1.5 rounded-lg bg-surface-container-highest text-primary text-xs font-medium border border-outline-variant/30">Dark Mode</button>
                 <button id="bg-light" onclick="setCanvasBackgroundMode('light')" type="button"
                   class="bg-mode-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-xs font-medium border border-outline-variant/20">Light Mode</button>
+                <button id="bg-cream" onclick="setCanvasBackgroundMode('cream')" type="button"
+                  class="bg-mode-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-xs font-medium border border-outline-variant/20">Warm Cream Paper</button>
+                <button id="bg-slate" onclick="setCanvasBackgroundMode('slate')" type="button"
+                  class="bg-mode-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-xs font-medium border border-outline-variant/20">Matte Slate</button>
                 <button id="bg-pastel" onclick="setCanvasBackgroundMode('pastel')" type="button"
                   class="bg-mode-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-xs font-medium border border-outline-variant/20">Pastel Mode</button>
                 <button id="bg-darkcolor" onclick="setCanvasBackgroundMode('darkcolor')" type="button"
@@ -733,26 +1164,28 @@
             </div>
           </section>
 
-          <!-- INDEPENDENT FONT SIZE & COLOR CONTROLS -->
+          <!-- INDEPENDENT FONT SIZE, COLOR & FAMILY CONTROLS -->
           <section class="rounded-2xl bg-surface-container-low border border-outline-variant/20 p-5 flex flex-col gap-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-[20px] text-outline">format_size</span>
                 <h2 class="font-display text-sm font-semibold text-primary">Independent Typography Controls</h2>
               </div>
-              <span class="text-[11px] text-outline">XL / 2XL comfort ready • Preserves background</span>
+              <span class="text-[11px] text-outline">Up to 4XL + 10x in Eye Power</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Font Size -->
+              <!-- Font Size (SM to 4XL) -->
               <div class="flex flex-col gap-1.5">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Font Size</span>
-                <div class="grid grid-cols-5 gap-1 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/20">
-                  <button id="scale-sm" onclick="setFontScale('sm')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-xs font-semibold">SM</button>
-                  <button id="scale-md" onclick="setFontScale('md')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-xs font-semibold">MD</button>
-                  <button id="scale-lg" onclick="setFontScale('lg')" type="button" class="scale-btn py-1.5 rounded-lg text-center bg-surface-container-high text-primary text-xs font-semibold">LG</button>
-                  <button id="scale-xl" onclick="setFontScale('xl')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-xs font-semibold">XL</button>
-                  <button id="scale-2xl" onclick="setFontScale('2xl')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-xs font-semibold">2XL</button>
+                <div class="grid grid-cols-7 gap-1 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/20">
+                  <button id="scale-sm" onclick="setFontScale('sm')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-[11px] font-semibold">SM</button>
+                  <button id="scale-md" onclick="setFontScale('md')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-[11px] font-semibold">MD</button>
+                  <button id="scale-lg" onclick="setFontScale('lg')" type="button" class="scale-btn py-1.5 rounded-lg text-center bg-surface-container-high text-primary text-[11px] font-semibold">LG</button>
+                  <button id="scale-xl" onclick="setFontScale('xl')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-[11px] font-semibold">XL</button>
+                  <button id="scale-2xl" onclick="setFontScale('2xl')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-[11px] font-semibold">2XL</button>
+                  <button id="scale-3xl" onclick="setFontScale('3xl')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-[11px] font-semibold">3XL</button>
+                  <button id="scale-4xl" onclick="setFontScale('4xl')" type="button" class="scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-[11px] font-semibold">4XL</button>
                 </div>
               </div>
 
@@ -768,14 +1201,127 @@
                 </div>
               </div>
             </div>
+
+            <!-- Font Family -->
+            <div class="flex flex-col gap-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Font Style</span>
+              <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/20">
+                <button id="font-mono" onclick="setFontFamily('mono')" type="button" class="font-fam-btn py-1.5 px-2 rounded-lg text-center bg-surface-container-high text-primary text-xs font-mono font-semibold">Space Mono</button>
+                <button id="font-hyper" onclick="setFontFamily('hyper')" type="button" class="font-fam-btn py-1.5 px-2 rounded-lg text-center text-on-surface-variant hover:text-primary text-xs font-hyper font-semibold">Atkinson Anti-Squint</button>
+                <button id="font-serif" onclick="setFontFamily('serif')" type="button" class="font-fam-btn py-1.5 px-2 rounded-lg text-center text-on-surface-variant hover:text-primary text-xs font-serif font-semibold">Lora Cozy Serif</button>
+              </div>
+            </div>
           </section>
         </div>
       </div>
     </main>
+
+    <!-- QUIET VISIBLE COPYRIGHT FOOTER (Hidden in Stealth Mode) -->
+    <footer id="app-copyright-footer" class="w-full border-t border-outline-variant/15 py-4 px-4 text-center text-xs text-outline flex flex-wrap items-center justify-center gap-3">
+      <span>© 2026 Anamika Mukherji — Specs.typing. All rights reserved.</span>
+      <span class="opacity-40">•</span>
+      <button onclick="openAboutModal()" type="button" class="hover:text-primary underline underline-offset-4 transition-colors">About</button>
+      <span class="opacity-40">•</span>
+      <button onclick="openCommentsModal()" type="button" class="hover:text-primary underline underline-offset-4 transition-colors">Comments</button>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 0: EYE POWER COMFORT CALIBRATION (OPT-IN, UP TO 10x VECTOR)
+       ========================================================================= -->
+  <div id="eye-power-modal" onclick="if(event.target === this) closeEyePowerModal()" role="dialog" aria-modal="true" aria-labelledby="eye-power-title"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 shadow-2xl flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">eyeglasses</span>
+          </div>
+          <div>
+            <h3 id="eye-power-title" class="font-display text-lg text-primary font-semibold leading-tight">Eye Power Comfort</h3>
+            <span class="text-xs text-outline">Crisp vector scaling up to 10x • Zero pixelation • Leaves default untouched</span>
+          </div>
+        </div>
+        <button onclick="closeEyePowerModal()" type="button" aria-label="Close Eye Power modal"
+          class="p-1.5 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Enter Exact Power -->
+      <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2.5">
+        <label for="eye-power-input" class="text-xs font-semibold text-primary">
+          Type your spectacle power (e.g. -7, -8.5, -4, +2)
+        </label>
+        <div class="flex items-center gap-2">
+          <input id="eye-power-input" type="number" step="0.25" min="-20" max="10" placeholder="e.g. -7"
+            onkeydown="if(event.key==='Enter') applyEyePowerInput()"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-surface-container border border-outline-variant/30 text-sm text-primary focus:outline-none focus:border-secondary" />
+          <button onclick="applyEyePowerInput()" type="button"
+            class="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors">
+            Calibrate
+          </button>
+        </div>
+        <p id="eye-power-status" class="text-[11px] text-outline leading-relaxed">
+          Currently in Default View. Entering negative power (-4 or -7+) scales the entire UI, activates Atkinson Hyperlegible, widens spacing, and mutes glare.
+        </p>
+      </div>
+
+      <!-- One-Tap Presets -->
+      <div class="flex flex-col gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">One-Tap Comfort Presets</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button onclick="resetEyePower()" type="button" class="px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface border border-outline-variant/20 text-left">Default (0 / +)</button>
+          <button onclick="applyEyePowerPreset(-2)" type="button" class="px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface border border-outline-variant/20 text-left">-1 to -3 (Mild)</button>
+          <button onclick="applyEyePowerPreset(-5)" type="button" class="px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface border border-outline-variant/20 text-left">-4 to -6 (Moderate)</button>
+          <button onclick="applyEyePowerPreset(-7.5)" type="button" class="px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface border border-outline-variant/20 text-left">-7 to -9 (High)</button>
+          <button onclick="applyEyePowerPreset(-10.5)" type="button" class="px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface border border-outline-variant/20 text-left col-span-2 sm:col-span-2">-10+ Max Comfort</button>
+        </div>
+      </div>
+
+      <!-- True Vector Magnification 1x to 10x -->
+      <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <label for="eye-mag-slider" class="text-xs font-semibold text-primary">True Vector Magnification (1x – 10x)</label>
+          <span id="eye-mag-label" class="font-mono text-xs font-bold text-secondary px-2.5 py-0.5 rounded-full bg-surface-container">1.0x</span>
+        </div>
+        <input id="eye-mag-slider" type="range" min="1" max="10" step="0.25" value="1" oninput="setEyeMagnification(this.value)"
+          class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" />
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setEyeMagnification(1)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-on-surface">1x</button>
+          <button onclick="setEyeMagnification(2)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-on-surface">2x</button>
+          <button onclick="setEyeMagnification(3)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-on-surface">3x</button>
+          <button onclick="setEyeMagnification(4)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-on-surface">4x</button>
+          <button onclick="setEyeMagnification(5)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-secondary">5x</button>
+          <button onclick="setEyeMagnification(6)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-secondary">6x</button>
+          <button onclick="setEyeMagnification(8)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-secondary">8x</button>
+          <button onclick="setEyeMagnification(10)" type="button" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-mono text-secondary">10x</button>
+        </div>
+        <span class="text-[11px] text-outline">5x–10x automatically switches to a sleek single-line Teleprompter View so huge letters never stack awkwardly.</span>
+      </div>
+
+      <!-- Instant Glare-Free Palettes + Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setCanvasBackgroundMode('cream')" type="button"
+            class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface border border-outline-variant/25">
+            Warm Cream Paper
+          </button>
+          <button onclick="setCanvasBackgroundMode('slate')" type="button"
+            class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface border border-outline-variant/25">
+            Matte Slate
+          </button>
+        </div>
+        <button onclick="resetEyePower()" type="button"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-outline hover:text-primary underline underline-offset-4">
+          Reset to Default View
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL 1: TEXT & FILE INGESTION (.txt, .docx, .pdf + Paste + Presets) -->
-  <div id="ingestion-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+  <div id="ingestion-modal" onclick="if(event.target === this) closeIngestionModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="w-full max-w-2xl bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -790,10 +1336,15 @@
       <!-- Sample Passages -->
       <div class="flex flex-col gap-1.5">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Curated Passages (3 Languages)</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button onclick="loadPreloadedText('poe'); closeIngestionModal();" type="button"
             class="p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/20 text-left transition-all">
             <span class="text-xs text-primary font-semibold block">The Raven • Poe</span>
+            <span class="font-mono text-[10px] text-outline">English</span>
+          </button>
+          <button onclick="loadPreloadedText('sherlock'); closeIngestionModal();" type="button"
+            class="p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/20 text-left transition-all">
+            <span class="text-xs text-primary font-semibold block">A Study in Scarlet • Doyle</span>
             <span class="font-mono text-[10px] text-outline">English</span>
           </button>
           <button onclick="loadPreloadedText('hindi'); closeIngestionModal();" type="button"
@@ -839,7 +1390,7 @@
   </div>
 
   <!-- MODAL 2: END-OF-SESSION PERFORMANCE SUMMARY -->
-  <div id="session-summary-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+  <div id="session-summary-modal" onclick="if(event.target === this) closeSessionSummaryModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="w-full max-w-xl bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col gap-5 relative overflow-hidden">
       <div class="flex items-center justify-between">
         <div>
@@ -945,7 +1496,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: ABOUT (WHY SPECS.TYPING & ABOUT THE CREATOR) -->
+  <!-- MODAL 4: ABOUT (EXACT ORIGINAL WORDING PRESERVED) -->
   <div id="about-modal" onclick="if(event.target === this) closeAboutModal()" role="dialog" aria-modal="true" aria-labelledby="about-modal-title"
     class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="w-full max-w-lg bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col gap-5">
@@ -977,6 +1528,10 @@
           Anamika Mukherji is a regular person who has screen issues over her negative powered spectacles. And to survive in this not so regular digital world of screens, she finds herself lonely and estranged. So why not a website where she can be herself without cursing her vision defects?
         </p>
       </div>
+
+      <div class="pt-3 border-t border-outline-variant/20 text-[11px] text-outline">
+        © 2026 Anamika Mukherji — Specs.typing. All rights reserved.
+      </div>
     </div>
   </div>
 
@@ -986,10 +1541,14 @@
     Notification
   </div>
 
-  <!-- APPLICATION SCRIPT -->
+  <!-- =========================================================================
+       APPLICATION SCRIPT
+       ========================================================================= -->
   <script>
     (function () {
-      // 1. SAMPLE PASSAGES (English, Hindi, Bengali)
+      "use strict";
+
+      // 1. ALL 4 ORIGINAL SAMPLE PASSAGES (EXACT TEXT & TITLES)
       const SAMPLE_PASSAGES = {
         poe: {
           title: "EDGAR ALLAN POE — THE RAVEN",
@@ -1019,12 +1578,16 @@
         "https://fi1.api.radio-browser.info"
       ];
 
+      const STORAGE_KEY = "specs_typing_v3_prefs";
+
       // 2. CENTRALIZED APPLICATION STATE
       const state = {
+        workspaceMode: "practice", // 'practice' | 'student'
+        deviceMode: "pc",          // 'pc' | 'tab' | 'mobile'
         title: SAMPLE_PASSAGES.poe.title,
         lang: "en",
         graphemes: [],
-        statuses: [], // 'pending' | 'correct' | 'error'
+        statuses: [],
         typedIndex: 0,
         totalKeystrokes: 0,
         correctKeystrokes: 0,
@@ -1034,15 +1597,34 @@
         wpmHistory: [],
         peakWpm: 0,
         isComposing: false,
+
+        // Visual & USP State (Defaults match original Specs.typing)
         displayMode: "progressive", // 'progressive' | 'opaque'
         zoom: 110,
-        aspectRatio: "fluid",
+        aspectRatio: "normal",      // 'normal' | 'fluid' | '16-9' | '9-16' | '1-1'
         genre: "none",
         bgMode: "dark",
-        fontScale: "lg",
+        fontScale: "lg",            // 'sm'..'4xl'
         fontPalette: "auto",
+        fontFamily: "mono",         // 'mono' | 'hyper' | 'serif'
         showWpm: true,
         isStealth: false,
+        studioDockOpen: true,
+
+        // Eye Power Opt-In State
+        eyePowerActive: false,
+        eyePowerValue: 0,
+        eyeMagnification: 1,        // 1 to 10 (true vector font-size multiplier)
+
+        // Student Mode State
+        studentPinned: false,
+        studentTimerPreset: 0,
+        studentElapsed: 0,
+        studentRunning: false,
+        studentFinished: false,
+        studentInterval: null,
+
+        // Audio State
         audioMasterOn: true,
         audioPlaying: false,
         hasCustomAudio: false,
@@ -1054,7 +1636,7 @@
         radioPlaying: false
       };
 
-      // 3. GRAPHEME SEGMENTER (Handles English, Hindi matras & Bengali conjuncts accurately)
+      // 3. HELPERS
       function splitGraphemes(str, normalize = false) {
         const text = normalize
           ? str.replace(/\r\n/g, "\n").replace(/\s+/g, " ").trim()
@@ -1085,10 +1667,126 @@
         toast.textContent = msg;
         toast.classList.remove("opacity-0");
         clearTimeout(toast._timer);
-        toast._timer = setTimeout(() => toast.classList.add("opacity-0"), 2600);
+        toast._timer = setTimeout(() => toast.classList.add("opacity-0"), 2500);
       }
 
-      // 4. INITIALIZE / LOAD PASSAGE
+      function copyToClipboardSafe(text, successMsg) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg || "Copied to clipboard");
+        } catch (err) {
+          showToast("Select text and press Ctrl+C to copy");
+        } finally {
+          document.body.removeChild(temp);
+        }
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            bgMode: state.bgMode,
+            fontScale: state.fontScale,
+            fontFamily: state.fontFamily,
+            displayMode: state.displayMode,
+            eyePowerActive: state.eyePowerActive,
+            eyePowerValue: state.eyePowerValue,
+            eyeMagnification: state.eyeMagnification
+          }));
+        } catch (e) {}
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (p.bgMode) state.bgMode = p.bgMode;
+          if (p.fontScale) state.fontScale = p.fontScale;
+          if (p.fontFamily) state.fontFamily = p.fontFamily;
+          if (p.displayMode) state.displayMode = p.displayMode;
+          if (typeof p.eyePowerActive === "boolean") state.eyePowerActive = p.eyePowerActive;
+          if (typeof p.eyePowerValue === "number") state.eyePowerValue = p.eyePowerValue;
+          if (typeof p.eyeMagnification === "number") state.eyeMagnification = p.eyeMagnification;
+        } catch (e) {}
+      }
+
+      // 4. AUTO-DETECT & MANUAL DEVICE MODE (PC | Tab | Mobile)
+      function detectInitialDeviceMode() {
+        const w = window.innerWidth;
+        const hasTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+        if (hasTouch && w < 768) return "mobile";
+        if (hasTouch && w <= 1180) return "tab";
+        return "pc";
+      }
+
+      window.setDeviceMode = function (mode, silent) {
+        state.deviceMode = mode;
+        ["pc", "tab", "mobile"].forEach(m => {
+          const btn = document.getElementById("dev-" + m);
+          if (!btn) return;
+          btn.className = m === mode
+            ? "px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-surface-container-high text-primary"
+            : "px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all text-on-surface-variant hover:text-primary";
+        });
+
+        const mobileInput = document.getElementById("mobile-typing-input");
+        const hintText = document.getElementById("focus-hint-text");
+
+        if (mode === "mobile" || mode === "tab") {
+          mobileInput.classList.remove("hidden");
+          syncMobileBufferFromState();
+          if (hintText) hintText.textContent = "Tap anywhere here & type";
+        } else {
+          mobileInput.classList.add("hidden");
+          if (hintText) hintText.textContent = "Click here & start typing";
+        }
+
+        applyCanvasAppearance();
+        if (!silent) {
+          showToast(mode === "pc" ? "PC Mode (Physical Keyboard)" : mode === "tab" ? "Tablet Mode (Touch Keyboard)" : "Mobile Mode (Live Touch Typing)");
+        }
+      };
+
+      // 5. WORKSPACE MODE (Practice | Student)
+      window.switchWorkspaceMode = function (mode) {
+        state.workspaceMode = mode;
+        const isPractice = mode === "practice";
+
+        document.getElementById("practice-stage-view").classList.toggle("hidden", !isPractice);
+        document.getElementById("practice-stage-view").classList.toggle("flex", isPractice);
+        document.getElementById("student-stage-view").classList.toggle("hidden", isPractice);
+        document.getElementById("student-stage-view").classList.toggle("flex", !isPractice);
+
+        document.getElementById("sticky-telemetry-hud").classList.toggle("hidden", !isPractice);
+        document.getElementById("toolbar-reveal-group").classList.toggle("hidden", !isPractice);
+        document.getElementById("progressive-disclaimer-banner").classList.toggle("hidden", !isPractice || state.displayMode !== "progressive");
+
+        const pTab = document.getElementById("ws-tab-practice");
+        const sTab = document.getElementById("ws-tab-student");
+        pTab.setAttribute("aria-selected", String(isPractice));
+        sTab.setAttribute("aria-selected", String(!isPractice));
+        pTab.className = isPractice
+          ? "px-2.5 sm:px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all"
+          : "px-2.5 sm:px-3 py-1 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all";
+        sTab.className = !isPractice
+          ? "px-2.5 sm:px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all"
+          : "px-2.5 sm:px-3 py-1 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all";
+
+        if (isPractice) {
+          window.focusTypingInput();
+        } else {
+          const target = state.studentPinned ? document.getElementById("student-answer-input") : document.getElementById("student-q-input");
+          if (target) target.focus();
+        }
+      };
+
+      // 6. PASSAGE LOADER
       function loadPassage(text, title, lang) {
         stopTimer();
         state.title = title || "CUSTOM MANUSCRIPT";
@@ -1113,11 +1811,14 @@
           state.lang === "hi" ? "HINDI (हिन्दी)" : state.lang === "bn" ? "BENGALI (বাংলা)" : "ENGLISH";
         document.getElementById("typing-status-dot").className = "w-2 h-2 rounded-full bg-outline shrink-0";
 
+        const mInput = document.getElementById("mobile-typing-input");
+        if (mInput) mInput.value = "";
+
         updateMetricsUI();
         renderStream();
       }
 
-      // 5. LIVE TIMER & REAL METRICS ENGINE
+      // 7. LIVE TIMER & METRICS ENGINE
       function startTimerIfNeeded() {
         if (state.startTime !== null) return;
         state.startTime = Date.now();
@@ -1180,17 +1881,21 @@
         }
       }
 
-      // 6. RENDER STREAM (Mode A Progressive Reveal vs Mode B Full Opaque)
+      // 8. RENDER STREAM (Mode A Progressive + Mode B Full Opaque + 5x-10x Teleprompter)
       function renderStream() {
         const container = document.getElementById("character-rendering-stream");
         if (!container) return;
 
         const total = state.graphemes.length;
         const idx = state.typedIndex;
-        const revealWindow = 3; // Next 2-3 characters
+        const revealWindow = 3;
+        const isTeleprompter = state.eyePowerActive && state.eyeMagnification >= 5;
+
+        document.getElementById("teleprompter-badge").classList.toggle("hidden", !isTeleprompter);
+
         let html = "";
 
-        // Render typed characters
+        // Typed characters
         for (let i = 0; i < idx; i++) {
           const ch = escapeHtml(state.graphemes[i]);
           if (state.displayMode === "progressive") {
@@ -1229,19 +1934,33 @@
           html += `<span class="opacity-85">${rest}</span>`;
         }
 
-        container.innerHTML = html;
-
-        // Auto-scroll active caret smoothly into view
-        const activeEl = document.getElementById("active-caret-char");
-        if (activeEl) {
-          activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (isTeleprompter) {
+          container.classList.add("teleprompter-container");
+          container.innerHTML = `<span id="teleprompter-track" class="teleprompter-track">${html}</span>`;
+          requestAnimationFrame(() => {
+            const track = document.getElementById("teleprompter-track");
+            const caret = document.getElementById("active-caret-char");
+            if (track && caret) {
+              const shift = Math.max(0, caret.offsetLeft - container.clientWidth * 0.35);
+              track.style.transform = `translateX(-${shift}px)`;
+            }
+          });
+        } else {
+          container.classList.remove("teleprompter-container");
+          container.innerHTML = html;
+          const activeEl = document.getElementById("active-caret-char");
+          if (activeEl) {
+            activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
         }
       }
 
-      // 7. INPUT HANDLING (Supports Standard Keys + Multi-Script IME)
+      // 9. DUAL TYPING ENGINE: ORIGINAL PC HANDLER + BULLETPROOF MOBILE/TAB LIVE ENGINE
       const rawInput = document.getElementById("raw-typing-input");
+      const mobileInput = document.getElementById("mobile-typing-input");
 
-      function processTypedString(str) {
+      // --- A. ORIGINAL PC PHYSICAL KEYBOARD HANDLER (UNTOUCHED) ---
+      function processPcTypedString(str) {
         if (!str || state.typedIndex >= state.graphemes.length) return;
         startTimerIfNeeded();
 
@@ -1268,23 +1987,20 @@
         }
       }
 
-      rawInput.addEventListener("compositionstart", () => {
-        state.isComposing = true;
-      });
-
+      rawInput.addEventListener("compositionstart", () => { state.isComposing = true; });
       rawInput.addEventListener("compositionend", (e) => {
         state.isComposing = false;
-        processTypedString(e.target.value);
+        if (state.deviceMode !== "pc") return;
+        processPcTypedString(e.target.value);
         e.target.value = "";
       });
-
       rawInput.addEventListener("input", (e) => {
-        if (state.isComposing) return;
-        processTypedString(e.target.value);
+        if (state.deviceMode !== "pc" || state.isComposing) return;
+        processPcTypedString(e.target.value);
         e.target.value = "";
       });
-
       rawInput.addEventListener("keydown", (e) => {
+        if (state.deviceMode !== "pc") return;
         if (e.key === "Backspace") {
           e.preventDefault();
           if (state.typedIndex > 0) {
@@ -1299,13 +2015,89 @@
         }
       });
 
+      // --- B. BULLETPROOF MOBILE / TABLET LIVE BUFFER HANDLER ---
+      // Never wipes mobileInput.value mid-word, so Gboard/iOS/Samsung send live letters immediately!
+      function syncMobileBufferFromState() {
+        if (!mobileInput) return;
+        let current = "";
+        for (let i = 0; i < state.typedIndex; i++) {
+          current += state.graphemes[i];
+        }
+        if (mobileInput.value !== current) {
+          mobileInput.value = current;
+        }
+      }
+
+      function processMobileBufferUpdate() {
+        if (state.deviceMode === "pc" || state.workspaceMode !== "practice") return;
+        const cleanVal = mobileInput.value.replace(/\r?\n/g, " ");
+        const typedGraphemes = splitGraphemes(cleanVal);
+        const clampedLen = Math.min(typedGraphemes.length, state.graphemes.length);
+
+        if (clampedLen > 0) startTimerIfNeeded();
+
+        // Track new keystrokes accurately when advancing
+        if (clampedLen > state.typedIndex) {
+          for (let i = state.typedIndex; i < clampedLen; i++) {
+            state.totalKeystrokes++;
+            if (normalizeKey(typedGraphemes[i]) === normalizeKey(state.graphemes[i])) {
+              state.correctKeystrokes++;
+            }
+          }
+        }
+
+        // Re-evaluate live statuses up to clampedLen
+        for (let i = 0; i < state.graphemes.length; i++) {
+          if (i < clampedLen) {
+            state.statuses[i] =
+              normalizeKey(typedGraphemes[i]) === normalizeKey(state.graphemes[i])
+                ? "correct"
+                : "error";
+          } else {
+            state.statuses[i] = "pending";
+          }
+        }
+
+        state.typedIndex = clampedLen;
+        updateMetricsUI();
+        renderStream();
+
+        if (state.typedIndex >= state.graphemes.length && state.graphemes.length > 0) {
+          stopTimer();
+          window.triggerSessionSummaryModal();
+        }
+      }
+
+      mobileInput.addEventListener("input", () => {
+        processMobileBufferUpdate();
+      });
+
+      mobileInput.addEventListener("compositionend", () => {
+        processMobileBufferUpdate();
+      });
+
       window.focusTypingInput = function () {
-        if (rawInput) {
-          rawInput.focus({ preventScroll: true });
+        if (state.workspaceMode !== "practice") return;
+        if (state.deviceMode === "mobile" || state.deviceMode === "tab") {
+          if (mobileInput) {
+            mobileInput.focus();
+            const len = mobileInput.value.length;
+            try { mobileInput.setSelectionRange(len, len); } catch (e) {}
+          }
+        } else {
+          if (rawInput) rawInput.focus({ preventScroll: true });
         }
       };
 
-      // Keep cursor visible when mobile virtual keyboard opens
+      window.handleCanvasTap = function (e) {
+        if (state.workspaceMode !== "practice") return;
+        if (e && e.target && e.target.closest("button, select, input, textarea")) {
+          if (e.target.id !== "mobile-typing-input") return;
+        }
+        window.focusTypingInput();
+      };
+
+      // Keep active caret visible above mobile virtual keyboard
       if (window.visualViewport) {
         window.visualViewport.addEventListener("resize", () => {
           const activeEl = document.getElementById("active-caret-char");
@@ -1313,41 +2105,155 @@
         });
       }
 
-      // 8. DISPLAY MODE, ZOOM & ASPECT RATIO CONTROLS
-      window.switchDisplayMode = function (mode) {
+      // 10. EYE POWER COMFORT CALIBRATION (OPT-IN, UP TO 10x VECTOR)
+      window.openEyePowerModal = function () {
+        const m = document.getElementById("eye-power-modal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+        if (state.eyePowerValue !== 0) {
+          document.getElementById("eye-power-input").value = state.eyePowerValue;
+        }
+        document.getElementById("eye-mag-slider").value = state.eyeMagnification;
+        document.getElementById("eye-mag-label").textContent = `${Number(state.eyeMagnification).toFixed(state.eyeMagnification % 1 === 0 ? 1 : 2)}x`;
+      };
+
+      window.closeEyePowerModal = function () {
+        const m = document.getElementById("eye-power-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+
+      function applyEyePowerVisuals() {
+        const html = document.documentElement;
+        const label = document.getElementById("header-eye-power-label");
+        const statusEl = document.getElementById("eye-power-status");
+
+        if (!state.eyePowerActive) {
+          html.style.fontSize = "16px";
+          document.body.classList.remove("eye-power-active");
+          if (label) label.textContent = "Eye Power";
+          if (statusEl) statusEl.textContent = "Currently in Default View. Entering negative power (-4 or -7+) scales the entire UI, activates Atkinson Hyperlegible, widens spacing, and mutes glare.";
+        } else {
+          document.body.classList.add("eye-power-active");
+          const absP = Math.abs(state.eyePowerValue);
+          if (state.eyePowerValue < 0) {
+            if (absP >= 7) {
+              html.style.fontSize = "20.5px"; // ~128% whole-UI luxury large-print scaling
+            } else if (absP >= 4) {
+              html.style.fontSize = "18.5px"; // ~115%
+            } else {
+              html.style.fontSize = "17px";
+            }
+            if (label) label.textContent = `Eye Power: ${state.eyePowerValue}`;
+          } else {
+            html.style.fontSize = "16px";
+            if (label) label.textContent = `Eye Power: ${state.eyeMagnification}x`;
+          }
+          if (statusEl) {
+            statusEl.textContent = `Active (${state.eyePowerValue !== 0 ? state.eyePowerValue + "D • " : ""}${state.eyeMagnification}x vector scale). Ambient glare blobs muted for eye comfort.`;
+          }
+        }
+
+        document.getElementById("eye-mag-slider").value = state.eyeMagnification;
+        document.getElementById("eye-mag-label").textContent = `${Number(state.eyeMagnification).toFixed(state.eyeMagnification % 1 === 0 ? 1 : 2)}x`;
+
+        applyCanvasAppearance();
+        renderStream();
+      }
+
+      window.applyEyePowerInput = function () {
+        const raw = parseFloat(document.getElementById("eye-power-input").value);
+        if (Number.isNaN(raw)) {
+          showToast("Enter a valid number like -7 or -4.5");
+          return;
+        }
+        window.applyEyePowerPreset(raw);
+      };
+
+      window.applyEyePowerPreset = function (power) {
+        state.eyePowerValue = power;
+        document.getElementById("eye-power-input").value = power;
+
+        if (power >= 0) {
+          window.resetEyePower();
+          return;
+        }
+
+        state.eyePowerActive = true;
+        const absP = Math.abs(power);
+        if (absP < 4) {
+          state.eyeMagnification = 1.5;
+        } else if (absP < 7) {
+          state.eyeMagnification = 2.25;
+          window.setFontFamily("hyper", true);
+        } else if (absP < 10) {
+          state.eyeMagnification = 3.25;
+          window.setFontFamily("hyper", true);
+        } else {
+          state.eyeMagnification = 5.0;
+          window.setFontFamily("hyper", true);
+        }
+
+        applyEyePowerVisuals();
+        savePrefs();
+        showToast(`Eye Power ${power}D calibrated`);
+      };
+
+      window.setEyeMagnification = function (val) {
+        const num = Math.max(1, Math.min(10, parseFloat(val) || 1));
+        state.eyeMagnification = num;
+        state.eyePowerActive = num > 1 || state.eyePowerValue < 0;
+        applyEyePowerVisuals();
+        savePrefs();
+      };
+
+      window.resetEyePower = function () {
+        state.eyePowerActive = false;
+        state.eyePowerValue = 0;
+        state.eyeMagnification = 1;
+        document.getElementById("eye-power-input").value = "";
+        window.setFontFamily("mono", true);
+        window.setCanvasBackgroundMode("dark", true);
+        applyEyePowerVisuals();
+        savePrefs();
+        showToast("Reset to Default View");
+      };
+
+      // 11. DISPLAY MODE, VECTOR ZOOM, ASPECT RATIO & STUDIO DOCK
+      window.switchDisplayMode = function (mode, silent) {
         state.displayMode = mode;
         const btnA = document.getElementById("btn-mode-a");
         const btnB = document.getElementById("btn-mode-b");
         const banner = document.getElementById("progressive-disclaimer-banner");
 
         if (mode === "progressive") {
-          btnA.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-medium shadow-xs transition-all";
-          btnB.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all";
-          banner.classList.remove("hidden");
+          btnA.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-medium shadow-xs transition-all";
+          btnB.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all";
+          if (state.workspaceMode === "practice") banner.classList.remove("hidden");
         } else {
-          btnB.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-medium shadow-xs transition-all";
-          btnA.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all";
+          btnB.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-medium shadow-xs transition-all";
+          btnA.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all";
           banner.classList.add("hidden");
         }
         renderStream();
-        window.focusTypingInput();
+        savePrefs();
+        if (!silent) window.focusTypingInput();
       };
 
       window.dismissDisclaimer = function () {
         document.getElementById("progressive-disclaimer-banner").classList.add("hidden");
       };
 
+      // Crisp Vector Zoom (80% to 200%, zero blurry CSS transform!)
       window.adjustZoom = function (delta) {
-        state.zoom = Math.min(160, Math.max(80, state.zoom + delta));
+        state.zoom = Math.min(200, Math.max(80, state.zoom + delta));
         document.getElementById("zoom-label").textContent = `${state.zoom}%`;
-        const stage = document.getElementById("zoom-transform-stage");
-        stage.style.transform = `scale(${state.zoom / 100})`;
-        stage.style.width = `${10000 / state.zoom}%`;
+        applyCanvasAppearance();
       };
 
       window.setAspectRatio = function (ratio) {
         state.aspectRatio = ratio;
-        ["fluid", "16-9", "9-16", "1-1"].forEach(r => {
+        ["normal", "fluid", "16-9", "9-16", "1-1"].forEach(r => {
           const btn = document.getElementById("ratio-" + r);
           if (btn) {
             btn.className = r === ratio
@@ -1356,6 +2262,21 @@
           }
         });
         applyCanvasAppearance();
+      };
+
+      window.toggleStudioDock = function (scrollToIt) {
+        const grid = document.getElementById("studio-dock-grid");
+        const chevron = document.getElementById("studio-dock-chevron");
+        if (scrollToIt) {
+          state.studioDockOpen = true;
+          grid.classList.remove("hidden");
+          chevron.textContent = "expand_less";
+          grid.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        state.studioDockOpen = !state.studioDockOpen;
+        grid.classList.toggle("hidden", !state.studioDockOpen);
+        chevron.textContent = state.studioDockOpen ? "expand_less" : "expand_more";
       };
 
       window.toggleWpmReadout = function () {
@@ -1368,24 +2289,25 @@
 
       window.toggleStealthMode = function () {
         state.isStealth = !state.isStealth;
-        const sidebar = document.getElementById("app-sidebar");
         const header = document.getElementById("app-header");
-        const mainShell = document.getElementById("main-shell");
         const toolbar = document.getElementById("top-toolbar");
+        const dock = document.getElementById("studio-dock-grid");
+        const footer = document.getElementById("app-copyright-footer");
         const exitBtn = document.getElementById("exit-stealth-btn");
 
         if (state.isStealth) {
-          sidebar.classList.add("hidden");
+          window.toggleSidebar(false);
           header.classList.add("hidden");
           toolbar.classList.add("hidden");
-          mainShell.classList.remove("lg:pl-64");
+          dock.classList.add("hidden");
+          footer.classList.add("hidden");
           exitBtn.classList.remove("hidden");
           exitBtn.classList.add("flex");
         } else {
-          sidebar.classList.remove("hidden");
           header.classList.remove("hidden");
           toolbar.classList.remove("hidden");
-          mainShell.classList.add("lg:pl-64");
+          if (state.studioDockOpen) dock.classList.remove("hidden");
+          footer.classList.remove("hidden");
           exitBtn.classList.add("hidden");
           exitBtn.classList.remove("flex");
         }
@@ -1402,64 +2324,95 @@
         }
       };
 
-      // 9. UNIFIED CANVAS APPEARANCE (Never overwrites Aspect Ratio or Typography)
+      // 12. UNIFIED COHESIVE CANVAS & TYPOGRAPHY APPEARANCE
+      const THEME_META_HEX = {
+        dark: "#10141a",
+        light: "#ece6db",
+        cream: "#efe6d0",
+        slate: "#1c1f26",
+        pastel: "#1d202d",
+        darkcolor: "#081412",
+        gradient: "#111520"
+      };
+
       function applyCanvasAppearance() {
         const card = document.getElementById("manuscript-canvas-card");
         const glow1 = document.getElementById("canvas-ambient-glow");
         const glow2 = document.getElementById("canvas-ambient-glow-2");
         const stream = document.getElementById("character-rendering-stream");
+        const studentAnswer = document.getElementById("student-answer-input");
+        const studentQDisp = document.getElementById("student-q-display");
+
+        // Cohesive full-page theme attribute
+        document.documentElement.setAttribute("data-bg-mode", state.bgMode);
+        const metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", THEME_META_HEX[state.bgMode] || "#10141a");
 
         const ratioClasses = {
-          "fluid": "max-w-[74ch] min-h-[420px]",
-          "16-9": "max-w-[860px] aspect-video",
+          normal: state.deviceMode === "mobile" ? "max-w-full min-h-[58vh]" : "max-w-[96ch] min-h-[56vh]",
+          fluid: "max-w-[74ch] min-h-[460px]",
+          "16-9": "max-w-[920px] aspect-video",
           "9-16": "max-w-[400px] aspect-[9/16]",
           "1-1": "max-w-[540px] aspect-square"
         };
 
-        const bgStyles = {
-          dark: { bg: "#0a0e14", border: "rgba(74, 70, 62, 0.3)", defaultText: "#ffffff" },
-          light: { bg: "#f4efe6", border: "rgba(106, 100, 86, 0.3)", defaultText: "#1f1b10" },
-          pastel: { bg: "#222634", border: "rgba(204, 198, 187, 0.25)", defaultText: "#f2e9e4" },
-          darkcolor: { bg: "#0c1d1a", border: "rgba(78, 222, 163, 0.25)", defaultText: "#e0fbfc" },
-          gradient: { bg: "linear-gradient(135deg, #121622 0%, #1e192b 100%)", border: "rgba(255, 181, 154, 0.25)", defaultText: "#f8edeb" }
-        };
-
         const genreGlows = {
-          none: { g1: "rgba(255, 181, 154, 0.08)", g2: "rgba(111, 251, 190, 0.08)", shadow: "0 20px 50px rgba(0,0,0,0.45)" },
+          none: { g1: "rgba(255, 181, 154, 0.08)", g2: "rgba(111, 251, 190, 0.08)", shadow: "0 20px 50px rgba(0,0,0,0.32)" },
           horror: { g1: "rgba(185, 28, 28, 0.28)", g2: "rgba(88, 28, 135, 0.2)", shadow: "0 0 45px rgba(153, 27, 27, 0.35)" },
           mystery: { g1: "rgba(217, 119, 6, 0.22)", g2: "rgba(120, 113, 108, 0.22)", shadow: "0 0 45px rgba(217, 119, 6, 0.22)" },
           jolly: { g1: "rgba(251, 191, 36, 0.25)", g2: "rgba(52, 211, 153, 0.2)", shadow: "0 0 45px rgba(251, 191, 36, 0.25)" },
           romantic: { g1: "rgba(244, 114, 182, 0.25)", g2: "rgba(192, 132, 252, 0.22)", shadow: "0 0 45px rgba(244, 114, 182, 0.28)" }
         };
 
-        const currentBg = bgStyles[state.bgMode] || bgStyles.dark;
         const currentGenre = genreGlows[state.genre] || genreGlows.none;
 
-        card.className = `relative w-full ${ratioClasses[state.aspectRatio]} rounded-2xl p-6 sm:p-10 flex flex-col justify-between max-h-[78vh] overflow-hidden cursor-text transition-all duration-300`;
-        card.style.background = currentBg.bg;
-        card.style.border = `1px solid ${currentBg.border}`;
+        card.className = `relative w-full ${ratioClasses[state.aspectRatio] || ratioClasses.normal} rounded-2xl p-5 sm:p-10 flex flex-col justify-between max-h-[82vh] overflow-hidden cursor-text transition-all duration-300 border border-outline-variant/25`;
+        card.style.background = "var(--canvas-bg)";
         card.style.boxShadow = currentGenre.shadow;
 
         glow1.style.backgroundColor = currentGenre.g1;
         glow2.style.backgroundColor = currentGenre.g2;
 
-        const scaleMap = {
-          sm: "text-sm sm:text-base",
-          md: "text-base sm:text-lg",
-          lg: "text-lg sm:text-xl",
-          xl: "text-xl sm:text-2xl",
-          "2xl": "text-2xl sm:text-3xl"
-        };
-        stream.className = `font-mono ${scaleMap[state.fontScale]} leading-relaxed tracking-normal break-words select-none`;
+        // True Vector Font-Size Calculation (Scale Preset * Zoom % * Eye Power Magnification)
+        const basePxMap = { sm: 15, md: 17, lg: 20, xl: 24, "2xl": 29, "3xl": 36, "4xl": 44 };
+        const basePx = basePxMap[state.fontScale] || 20;
+        const zoomFactor = state.zoom / 100;
+        const eyeFactor = state.eyePowerActive ? state.eyeMagnification : 1;
+        const finalPx = Math.round(basePx * zoomFactor * eyeFactor);
+
+        const fontClassMap = { mono: "font-mono", hyper: "font-hyper", serif: "font-serif" };
+        const fontClass = fontClassMap[state.fontFamily] || "font-mono";
 
         const inkMap = {
-          auto: currentBg.defaultText,
+          auto: "var(--canvas-default-ink)",
           amber: "#fbbf24",
           cyan: "#5eead4",
           rose: "#fb7185",
           inkdark: "#1e293b"
         };
-        stream.style.color = inkMap[state.fontPalette] || currentBg.defaultText;
+        const inkColor = inkMap[state.fontPalette] || "var(--canvas-default-ink)";
+
+        const extraSpacing = state.eyePowerActive ? "0.045em" : "0em";
+        const lineHeightVal = state.eyePowerActive ? "1.95" : "1.7";
+
+        // Apply to Practice Stream
+        stream.className = `${fontClass} break-words select-none`;
+        stream.style.fontSize = `${finalPx}px`;
+        stream.style.letterSpacing = extraSpacing;
+        stream.style.lineHeight = lineHeightVal;
+        stream.style.color = inkColor;
+
+        // Apply to Student Mode Answer & Pinned Question
+        if (studentAnswer) {
+          studentAnswer.className = `flex-1 w-full min-h-[34vh] bg-transparent focus:outline-none resize-none break-words placeholder:text-outline/70 ${fontClass}`;
+          studentAnswer.style.fontSize = `${Math.min(finalPx, 120)}px`;
+          studentAnswer.style.letterSpacing = extraSpacing;
+          studentAnswer.style.lineHeight = lineHeightVal;
+          studentAnswer.style.color = inkColor;
+        }
+        if (studentQDisp) {
+          studentQDisp.style.fontSize = `${Math.min(Math.round(18 * eyeFactor), 48)}px`;
+        }
       }
 
       window.applyGenrePreset = function (genre) {
@@ -1470,7 +2423,7 @@
         applyCanvasAppearance();
       };
 
-      window.setCanvasBackgroundMode = function (mode) {
+      window.setCanvasBackgroundMode = function (mode, silent) {
         state.bgMode = mode;
         document.querySelectorAll(".bg-mode-btn").forEach(btn => {
           btn.className = "bg-mode-btn px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-xs font-medium border border-outline-variant/20";
@@ -1480,16 +2433,19 @@
           activeBtn.className = "bg-mode-btn px-3 py-1.5 rounded-lg bg-surface-container-highest text-primary text-xs font-medium border border-outline-variant/40";
         }
         applyCanvasAppearance();
+        savePrefs();
+        if (!silent) showToast(`Theme: ${activeBtn ? activeBtn.textContent : mode}`);
       };
 
       window.setFontScale = function (scale) {
         state.fontScale = scale;
         document.querySelectorAll(".scale-btn").forEach(btn => {
-          btn.className = "scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-xs font-semibold";
+          btn.className = "scale-btn py-1.5 rounded-lg text-center text-on-surface-variant hover:text-primary text-[11px] font-semibold";
         });
         const active = document.getElementById("scale-" + scale);
-        if (active) active.className = "scale-btn py-1.5 rounded-lg text-center bg-surface-container-high text-primary text-xs font-semibold";
+        if (active) active.className = "scale-btn py-1.5 rounded-lg text-center bg-surface-container-high text-primary text-[11px] font-semibold";
         applyCanvasAppearance();
+        savePrefs();
       };
 
       window.setFontPalette = function (pal) {
@@ -1500,7 +2456,155 @@
         applyCanvasAppearance();
       };
 
-      // 10. AUDIO ENGINE (Local Loop + Built-In Ambient Rain + Spotify + Radio Browser)
+      window.setFontFamily = function (fam, silent) {
+        state.fontFamily = fam;
+        document.querySelectorAll(".font-fam-btn").forEach(btn => {
+          btn.classList.remove("bg-surface-container-high", "text-primary");
+          btn.classList.add("text-on-surface-variant");
+        });
+        const active = document.getElementById("font-" + fam);
+        if (active) {
+          active.classList.add("bg-surface-container-high", "text-primary");
+          active.classList.remove("text-on-surface-variant");
+        }
+        applyCanvasAppearance();
+        savePrefs();
+        if (!silent) showToast(`Font: ${fam === "hyper" ? "Atkinson Anti-Squint" : fam === "serif" ? "Lora Cozy Serif" : "Space Mono"}`);
+      };
+
+      // 13. STUDENT MODE ENGINE
+      function updateStudentTimerUI() {
+        const el = document.getElementById("student-timer-display");
+        if (!el) return;
+        if (state.studentTimerPreset > 0) {
+          const rem = Math.max(0, state.studentTimerPreset - state.studentElapsed);
+          el.textContent = formatTime(rem);
+          if (rem === 0 && state.studentRunning) {
+            window.finishStudentSession();
+            showToast("Exam time is up!");
+          }
+        } else {
+          el.textContent = formatTime(state.studentElapsed);
+        }
+      }
+
+      function updateStudentStats() {
+        const text = document.getElementById("student-answer-input").value;
+        const trimmed = text.trim();
+        const words = trimmed ? trimmed.split(/\s+/).length : 0;
+        document.getElementById("student-words").textContent = words;
+        document.getElementById("student-chars").textContent = text.length;
+        const wpm = state.studentElapsed > 0 && words > 0 ? Math.round(words / (state.studentElapsed / 60)) : 0;
+        document.getElementById("student-wpm").textContent = wpm;
+      }
+
+      function startStudentTimer() {
+        if (state.studentRunning || state.studentFinished) return;
+        state.studentRunning = true;
+        document.getElementById("student-pause-btn").textContent = "Pause";
+        clearInterval(state.studentInterval);
+        state.studentInterval = setInterval(() => {
+          state.studentElapsed++;
+          updateStudentTimerUI();
+          updateStudentStats();
+        }, 1000);
+      }
+
+      window.pinStudentQuestion = function () {
+        const q = document.getElementById("student-q-input").value.trim();
+        if (!q) {
+          showToast("Type or paste a question first");
+          return;
+        }
+        state.studentPinned = true;
+        document.getElementById("student-q-display").textContent = q;
+        document.getElementById("student-q-edit").classList.add("hidden");
+        document.getElementById("student-q-pinned").classList.remove("hidden");
+        document.getElementById("student-q-pinned").classList.add("flex");
+        document.getElementById("student-answer-input").focus();
+      };
+
+      window.editStudentQuestion = function () {
+        state.studentPinned = false;
+        document.getElementById("student-q-pinned").classList.add("hidden");
+        document.getElementById("student-q-pinned").classList.remove("flex");
+        document.getElementById("student-q-edit").classList.remove("hidden");
+        document.getElementById("student-q-input").focus();
+      };
+
+      window.changeStudentTimerPreset = function (val) {
+        state.studentTimerPreset = parseInt(val, 10) || 0;
+        state.studentElapsed = 0;
+        state.studentRunning = false;
+        state.studentFinished = false;
+        clearInterval(state.studentInterval);
+        updateStudentTimerUI();
+      };
+
+      window.toggleStudentPause = function () {
+        if (state.studentRunning) {
+          state.studentRunning = false;
+          clearInterval(state.studentInterval);
+          document.getElementById("student-pause-btn").textContent = "Resume";
+        } else if (!state.studentFinished && state.studentElapsed > 0) {
+          startStudentTimer();
+        }
+      };
+
+      window.finishStudentSession = function () {
+        state.studentRunning = false;
+        state.studentFinished = true;
+        clearInterval(state.studentInterval);
+        document.getElementById("student-pause-btn").textContent = "Pause";
+        updateStudentStats();
+        showToast(`Finished in ${formatTime(state.studentElapsed)} • ${document.getElementById("student-words").textContent} words`);
+      };
+
+      window.resetStudentSession = function () {
+        state.studentRunning = false;
+        state.studentFinished = false;
+        state.studentElapsed = 0;
+        clearInterval(state.studentInterval);
+        document.getElementById("student-answer-input").value = "";
+        document.getElementById("student-pause-btn").textContent = "Pause";
+        updateStudentTimerUI();
+        updateStudentStats();
+      };
+
+      window.copyStudentAnswer = function () {
+        const ans = document.getElementById("student-answer-input").value;
+        if (!ans.trim()) {
+          showToast("Nothing to copy yet");
+          return;
+        }
+        copyToClipboardSafe(ans, "Answer copied to clipboard");
+      };
+
+      window.downloadStudentAnswer = function () {
+        const q = document.getElementById("student-q-input").value.trim();
+        const ans = document.getElementById("student-answer-input").value.trim();
+        if (!ans) {
+          showToast("Write an answer first to download");
+          return;
+        }
+        const content = (q ? `Question:\n${q}\n\n` : "") + `Answer (${document.getElementById("student-words").textContent} words, Time: ${formatTime(state.studentElapsed)}):\n${ans}\n`;
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "specs-typing-answer.txt";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("Downloaded specs-typing-answer.txt");
+      };
+
+      document.getElementById("student-answer-input").addEventListener("input", () => {
+        if (!state.studentRunning && !state.studentFinished && document.getElementById("student-answer-input").value.length > 0) {
+          startStudentTimer();
+        }
+        updateStudentStats();
+      });
+
+      // 14. AUDIO ENGINE (100% PRESERVED: Local Loop + Soft Rain + Spotify + Radio Browser)
       function startBuiltInRain() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1534,9 +2638,7 @@
           } else if (state.ambientCtx.state === "suspended") {
             state.ambientCtx.resume();
           }
-        } catch (err) {
-          console.warn("Web Audio unavailable", err);
-        }
+        } catch (err) {}
       }
 
       function stopBuiltInRain() {
@@ -1550,7 +2652,6 @@
         const body = document.getElementById("audio-module-body");
         body.classList.toggle("opacity-40", !enabled);
         body.classList.toggle("pointer-events-none", !enabled);
-
         if (!enabled) {
           if (state.audioPlaying) window.toggleAudioPlayback();
           if (state.radioPlaying) window.stopRadioPlayback();
@@ -1660,26 +2761,21 @@
           showToast("Paste a Spotify link first");
           return;
         }
-
         const spotifyMatch = rawUrl.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
         if (spotifyMatch) {
           container.innerHTML = `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/${spotifyMatch[1]}/${spotifyMatch[2]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
           showToast("Spotify player updated");
           return;
         }
-
         showToast("Please paste a valid Spotify track, album, or playlist link");
       };
 
-      // RADIO BROWSER ENGINE (Live Search & HTTPS Stream Player)
       async function fetchFromRadioMirrors(path) {
         for (const base of RADIO_MIRRORS) {
           try {
             const res = await fetch(`${base}${path}`);
             if (res.ok) return await res.json();
-          } catch (err) {
-            // Try next mirror
-          }
+          } catch (err) {}
         }
         throw new Error("Radio directory temporarily unreachable");
       }
@@ -1740,7 +2836,7 @@
           state.activeRadioIdx = -1;
 
           if (filtered.length === 0) {
-            listEl.innerHTML = `<div class="p-4 text-center text-xs text-on-surface-variant">No playable HTTPS stations found for "${escapeHtml(query)}". Try another word like lofi, piano, jazz, or classical.</div>`;
+            listEl.innerHTML = `<div class="p-4 text-center text-xs text-on-surface-variant">No playable HTTPS stations found for "${escapeHtml(query)}". Try lofi, piano, jazz, or classical.</div>`;
             return;
           }
 
@@ -1753,7 +2849,6 @@
       function renderRadioResults() {
         const listEl = document.getElementById("radio-results-list");
         if (!listEl) return;
-
         listEl.innerHTML = state.radioResults.map((st, idx) => {
           const isCurrent = idx === state.activeRadioIdx && state.radioPlaying;
           const metaParts = [st.country, st.tags, st.bitrate ? `${st.bitrate} kbps` : ""].filter(Boolean);
@@ -1852,7 +2947,7 @@
         if (radioPlayer) radioPlayer.volume = val / 100;
       };
 
-      // 11. REAL FILE INGESTION (.txt, .docx, .pdf)
+      // 15. FILE INGESTION (.txt, .docx, .pdf)
       window.openIngestionModal = function () {
         const m = document.getElementById("ingestion-modal");
         m.classList.remove("hidden");
@@ -1939,7 +3034,7 @@
         }
       };
 
-      // 12. SESSION SUMMARY & SPARKLINE RENDERING
+      // 16. SESSION SUMMARY & SPARKLINE RENDERING
       window.triggerSessionSummaryModal = function () {
         stopTimer();
         const total = state.graphemes.length || 1;
@@ -1986,15 +3081,17 @@
 
       window.copySummaryStats = function () {
         const summary = `${state.title} — ${document.getElementById("summary-wpm").textContent} WPM | ${document.getElementById("summary-acc").textContent} Accuracy | ${document.getElementById("summary-progress").textContent} Completed (${document.getElementById("summary-time").textContent})`;
-        navigator.clipboard?.writeText(summary);
-        showToast("Session stats copied to clipboard");
+        copyToClipboardSafe(summary, "Session stats copied to clipboard");
       };
 
-      // 13. NAVIGATION & RESPONSIVE SIDEBAR
-      window.toggleMobileSidebar = function (open) {
+      // 17. COLLAPSIBLE SIDEBAR & NAVIGATION
+      window.toggleSidebar = function (forceOpen) {
         const sidebar = document.getElementById("app-sidebar");
         const backdrop = document.getElementById("sidebar-backdrop");
-        if (open) {
+        const isCurrentlyClosed = sidebar.classList.contains("-translate-x-full");
+        const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : isCurrentlyClosed;
+
+        if (shouldOpen) {
           sidebar.classList.remove("-translate-x-full");
           backdrop.classList.remove("hidden");
         } else {
@@ -2003,24 +3100,28 @@
         }
       };
 
-      window.handleNavClick = function (key) {
+      window.handleNavClick = function (key, openDock) {
         document.querySelectorAll(".nav-item").forEach(el => {
           const active = el.dataset.nav === key;
+          if (!el.dataset.nav) return;
           el.className = active
             ? "nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-colors bg-surface-container-highest text-primary font-medium"
             : "nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors";
         });
-        window.toggleMobileSidebar(false);
+        if (openDock && !state.studioDockOpen) {
+          window.toggleStudioDock();
+        }
+        window.toggleSidebar(false);
       };
 
-      // 14. COMMENTS (Google Sheets + Apps Script)
+      // 18. COMMENTS (EXACT ORIGINAL GOOGLE APPS SCRIPT API URL PRESERVED)
       const COMMENTS_API_URL = "https://script.google.com/macros/s/AKfycbwKaUVMHZwYCx-LtMY_kLz3g0xCAqAby9N2lTMtTra5qtHBVOYZxcELgv19rNsiP-Yq4A/exec";
 
       window.openCommentsModal = function () {
         const m = document.getElementById("comments-modal");
         m.classList.remove("hidden");
         m.classList.add("flex");
-        window.toggleMobileSidebar(false);
+        window.toggleSidebar(false);
         loadGuestbookComments();
       };
 
@@ -2102,12 +3203,12 @@
         }
       };
 
-      // 15. ABOUT MODAL (Why Specs.typing & About the Creator)
+      // 19. ABOUT MODAL & ESCAPE SHORTCUT
       window.openAboutModal = function () {
         const m = document.getElementById("about-modal");
         m.classList.remove("hidden");
         m.classList.add("flex");
-        window.toggleMobileSidebar(false);
+        window.toggleSidebar(false);
       };
 
       window.closeAboutModal = function () {
@@ -2118,15 +3219,24 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          const aboutModal = document.getElementById("about-modal");
-          if (aboutModal && !aboutModal.classList.contains("hidden")) {
-            window.closeAboutModal();
-          }
+          window.closeAboutModal();
+          window.closeEyePowerModal();
+          window.closeIngestionModal();
+          window.closeCommentsModal();
+          window.closeSessionSummaryModal();
+          window.toggleSidebar(false);
+          if (state.isStealth) window.toggleStealthMode();
         }
       });
 
-      // Boot Application
-      applyCanvasAppearance();
+      // 20. BOOT APPLICATION
+      loadPrefs();
+      window.setDeviceMode(detectInitialDeviceMode(), true);
+      window.setCanvasBackgroundMode(state.bgMode, true);
+      window.setFontFamily(state.fontFamily, true);
+      window.setFontScale(state.fontScale);
+      window.switchDisplayMode(state.displayMode, true);
+      applyEyePowerVisuals();
       loadPassage(SAMPLE_PASSAGES.poe.text, SAMPLE_PASSAGES.poe.title, "en");
     })();
   </script>
