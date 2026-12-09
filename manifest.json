@@ -1,25 +1,56 @@
 {
-  "name": "Specs.typing",
-  "short_name": "Specs.typing",
-  "description": "A calm, readymade big-font typing website built for spectacle wearers.",
+  "id": "/specs.typing/",
+  "name": "specs.typing — Eye-Comfort Typing Studio",
+  "short_name": "specs.typing",
+  "description": "Free, ad-free, offline-ready typing app built for spectacle wearers (-15.00D scaling), dry eyes, students, and developers.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#10141a",
-  "theme_color": "#10141a",
+  "background_color": "#f5f1e6",
+  "theme_color": "#f5f1e6",
+  "categories": ["education", "productivity", "utilities"],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./icon- 512.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icon- 512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon- 512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Student Exam Mode",
+      "short_name": "Exam",
+      "description": "Launch 5-minute timed Student Exam typing practice",
+      "url": "./index.html?mode=student",
+      "icons": [{ "src": "./icon- 512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Code Writer Mode",
+      "short_name": "Code",
+      "description": "Launch monospace Code Writer precision typing",
+      "url": "./index.html?mode=code",
+      "icons": [{ "src": "./icon- 512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Pure Focus Mode",
+      "short_name": "Pure Focus",
+      "description": "Launch Dynamic glassmorphism workspace",
+      "url": "./index.html?experience=dynamic",
+      "icons": [{ "src": "./icon- 512.png", "sizes": "512x512", "type": "image/png" }]
     }
   ]
 }
