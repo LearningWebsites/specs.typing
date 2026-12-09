@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#10141a" id="meta-theme-color" />
+  <meta name="theme-color" content="#1f222a" id="meta-theme-color" />
   <title>Specs.typing by Anamika Mukherji — Calm Big-Font Typing Space for Spectacle Wearers</title>
   <meta name="description" content="Specs.typing by Anamika Mukherji — a calm, ad-free large-print typing space built for spectacle wearers, students, daily affirmations, and code practice." />
   <meta name="author" content="Anamika Mukherji" />
@@ -59,7 +59,7 @@
   <!-- Fonts & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Epilogue:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Lexend:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
 
   <!-- Document Parsers (.docx & .pdf) -->
@@ -109,221 +109,8 @@
     };
   </script>
 
-  <style>
-    /* =========================================================================
-       COHESIVE FULL-PAGE THEMES (Dark | Light | Pastel Matte 12-Swatch)
-       ========================================================================= */
-    :root, [data-theme="dark"] {
-      --surface: #10141a;
-      --surface-lowest: #0a0e14;
-      --surface-low: #181c22;
-      --surface-mid: #1c2026;
-      --surface-high: #262a31;
-      --surface-highest: #31353c;
-      --primary: #ffffff;
-      --on-primary: #343024;
-      --secondary: #ffb59a;
-      --secondary-container: #723922;
-      --on-secondary-container: #f5a587;
-      --tertiary: #6ffbbe;
-      --tertiary-dim: #4edea3;
-      --on-surface: #dfe2eb;
-      --on-surface-variant: #ccc6bb;
-      --outline: #959086;
-      --outline-variant: #4a463e;
-      --error: #ffb4ab;
-      --canvas-bg: #0a0e14;
-      --canvas-ink: #ffffff;
-      --input-bg: #131820;
-      --input-text: #f3f5f8;
-      --input-placeholder: #8e95a3;
-      --input-border: rgba(149, 144, 134, 0.35);
-    }
-
-    [data-theme="light"] {
-      --surface: #f2efe9;
-      --surface-lowest: #f8f6f2;
-      --surface-low: #ebe7df;
-      --surface-mid: #e3ded4;
-      --surface-high: #d8d2c6;
-      --surface-highest: #ccc5b8;
-      --primary: #1f1b16;
-      --on-primary: #f8f6f2;
-      --secondary: #9a4728;
-      --secondary-container: #e8cfc5;
-      --on-secondary-container: #5c240f;
-      --tertiary: #197859;
-      --tertiary-dim: #146349;
-      --on-surface: #26211b;
-      --on-surface-variant: #4b4339;
-      --outline: #6c6256;
-      --outline-variant: #c4bcae;
-      --error: #b3261e;
-      --canvas-bg: #f8f6f2;
-      --canvas-ink: #1f1b16;
-      --input-bg: #ffffff;
-      --input-text: #1f1b16;
-      --input-placeholder: #787065;
-      --input-border: rgba(108, 98, 86, 0.35);
-    }
-
-    [data-theme="pastel"] {
-      --surface: #f5eee1;
-      --surface-lowest: #fbf7ef;
-      --surface-low: #ede4d4;
-      --surface-mid: #e5dac7;
-      --surface-high: #dbceb8;
-      --surface-highest: #cfc0a7;
-      --primary: #221e18;
-      --on-primary: #fbf7ef;
-      --secondary: #8c4a32;
-      --secondary-container: #e6d1c6;
-      --on-secondary-container: #4f2314;
-      --tertiary: #1f6e56;
-      --tertiary-dim: #185c47;
-      --on-surface: #28231c;
-      --on-surface-variant: #4f473d;
-      --outline: #6b6155;
-      --outline-variant: rgba(65, 55, 45, 0.24);
-      --error: #b3261e;
-      --canvas-bg: #fbf7ef;
-      --canvas-ink: #221e18;
-      --input-bg: #fbf7ef;
-      --input-text: #221e18;
-      --input-placeholder: #73695d;
-      --input-border: rgba(65, 55, 45, 0.3);
-    }
-
-    /* Guaranteed high-contrast theme-aware inputs & textareas */
-    .theme-input {
-      background-color: var(--input-bg) !important;
-      color: var(--input-text) !important;
-      border-color: var(--input-border) !important;
-      caret-color: var(--secondary);
-    }
-    .theme-input::placeholder {
-      color: var(--input-placeholder) !important;
-      opacity: 1;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      overscroll-behavior: none;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(149, 144, 134, 0.28); border-radius: 9999px; }
-
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-
-    /* =========================================================================
-       ZERO-BOUNCE CHARACTER RENDERING ENGINE
-       Every span has identical weight, zero padding, zero margin, zero border.
-       ========================================================================= */
-    #character-rendering-stream {
-      font-weight: 400;
-      text-align: left;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    #character-rendering-stream .ch {
-      display: inline;
-      font-weight: 400;
-      padding: 0;
-      margin: 0;
-      border: 0;
-    }
-    #character-rendering-stream .ch-active {
-      position: relative;
-      background: rgba(255, 181, 154, 0.16);
-      border-radius: 2px;
-    }
-    #character-rendering-stream .ch-active::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.08em;
-      bottom: 0.08em;
-      width: 2.5px;
-      background: var(--secondary);
-      border-radius: 2px;
-      animation: caretBlink 1.1s ease-in-out infinite;
-    }
-    #character-rendering-stream .ch-next {
-      background: rgba(149, 144, 134, 0.16);
-      border-radius: 2px;
-    }
-    #character-rendering-stream .ch-err {
-      color: var(--error);
-      background: rgba(147, 0, 10, 0.28);
-      border-radius: 2px;
-    }
-    #character-rendering-stream .ch-done-prog {
-      opacity: 0.26;
-    }
-    #character-rendering-stream .ch-done-op {
-      color: var(--tertiary-dim);
-    }
-
-    @keyframes caretBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-
-    @keyframes equalizer {
-      0%, 100% { transform: scaleY(0.35); }
-      50% { transform: scaleY(1); }
-    }
-    .eq-playing span {
-      animation: equalizer 0.9s ease-in-out infinite;
-      transform-origin: bottom;
-    }
-    .eq-playing span:nth-child(2n) { animation-delay: 0.15s; }
-    .eq-playing span:nth-child(3n) { animation-delay: 0.3s; }
-    .eq-playing span:nth-child(4n) { animation-delay: 0.45s; }
-
-    /* Teleprompter Single-Line Flow (Auto-activates at 5x-10x Eye Power) */
-    .teleprompter-box {
-      display: flex !important;
-      align-items: center !important;
-      overflow: hidden !important;
-      white-space: nowrap !important;
-      min-height: 36vh;
-    }
-    .teleprompter-track {
-      display: inline-block;
-      white-space: pre;
-      will-change: transform;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Mobile / Tab Transparent Overlaid Input (Never clears mid-word) */
-    #mobile-typing-input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      z-index: 20;
-      resize: none;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: transparent;
-      caret-color: transparent;
-      font-size: 16px;
-      cursor: text;
-    }
-
-    /* Eye Power Active: Mute ambient glow blobs */
-    body.eye-power-active #canvas-glow-1,
-    body.eye-power-active #canvas-glow-2 {
-      opacity: 0 !important;
-    }
-  </style>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
 </head>
 
 <body class="bg-surface font-sans text-on-surface antialiased selection:bg-secondary/30 selection:text-primary min-h-screen flex flex-col">
@@ -354,16 +141,16 @@
       </div>
       <div class="grid grid-cols-3 gap-2.5">
         <button onclick="chooseFirstVisitTheme('dark')" type="button"
-          class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#10141a] text-white border border-white/15 hover:border-[#ffb59a] transition-all">
-          <span class="material-symbols-outlined text-[22px] text-[#ffb59a]">dark_mode</span>
+          class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#1f222a] text-[#cec8bd] border border-[#d49f88]/40 hover:border-[#d49f88] transition-all">
+          <span class="material-symbols-outlined text-[22px] text-[#d49f88]">dark_mode</span>
           <span class="text-xs font-semibold">Dark</span>
-          <span class="text-[10px] opacity-70">Original</span>
+          <span class="text-[10px] opacity-75">Matte Slate</span>
         </button>
         <button onclick="chooseFirstVisitTheme('light')" type="button"
           class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#f8f6f2] text-[#1f1b16] border border-[#c4bcae] hover:border-[#9a4728] transition-all">
           <span class="material-symbols-outlined text-[22px] text-[#9a4728]">light_mode</span>
           <span class="text-xs font-semibold">Light</span>
-          <span class="text-[10px] opacity-75">Bright Ivory</span>
+          <span class="text-[10px] opacity-75">Soft Ivory</span>
         </button>
         <button onclick="chooseFirstVisitTheme('pastel')" type="button"
           class="flex flex-col items-center gap-2 p-3.5 rounded-xl bg-[#f5eee1] text-[#221e18] border border-[#cfc0a7] hover:border-[#1f6e56] transition-all">
@@ -602,7 +389,7 @@
             <div class="flex items-center gap-2 min-w-0">
               <span id="typing-status-dot" class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
               <span id="manuscript-title-tag" class="text-[11px] font-semibold uppercase tracking-wider text-outline truncate">EDGAR ALLAN POE — THE RAVEN</span>
-              <span id="teleprompter-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container shrink-0">Teleprompter</span>
+              <span id="teleprompter-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container shrink-0">Focus Window</span>
             </div>
             <span id="char-index-counter" class="font-mono text-[11px] text-outline shrink-0 tabular-nums">0 / 0 CH</span>
           </div>
@@ -620,7 +407,7 @@
             <div class="flex items-center gap-2.5">
               <span class="flex items-center gap-1 text-tertiary-container font-medium">
                 <span class="material-symbols-outlined text-[14px]">keyboard</span>
-                <span id="focus-hint-text">Click here & start typing</span>
+                <span id="focus-hint-text">Click here &amp; start typing</span>
               </span>
               <span class="hidden sm:inline">• Tab to Reset</span>
             </div>
@@ -628,7 +415,7 @@
               <button onclick="event.stopPropagation(); resetPracticeSession();" type="button"
                 class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-medium transition-colors">Reset</button>
               <button onclick="event.stopPropagation(); openStatReport('practice');" type="button"
-                class="px-3.5 py-1 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold transition-colors">Finish & Stat Report</button>
+                class="px-3.5 py-1 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold transition-colors">Finish &amp; Stat Report</button>
             </div>
           </div>
         </div>
@@ -657,7 +444,7 @@
               <button onclick="clearFreeText()" type="button" class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-medium transition-colors">Clear</button>
             </div>
             <button onclick="openStatReport('free')" type="button"
-              class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold transition-colors">Finish & View Stat Report</button>
+              class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold transition-colors">Finish &amp; View Stat Report</button>
           </div>
         </div>
 
@@ -789,7 +576,7 @@
               <span><strong id="student-chars" class="text-primary">0</strong> chars</span>
               <button onclick="copyStudentAnswer()" type="button" class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-medium">Copy</button>
               <button onclick="downloadStudentAnswer()" type="button" class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-medium">Download .txt</button>
-              <button onclick="openStatReport('student')" type="button" class="px-3.5 py-1 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold">Finish & Stat Report</button>
+              <button onclick="openStatReport('student')" type="button" class="px-3.5 py-1 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold">Finish &amp; Stat Report</button>
             </div>
           </div>
         </div>
@@ -830,7 +617,7 @@
               <button onclick="resetCodeWriter()" type="button" class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-medium transition-colors">Reset</button>
             </div>
             <button onclick="openStatReport('code')" type="button"
-              class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold transition-colors">Finish & View Stat Report</button>
+              class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-container font-semibold transition-colors">Finish &amp; View Stat Report</button>
           </div>
         </div>
 
@@ -849,7 +636,6 @@
 
   <!-- =========================================================================
        SLIDE-OUT CUSTOMIZE DRAWER (Audio/Spotify/Radio, Moods, SM-10XL, Frames)
-       Never reloads or interrupts audio when switching modes!
        ========================================================================= -->
   <div id="drawer-backdrop" onclick="closeCustomizeDrawer()" class="fixed inset-0 z-40 bg-black/55 backdrop-blur-xs hidden"></div>
   <aside id="customize-drawer"
@@ -870,7 +656,7 @@
       <!-- 1. AUDIO & STREAMING DOCK -->
       <section id="drawer-section-audio" class="flex flex-col gap-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-tertiary-container">Audio & Streaming</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-tertiary-container">Audio &amp; Streaming</span>
           <label class="relative inline-flex items-center cursor-pointer">
             <input id="master-audio-toggle" type="checkbox" checked onchange="toggleMasterAudio(this.checked)" class="sr-only peer" />
             <div class="w-10 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tertiary-container"></div>
@@ -880,7 +666,7 @@
         <div id="audio-module-body" class="flex flex-col gap-3 transition-opacity">
           <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/20">
             <button id="tab-local-audio" onclick="switchAudioTab('local')" type="button" class="py-1.5 rounded-lg bg-surface-container-high text-primary text-xs font-medium">Local Loop</button>
-            <button id="tab-external-stream" onclick="switchAudioTab('external')" type="button" class="py-1.5 rounded-lg text-on-surface-variant hover:text-primary text-xs font-medium">Spotify & Radio</button>
+            <button id="tab-external-stream" onclick="switchAudioTab('external')" type="button" class="py-1.5 rounded-lg text-on-surface-variant hover:text-primary text-xs font-medium">Spotify &amp; Radio</button>
           </div>
 
           <!-- Local Loop + Built-In Soft Rain -->
@@ -1034,7 +820,7 @@
 
       <!-- 4. CREATOR FRAMES & STEALTH VIEW -->
       <section class="flex flex-col gap-3 pt-4 border-t border-outline-variant/20">
-        <span class="text-xs font-semibold uppercase tracking-wider text-outline">Creator Frames & Recording</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-outline">Creator Frames &amp; Recording</span>
         <div class="grid grid-cols-4 gap-1.5">
           <button onclick="setAspectRatio('fluid')" type="button" class="ratio-btn py-2 rounded-xl bg-surface-container-high text-primary text-[11px] font-semibold" data-r="fluid">Fluid</button>
           <button onclick="setAspectRatio('16-9')" type="button" class="ratio-btn py-2 rounded-xl bg-surface-container text-on-surface-variant text-[11px] font-semibold" data-r="16-9">16:9 YT</button>
@@ -1051,41 +837,104 @@
   </aside>
 
   <!-- =========================================================================
-       MODAL: EYE POWER CALIBRATION (1x–10x Vector + Teleprompter + UI Boost)
+       MODAL: EYE POWER CALIBRATION (Viewport-Clamped Optical Comfort Engine)
        ========================================================================= -->
   <div id="eye-power-modal" onclick="if(event.target===this) closeEyePowerModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="material-symbols-outlined text-[22px] text-secondary">eyeglasses</span>
-          <h3 class="font-display text-lg text-primary font-semibold">Eye Power Calibration</h3>
+          <div>
+            <h3 class="font-display text-lg text-primary font-semibold leading-tight">Eye Power Calibration</h3>
+            <p class="text-[11px] text-outline">Clamped optical comfort for minus-power &amp; dry eyes</p>
+          </div>
         </div>
         <button onclick="closeEyePowerModal()" type="button" class="p-1.5 rounded-full text-outline hover:text-primary"><span class="material-symbols-outlined text-[20px]">close</span></button>
       </div>
 
-      <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2">
-        <label for="eye-power-input" class="text-xs font-semibold text-primary">Enter your spectacle power (e.g. -7, -8.5, -4)</label>
+      <!-- Quick Presets (No Specs up to -15D) -->
+      <div class="flex flex-col gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Quick Power Presets</span>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+          <button onclick="applyEyePreset(0)" type="button" class="eye-preset-btn py-2 px-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-[11px] font-semibold transition-all" data-p="0">No Specs</button>
+          <button onclick="applyEyePreset(-2)" type="button" class="eye-preset-btn py-2 px-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-[11px] font-semibold transition-all" data-p="-2">-1 to -3D</button>
+          <button onclick="applyEyePreset(-5)" type="button" class="eye-preset-btn py-2 px-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-[11px] font-semibold transition-all" data-p="-5">-3.5 to -6D</button>
+          <button onclick="applyEyePreset(-8)" type="button" class="eye-preset-btn py-2 px-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-[11px] font-semibold transition-all" data-p="-8">-6.5 to -10D</button>
+          <button onclick="applyEyePreset(-12)" type="button" class="eye-preset-btn py-2 px-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-[11px] font-semibold transition-all" data-p="-12">-10.5 to -15D</button>
+        </div>
+      </div>
+
+      <!-- Exact Diopter Input -->
+      <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2">
+        <label for="eye-power-input" class="text-xs font-semibold text-primary">Or enter exact spectacle power (-0.25 to -15)</label>
         <div class="flex gap-2">
-          <input id="eye-power-input" type="number" step="0.25" min="-20" max="10" placeholder="e.g. -7"
+          <input id="eye-power-input" type="number" step="0.25" min="-15" max="0" placeholder="e.g. -7.5"
             onkeydown="if(event.key==='Enter') applyEyePowerInput()"
-            class="flex-1 px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/30 text-sm text-primary focus:outline-none" />
+            class="theme-input flex-1 px-3 py-2 rounded-xl border text-sm focus:outline-none" />
           <button onclick="applyEyePowerInput()" type="button" class="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold">Apply</button>
         </div>
       </div>
 
-      <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2.5">
+      <!-- Clamped Text Size Slider -->
+      <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-primary">Vector Magnification (1x – 10x)</span>
-          <span id="eye-mag-label" class="font-mono text-xs font-bold text-secondary">1.0x</span>
+          <span class="text-xs font-semibold text-primary">Canvas Text Size (Viewport-Clamped)</span>
+          <span id="eye-px-label" class="font-mono text-xs font-bold text-secondary">22px</span>
         </div>
-        <input id="eye-mag-slider" type="range" min="1" max="10" step="0.25" value="1" oninput="setEyeMagnification(this.value)"
+        <input id="eye-px-slider" type="range" min="20" max="72" step="2" value="22" oninput="setEyeFontPx(this.value)"
           class="w-full h-1.5 bg-surface-container-highest rounded-lg accent-secondary cursor-pointer" />
-        <p class="text-[11px] text-outline">5x–10x automatically engages single-line Teleprompter View.</p>
       </div>
 
-      <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20">
-        <span class="text-xs font-medium text-primary">UI Text Boost (Recommended for -7+)</span>
-        <input id="eye-ui-boost" type="checkbox" onchange="toggleUiBoost(this.checked)" class="w-4 h-4 accent-secondary cursor-pointer" />
+      <!-- Center-Focus Column + Optical Spacing -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Center-Focus Column</span>
+          <div class="grid grid-cols-3 gap-1">
+            <button id="lane-full" onclick="setEyeFocusLane('full')" type="button" class="py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold">Full</button>
+            <button id="lane-48ch" onclick="setEyeFocusLane('48ch')" type="button" class="py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold">48ch</button>
+            <button id="lane-38ch" onclick="setEyeFocusLane('38ch')" type="button" class="py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold">38ch</button>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Optical Spacing</span>
+          <div class="grid grid-cols-3 gap-1">
+            <button id="sp-standard" onclick="setEyeSpacing('standard')" type="button" class="py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold">Normal</button>
+            <button id="sp-relaxed" onclick="setEyeSpacing('relaxed')" type="button" class="py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold">Relaxed</button>
+            <button id="sp-wide" onclick="setEyeSpacing('wide')" type="button" class="py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold">Wide</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optical Font Choice -->
+      <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Anti-Crowding Font (English)</span>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="efont-default" onclick="setEyeFont('default')" type="button" class="py-1.5 rounded-lg bg-surface-container-high text-primary text-xs font-semibold">Space Mono</button>
+          <button id="efont-atkinson" onclick="setEyeFont('atkinson')" type="button" class="py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-xs font-semibold font-atkinson">Atkinson</button>
+          <button id="efont-lexend" onclick="setEyeFont('lexend')" type="button" class="py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-xs font-semibold font-lexend">Lexend</button>
+        </div>
+      </div>
+
+      <!-- Warm Anti-Glare Tint Slider -->
+      <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-primary">Warm Anti-Glare Tint</span>
+          <span id="eye-tint-label" class="font-mono text-xs font-bold text-secondary">0%</span>
+        </div>
+        <input id="eye-tint-slider" type="range" min="0" max="15" step="1" value="0" oninput="setEyeTint(this.value)"
+          class="w-full h-1.5 bg-surface-container-highest rounded-lg accent-secondary cursor-pointer" />
+      </div>
+
+      <!-- Soft Focus Window + Scoped UI Boost -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 cursor-pointer">
+          <span class="text-xs font-medium text-primary">3-Line Focus Window</span>
+          <input id="eye-focus-window" type="checkbox" onchange="toggleEyeFocusWindow(this.checked)" class="w-4 h-4 accent-secondary cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 cursor-pointer">
+          <span class="text-xs font-medium text-primary">Crisper UI Labels</span>
+          <input id="eye-ui-boost" type="checkbox" onchange="toggleUiBoost(this.checked)" class="w-4 h-4 accent-secondary cursor-pointer" />
+        </label>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -1151,7 +1000,7 @@
       <div class="flex flex-col gap-2 pt-2 border-t border-outline-variant/20">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-outline">Paste Custom Text or Upload (.txt, .docx, .pdf)</span>
         <textarea id="custom-text-input" rows="3" placeholder="Paste any English, Hindi, or Bengali text here..."
-          class="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 font-mono text-xs text-on-surface focus:outline-none resize-none"></textarea>
+          class="theme-input w-full p-3 rounded-xl border font-mono text-xs focus:outline-none resize-none"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-primary text-xs font-semibold cursor-pointer">
             Upload File (.txt / .docx / .pdf)
@@ -1270,9 +1119,9 @@
 
       <form onsubmit="submitGuestbookComment(event)" class="flex flex-col gap-2.5">
         <input id="gb-name" type="text" maxlength="60" placeholder="Your name (optional)"
-          class="w-full px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface focus:outline-none" />
+          class="theme-input w-full px-3 py-2 rounded-xl border text-xs focus:outline-none" />
         <textarea id="gb-message" rows="3" maxlength="500" required placeholder="Leave a comment or suggestion..."
-          class="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 text-xs text-on-surface focus:outline-none resize-none"></textarea>
+          class="theme-input w-full p-3 rounded-xl border text-xs focus:outline-none resize-none"></textarea>
         <input id="gb-website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <div class="flex items-center justify-between gap-2">
           <span id="gb-status" class="text-[11px] text-outline"></span>
@@ -1356,1721 +1205,9 @@
     Notification
   </div>
 
-  <!-- =========================================================================
-       APPLICATION SCRIPT
-       ========================================================================= -->
-  <script>
-    (function () {
-      "use strict";
-
-      // 1. CLASSIC LITERATURE
-      const CLASSICS = {
-        poe: { title: "EDGAR ALLAN POE — THE RAVEN", lang: "en", text: "Once upon a midnight dreary, while I pondered, weak and weary, over many a quaint and curious volume of forgotten lore—while I nodded, nearly napping, suddenly there came a tapping, as of some one gently rapping, rapping at my chamber door." },
-        sherlock: { title: "ARTHUR CONAN DOYLE — A STUDY IN SCARLET", lang: "en", text: "In the year 1878 I took my degree of Doctor of Medicine of the University of London, and proceeded to Netley to go through the course prescribed for surgeons in the army. Having completed my studies there, I was duly attached to the Fifth Northumberland Fusiliers." },
-        hindi: { title: "मुंशी प्रेमचंद — गबन", lang: "hi", text: "नमस्ते दुनिया। संसार में सबसे बड़ा धर्म सत्य और दया है। जब मनुष्य अपने हृदय को पवित्र रखता है, तब उसकी दृष्टि में सम्पूर्ण जगत निर्मल और सुखद बन जाता है। परिश्रम ही मनुष्य का सच्चा आभूषण है।" },
-        bengali: { title: "রবীন্দ্রনাথ ঠাকুর — গীতাঞ্জলি", lang: "bn", text: "নমস্কার। চিত্ত যেথা ভয়শূন্য, উচ্চ যেথা শির, জ্ঞান যেথা মুক্ত, যেথা গৃহের প্রাচীর আপন প্রাঙ্গণতলে দিবসশর্বরী বসুধারে রাখে নাই খণ্ড ক্ষুদ্র করি— সে স্বর্গে জাগরিত করো হে বিধাতা।" }
-      };
-
-      // 2. DID YOU KNOW? (5 EN, 5 HI, 5 BN)
-      const DYK = {
-        en: [
-          { title: "Ocean Currents & Shipping Routes", text: "Ocean currents are vast streams of water driven by wind pressure, Earth's rotation, and differences in salinity. Ship captains use these currents on long voyages to save both fuel and time. Riding a favorable current increases a vessel's speed while burning less fuel, whereas sailing against a strong current raises both travel time and cost. Because currents shift slightly with the seasons, modern maritime charts record their direction and strength with great care." },
-          { title: "Why Coffee Stays Fresh in Whole Beans", text: "Roasted coffee beans preserve their flavor and aroma much longer than pre-ground coffee. Grinding beans dramatically expands their surface area, exposing delicate oils to oxygen and moisture so they stale quickly. Gases formed during roasting also escape rapidly once the beans are ground. Storing whole beans in an airtight container in a cool, dry place keeps their taste steady, and grinding just before brewing delivers the freshest cup." },
-          { title: "Concrete Expansion Joints in Bridges", text: "Large bridges and elevated highways include narrow gaps at regular intervals known as expansion joints. Metal and concrete expand in summer heat and contract during winter cold. Without room to move, temperature swings would cause cracking or buckling across the structure. Flexible materials fitted inside these joints absorb the pressure safely, creating the gentle rhythmic sound heard when driving across a bridge." },
-          { title: "Battery Self-Discharge & Storage", text: "Every rechargeable battery slowly loses stored energy even when sitting idle, a process called self-discharge. Slow internal chemical reactions drive this gradual drop, and high heat speeds it up considerably. Leaving devices in direct sunlight or warm rooms shortens overall battery lifespan. When storing a device for a long period, keeping the charge at a moderate middle level rather than completely full or empty preserves long-term capacity." },
-          { title: "Acoustic Insulation in Modern Buildings", text: "Reducing noise inside buildings combines dense walls with trapped air layers and soft absorbent materials. Sound travels as waves through the air and bounces back sharply off hard surfaces. Porous panels or thick curtains soak up sound energy to quiet indoor echoes, while double-glazed windows and tightly sealed doors block outside traffic noise. Offices and homes pair both methods together to create a calm indoor atmosphere." }
-        ],
-        hi: [
-          { title: "समुद्री धाराएं और जलमार्ग", text: "समुद्री धाराएं पानी के बड़े बहाव हैं, जो हवा के दबाव, पृथ्वी के घूमने और पानी के खारेपन के अंतर से चलती हैं। जहाजों के कप्तान लंबी यात्रा में ईंधन और समय बचाने के लिए इन धाराओं का उपयोग करते हैं। सही दिशा वाली धारा मिलने से जहाज की गति बढ़ जाती है और कम ईंधन लगता है। इसके उलट, तेज धारा के खिलाफ चलने पर समय और खर्च दोनों बढ़ते हैं। मौसम के अनुसार इन धाराओं की ताकत थोड़ी बदलती भी है। इसलिए आधुनिक समुद्री नक्शों में धाराओं की दिशा और गति को ध्यान से दर्ज किया जाता है।" },
-          { title: "साबुत कॉफी की फलियां", text: "भुनी हुई कॉफी की फलियां पीसी हुई कॉफी की तुलना में स्वाद और खुशबू अधिक समय तक बनाए रखती हैं। पीसते ही कॉफी के छोटे कणों का सतही क्षेत्र बहुत बढ़ जाता है, जिससे हवा और नमी के संपर्क में आने पर तेल जल्दी खराब होते हैं। इसके अलावा, भुनने के दौरान बनी गैस भी पीसने के बाद तेजी से बाहर निकल जाती है। यदि साबुत फलियों को हवाबंद डिब्बे में ठंडी और सूखी जगह रखा जाए, तो उनका स्वाद लंबे समय तक स्थिर रहता है। बेहतर स्वाद के लिए कॉफी को बनाने से ठीक पहले पीसना सबसे व्यावहारिक तरीका माना जाता है।" },
-          { title: "पुलों में विस्तार जोड़", text: "बड़े पुलों और ऊंची सड़कों में नियमित अंतराल पर छोटे जोड़ छोड़े जाते हैं, जिन्हें विस्तार जोड़ कहा जाता है। गर्मी बढ़ने पर धातु और कंक्रीट फैलते हैं, और सर्दी में सिकुड़ते हैं। यदि इन जुड़ावों के लिए जगह न छोड़ी जाए, तो तापमान के बदलाव से ढांचे में दरारें या मोड़ आ सकते हैं। इन जोड़ों में लचीली सामग्री लगाई जाती है, जो फैलने और सिकुड़ने के दबाव को संभाल लेती है। पुल के ऊपर से गुजरते समय हल्की खट-खट की आवाज अक्सर इन्हीं जोड़ों से आती है। यह साधारण व्यवस्था बड़े ढांचों को सुरक्षित और टिकाऊ बनाए रखती है।" },
-          { title: "बैटरी का स्व-डिस्चार्ज", text: "हर रिचार्जेबल बैटरी इस्तेमाल न होने पर भी धीरे-धीरे अपनी ऊर्जा खोती है, जिसे स्व-डिस्चार्ज कहा जाता है। बैटरी के अंदर होने वाली धीमी रासायनिक क्रियाएं इस कमी की मुख्य वजह हैं। अधिक गर्मी में यह प्रक्रिया तेज हो जाती है, इसलिए उपकरणों को तेज धूप या गर्म जगह छोड़ने से बैटरी की उम्र घट सकती है। लंबे समय तक किसी उपकरण को न चलाना हो, तो बैटरी को पूरी तरह खाली या पूरी तरह भरा रखने के बजाय मध्यम स्तर पर रखना बेहतर माना जाता है। इससे बैटरी की क्षमता लंबे समय तक बनी रहती है।" },
-          { title: "इमारतों में ध्वनि रोधन", text: "इमारतों में शोर कम करने के लिए भारी दीवारों के साथ-साथ हवा की परत और नरम सामग्री का उपयोग किया जाता है। आवाज हवा की तरंगों के रूप में आगे बढ़ती है और कठोर सतह से टकराकर वापस लौटती है। कमरे के भीतर गूंज कम करने के लिए छिद्रयुक्त पैनल या मोटे पर्दे लगाए जाते हैं, जो ध्वनि ऊर्जा को सोख लेते हैं। वहीं बाहर का शोर रोकने के लिए दोहरी खिड़कियां और सील किए गए दरवाजे अधिक असरदार होते हैं। दफ्तरों और घरों में शांत माहौल बनाने के लिए इन दोनों तरीकों को एक साथ अपनाया जाता है।" }
-        ],
-        bn: [
-          { title: "সমুদ্রের স্রোত ও জাহাজ চলাচল", text: "সমুদ্রের স্রোত হল জলের বড় প্রবাহ, যা বাতাসের চাপ, পৃথিবীর ঘূর্ণন এবং জলের লবণাক্ততার পার্থক্যের কারণে তৈরি হয়। দীর্ঘ যাত্রায় জ্বালানি ও সময় বাঁচাতে জাহাজের চালকেরা এই স্রোতের সাহায্য নেন। সঠিক দিকের স্রোত পেলে জাহাজের গতি বাড়ে এবং কম জ্বালানি খরচ হয়। উল্টো দিকে, তীব্র স্রোতের বিরুদ্ধে চললে সময় ও খরচ দুটোই বাড়ে। ঋতু অনুযায়ী অনেক স্রোতের শক্তিও কিছুটা বদলায়। তাই আধুনিক সমুদ্রের মানচিত্রে স্রোতের দিক ও গতি সতর্কভাবে লিখে রাখা হয়।" },
-          { title: "আস্ত কফির দানা", text: "ভাজা কফির দানা গুঁড়ো কফির তুলনায় স্বাদ ও গন্ধ অনেক বেশি সময় ধরে রাখে। দানা গুঁড়ো করার সঙ্গে সঙ্গে ছোট কণাগুলোর বাইরের তল অনেক বেড়ে যায়, ফলে বাতাস ও আর্দ্রতার সংস্পর্শে এলে তেল দ্রুত নষ্ট হয়। এ ছাড়া ভাজার সময় তৈরি হওয়া গ্যাসও গুঁড়ো করার পর তাড়াতাড়ি বেরিয়ে যায়। আস্ত দানা যদি বায়ুরোধী পাত্রে ঠান্ডা ও শুকনো জায়গায় রাখা হয়, তবে স্বাদ দীর্ঘদিন ঠিক থাকে। ভালো স্বাদের জন্য কফি বানানোর ঠিক আগে তা গুঁড়ো করা সবচেয়ে কাজের উপায়।" },
-          { title: "সেতুতে প্রসারণ জোড়", text: "বড় সেতু এবং উঁচু সড়কে নির্দিষ্ট দূরত্ব পরপর ছোট ফাঁক বা জোড় রাখা হয়, যাকে প্রসারণ জোড় বলা হয়। গরম বাড়লে ধাতু ও কংক্রিট ফুলে ওঠে, আর শীতে তা সংকুচিত হয়। এই পরিবর্তনের জন্য জায়গা না থাকলে তাপমাত্রার হেরফেরে কাঠামোতে ফাটল বা বাঁক দেখা দিতে পারে। এসব জোড়ে নমনীয় উপাদান বসানো থাকে, যা প্রসারণ ও সংকোচনের চাপ সামলে নেয়। সেতুর ওপর দিয়ে যাওয়ার সময় হালকা শব্দ অনেক সময় এই জোড় থেকেই আসে। এই সাধারণ ব্যবস্থা বড় কাঠামোকে নিরাপদ ও টেকসই রাখে।" },
-          { title: "ব্যাটারির সেলফ-ডিসচার্জ", text: "ব্যবহার না করলেও প্রতিটি রিচার্জেবল ব্যাটারি ধীরে ধীরে নিজস্ব শক্তি হারায়, যাকে সেলফ-ডিসচার্জ বলা হয়। ব্যাটারির ভেতরে চলা ধীর রাসায়নিক বিক্রিয়াই এর প্রধান কারণ। বেশি গরমে এই হার বেড়ে যায়, তাই যন্ত্রপাতি কড়া রোদে বা গরম জায়গায় ফেলে রাখলে ব্যাটারির আয়ু কমতে পারে। অনেক দিন কোনো যন্ত্র চালানোর দরকার না হলে ব্যাটারি একদম খালি বা পুরো ভর্তি না রেখে মাঝামাঝি মাত্রায় রাখা ভালো। এতে ব্যাটারির ক্ষমতা দীর্ঘদিন বজায় থাকে।" },
-          { title: "ভবনে শব্দ কমানোর উপায়", text: "ভবনের ভেতরে শব্দ কমাতে ভারী দেয়ালের পাশাপাশি বাতাসের স্তর এবং নরম উপাদান ব্যবহার করা হয়। শব্দ বাতাসের তরঙ্গের মতো ছড়ায় এবং শক্ত তলে লেগে ফিরে আসে। ঘরের ভেতরের প্রতিধ্বনি কমাতে ছিদ্রযুক্ত প্যানেল বা মোটা পর্দা লাগানো হয়, যা শব্দের শক্তি শুষে নেয়। অন্যদিকে বাইরের শব্দ আটকাতে ডাবল জানলা এবং ভালোভাবে সিল করা দরজা বেশি কার্যকর। বাড়ি বা অফিসে শান্ত পরিবেশ গড়তে এই দুই পদ্ধতি একসাথে কাজে লাগানো হয়।" }
-        ]
-      };
-
-      // 3. DAILY AFFIRMATIONS (0=Sun, 1=Mon, ..., 6=Sat | 5 Variants each in EN, HI, BN)
-      const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const AFFIRMATIONS = {
-        en: {
-          1: [
-            "Today is Monday, and I am stepping into a brand-new week with a completely clean slate and fresh opportunities ahead of me. I know it can feel a little overwhelming to look at a long to-do list right at the start of the week, so I am giving myself permission to take things one step at a time. I do not need to solve every problem or finish everything before tonight; I just need to set a calm, intentional pace and focus on what truly matters. I have the resilience, creativity, and strength to handle whatever lands on my plate today. I hope my morning starts smoothly, my afternoon stays focused, and my evening leaves me feeling proud of simply showing up.",
-            "As I wake up to this Monday, I am reminding myself that past mistakes no longer define my momentum and new possibilities are waiting for me to claim them. Before diving straight into messages and obligations, I am taking a quiet moment to breathe deeply and trust in how capable I really am. I have already navigated and overcome so many challenging weeks, and today will be no different. I will approach my tasks with curiosity rather than dread and treat myself with patience if things move slowly. I hope today unfolds with clarity and steady progress, and that by tonight I can rest easy knowing I gave my honest best.",
-            "Happy Monday to me—today is not a heavy obligation, but an open canvas waiting for my unique energy, ideas, and determination. Every single goal I am working toward begins on ordinary Monday mornings where I simply decide to try my best. Even if I only accomplish one meaningful thing today, that single step breaks inertia and builds momentum for the entire week. I am going to keep my head high, protect my peace from unnecessary distractions, and trust the seeds I am planting right now. I hope this day brings pleasant surprises, calm focus throughout the afternoon, and a peaceful, restorative night ahead.",
-            "As I step into this new week on a Monday morning, I am leaving behind any lingering stress, self-doubt, or unfinished frustration from last week. Today is my fresh opportunity to reset my mindset, clarify my priorities, and move through my hours with grounded confidence. I am equipped with wisdom from my past experiences and the adaptability to handle whatever surprises show up on my schedule. I will remember to hydrate, take short breaks when my mind feels cluttered, and speak to myself like a supportive friend. I hope my day goes smoothly from start to finish and transitions into a relaxing, worry-free evening.",
-            "I am wishing myself a bright, energizing, and deeply productive Monday. The beginning of the week is my ideal moment to align my actions with my biggest aspirations and remember why my efforts matter. I do not need to feel 100 percent motivated right away to make real progress; starting small and letting my momentum build naturally is more than enough. I will tackle my most important task while my focus is fresh and give myself grace along the way. I hope today treats me kindly, brings small victories my way, and ends with a quiet, comforting night of rest."
-          ],
-          2: [
-            "Today is Tuesday, and with Monday behind me, I am ready to find my groove and turn initial intentions into steady, tangible progress. I love how Tuesdays carry a grounded energy—the rush of starting is over, and I can settle into a productive rhythm without end-of-week pressure. I am checking in with myself to see how my energy feels and deciding what deserves my best focus today. I am letting go of perfectionism and aiming for solid, honest effort instead. I hope my workday flows effortlessly, my conversations are warm and positive, and my evening brings well-earned calm.",
-            "As I start this Tuesday, I am reminding myself that real growth rarely happens in giant leaps; it happens on ordinary days when I quietly stick to my commitments even when nobody is watching. I am already in motion, and I will nurture that momentum by staying focused on my own lane instead of comparing my pace to anyone else’s. If obstacles pop up today, I will view them as puzzles to solve rather than reasons to feel defeated. I am resourceful, capable, and steadily moving forward. I hope today goes wonderfully for me and leads into a peaceful, relaxing night.",
-            "I am wishing myself a focused, balanced, and uplifting Tuesday. Today is my reminder that I do not have to sprint through the week to achieve great things; when I move with intention and calm determination, I accomplish far more with half the stress. I am taking a few minutes right now to clear away mental clutter, pick two or three top priorities, and give them my undivided attention. I will be generous with my patience—both toward others and toward myself. I hope my afternoon stays steady, my energy holds strong, and my evening feels light and unhurried.",
-            "It is Tuesday, and as the week picks up speed, I am making sure I take good care of myself along the way. Getting things done feels great, but true success for me comes from balancing hard work with mindfulness, self-respect, and genuine gratitude. I am going to look for small wins to celebrate today, whether that means finishing a tricky task, learning something new, or simply keeping a positive attitude during a busy hour. I believe in my ability to figure things out as I go. I hope today unfolds with ease and leaves me feeling content when tonight arrives.",
-            "Good morning to me on this Tuesday—I am viewing today as the sturdy bridge connecting my Monday plans to my Friday victories. I have already proven I can get started, and now my only job is to keep going with steadiness and heart. I will not let minor setbacks or unexpected changes throw off my entire mood; instead, I will adapt, breathe, and focus on what I can actually control. I bring real value and perspective into everything I do. I hope my day goes smoothly, my mind stays clear, and my night brings deep, uninterrupted sleep."
-          ],
-          3: [
-            "Today is Wednesday, and I have officially reached the midpoint of the week. I am taking a moment right now to pause, breathe deeply, and acknowledge everything I have already navigated since Monday morning. Even though the week has had its busy moments, I see how resilient I have been in showing up and handling my responsibilities. I am using today as a gentle checkpoint to keep what is working, drop unnecessary stress, and recalibrate my focus for the rest of the week. I hope my Wednesday moves along smoothly and transitions into a cozy, refreshing evening.",
-            "As I step into this Wednesday, I am refreshing my perspective and reminding myself that I am completely capable of handling whatever remains on my plate. If my energy feels a little low today, I promise to be extra kind to myself—drink plenty of water, take a breath of fresh air, and tackle my tasks in manageable chunks. Progress does not always look glamorous; sometimes it just looks like staying steady when things get repetitive. I am halfway to the weekend already. I hope today treats me gently, brings small moments of joy, and ends with a restful night.",
-            "I am wishing myself a grounded, peaceful, and productive Wednesday. Being at the crest of the week gives me a great chance to look back with gratitude for how far I have come and look forward with clarity toward what I still want to accomplish. I will not let midweek fatigue trick me into doubting my capabilities or losing sight of my goals. I know how to adapt, refocus, and rise to the occasion whenever it counts. I hope my day feels balanced and rewarding, and that tonight I can unwind without a single worry on my mind.",
-            "Happy Wednesday to me—I am taking a quiet second to appreciate my own staying power. Anyone can feel excited on a Monday or relieved on a Friday, but showing up with integrity, focus, and grace on an ordinary Wednesday is where my real strength shines. If my to-do list feels crowded today, I am giving myself permission to prioritize ruthlessly and release anything that is not truly urgent. My well-being matters just as much as my output. I hope my afternoon goes smoothly and leads into a warm, peaceful evening where I can truly relax.",
-            "Today is Wednesday, and I am letting it serve as a refreshing reset button right in the middle of my week. Whatever went sideways on Monday or Tuesday belongs to the past; right now, I have twenty-four fresh hours to choose my attitude, set healthy boundaries, and focus on solutions rather than stressors. I am stronger, wiser, and more resourceful than any challenge sitting on my schedule today. I will approach my tasks with a calm mind and treat myself with warmth. I hope my day goes remarkably well and sets me up for a serene, comforting night."
-          ],
-          4: [
-            "Today is Thursday, and with the weekend finally visible on the horizon, I am channeling my focus to tie up loose ends and set myself up for an easy Friday. I have already weathered the heaviest part of the week, proving once again just how capable and adaptable I am. I am bringing my best energy to the tasks that matter most today while keeping my mindset light and optimistic. Every effort I make right now is clearing space for real relaxation soon. I hope my Thursday is productive and smooth, and that my evening feels calm and rewarding.",
-            "As I begin this Thursday, I want to recognize how much ground I have covered this week—every conversation, decision, and completed task has brought me right here. I love the quiet, rewarding momentum of a Thursday, which makes it ideal for finishing ongoing projects and clearing away small clutter before the week winds down. I am not going to rush through today just to get to Friday; instead, I want to stay present and take pride in doing good work at a steady pace. I hope my day goes well from morning till dusk and ends with a cozy night.",
-            "I am wishing myself an inspiring, smooth, and deeply fulfilling Thursday. As the week enters its home stretch, I am reminding myself that finishing strong does not mean exhausting myself—it means focusing intentionally on what truly needs my attention and letting the rest go. I trust the skills, intuition, and experience I have built over time to guide me through today with grace. I will also make sure to carve out a few moments for something that genuinely lifts my spirits. I hope my day flows easily and leads into a peaceful, restorative evening.",
-            "Today is Thursday, and I am viewing it as the runway that sets me up for a victorious Friday takeoff. I have shown real persistence all week long, even during moments when things felt demanding or busy. I am giving myself full credit for that dedication today and using that positive momentum to tackle whatever remains on my priority list. At the same time, I remember that my worth is never defined solely by how much I check off a list. I hope my Thursday brings good energy, kind moments, and a deeply relaxing night ahead.",
-            "Good morning to me on this Thursday—I am letting today’s energy be a blend of focused determination and upbeat anticipation for the rest ahead. I have navigated twists, turns, and responsibilities all week, and I am still standing strong with plenty to be proud of. I will approach today’s tasks one by one with a clear mind and an open heart, knowing I do not have to be perfect to make meaningful progress. I hope my afternoon goes smoothly, my evening brings joy, and tonight I sleep soundly knowing I did great."
-          ],
-          5: [
-            "Today is Friday, and I made it to the finish line of another week—I deserve to take a genuine moment to celebrate my effort, resilience, and persistence. Whether I conquered every single goal on my list or simply navigated a demanding stretch with my integrity intact, I showed up and gave what I had, and that is always enough. I am using today to wrap up my final tasks with pride and mentally transition out of work mode. I hope my Friday goes smoothly and transitions into an evening full of relief, comfort, and joy.",
-            "As I wake up to this Friday, I am soaking in that special end-of-week magic—the satisfaction of looking back at days of steady effort combined with the bright anticipation of a weekend belonging entirely to me. I am channeling this upbeat energy into finishing my remaining tasks cleanly so I can close out the day completely guilt-free. I will celebrate my small wins along the way, because those minor victories are what build major achievements. I hope my Friday treats me wonderfully, my evening is full of good vibes, and my night brings total relaxation.",
-            "I am wishing myself a joyful, breezy, and triumphant Friday. As I move through the final hours of the workweek, I am giving myself permission to let go of any lingering perfectionism or stress. Whatever gets done today is plenty, and whatever waits until Monday will still be there when I am fresh and rested. I take pride in the patience, problem-solving, and dedication I brought to the table over the past five days. I hope my day wraps up smoothly and opens the door to a lively, refreshing evening and a peaceful night.",
-            "Today is Friday, and I am celebrating my own stamina, adaptability, and quiet determination. Thinking back on all the moments this week when I kept going even when I felt tired makes me genuinely proud of my inner strength. I am approaching today with a grateful heart and a relaxed, confident mindset as I tie up loose ends and prepare to sign off. I do not need to earn rest through exhaustion; rest is something I deserve naturally. I hope my Friday goes effortlessly and leads into a wonderful, carefree night.",
-            "Happy Friday to me—I am letting today’s energy be upbeat, purposeful, and celebratory from start to finish. I have navigated another full week of responsibilities, and now the doors to the weekend are swinging wide open. I will focus on completing my top priorities with clarity so that when my day winds down, my mind is completely free to unwind. I plan to treat myself to something comforting tonight, whether that is good food, favorite music, or quiet time. I hope my Friday goes brilliantly and kicks off an amazing weekend."
-          ],
-          6: [
-            "Today is Saturday, and I am embracing this wide-open invitation to slow down, breathe deeply, and step away from the constant pressure to be productive. I spend so much of my week meeting deadlines and showing up for other obligations, so today I am showing up purely for myself. Whether I choose to sleep in, explore somewhere new, dive into a favorite hobby, or sit quietly with a warm drink, I will do whatever genuinely nourishes my spirit. I hope my Saturday feels unhurried and joyful, and that my evening and night are filled with deep peace.",
-            "As I start this Saturday, I am leaving alarms, schedules, and heavy to-do lists behind, because my only real responsibility today is to rest, recharge, and enjoy life. I remind myself that slowing down is not laziness; it is essential for living a healthy, balanced life. I am going to step away from screens when I can, soak in some fresh air, and let my mind wander freely without worrying about next week. I hope my Saturday brings laughter, good food, and comforting moments, leading into a cozy, restful night.",
-            "I am wishing myself a bright, refreshing, and deeply restorative Saturday. Today belongs entirely to me, free from the rush and structure of the weekday grind. I want to notice the small, joyful moments that often get overlooked during busy weeks—the warmth of sunlight, an unhurried conversation, or doing something purely for fun. I do not need to optimize my weekend or turn every moment into a chore; simply enjoying my life is more than enough. I hope my Saturday unfolds beautifully and ends with a calm, happy evening.",
-            "Today is Saturday, and it feels like a gentle exhale after a long, active week. I have worked hard, carried responsibilities, and made countless decisions, so now I am letting my mind and body truly unwind. I will be intentional about protecting my peace today—saying yes to things that energize me and feeling completely comfortable saying no to anything that drains my battery. Whether I spend today out and about or curled up at home, I honor what I actually need. I hope my Saturday is wonderful and my night is deeply rejuvenating.",
-            "Happy Saturday to me—today is my golden opportunity to reconnect with everything that makes me feel like myself outside of work and obligations. I am moving at my own natural rhythm, eating something delicious, laughing wholeheartedly, and allowing myself to be fully present wherever I am. Life is meant to be experienced and savored, not just checked off a list. I am letting go of any worry about chores or upcoming plans for a while. I hope my day is filled with warmth and simple pleasures, transitioning into a serene, comforting night."
-          ],
-          0: [
-            "Today is Sunday, and I am letting it be a soft, comforting sanctuary where I can gently recharge my batteries and restore my inner peace. There is no need for me to rush, stress, or try to organize my entire life before Monday arrives. Instead, I am focusing on moving slowly, nurturing my body with good rest, and creating a calm environment that keeps me grounded. I will take a quiet moment to appreciate what went well this past week. I hope my Sunday feels serene and restorative, and that tonight I drift into a peaceful, worry-free sleep.",
-            "As I wake up to this Sunday, I am viewing today as a peaceful bridge between the week I just completed and the fresh opportunities waiting ahead. I am using these quiet hours to reset my space, clear away mental clutter, and tend to my emotional well-being with kindness and patience. If thoughts about Monday start creeping in, I will gently remind myself that tomorrow will take care of itself—right now, my only job is to be present. I hope my Sunday fills my cup and leads into a calm, comforting evening and night.",
-            "I am wishing myself a serene, grounding, and deeply nourishing Sunday. Sundays carry a gentle energy that invites me to pause, reflect, and realign with what truly matters in my life. I am giving myself permission to release any regrets or unfinished business from the past week; every experience taught me something valuable, and now I am free to move forward lighter and wiser. I will take care of myself today with small acts of love and rest. I hope my Sunday goes gently and wraps up with a deeply restful night.",
-            "Today is Sunday, and I am honoring my need for rest, clarity, and quiet renewal. I do not need to spend today frantically preparing for the week ahead to be successful; in fact, the very best preparation I can do is allow my mind and nervous system to truly relax. I am breathing deeply, letting go of tension in my shoulders, and savoring the unhurried pace of the hours. I trust that I am capable and ready for whatever comes next. I hope my Sunday is peaceful from morning till evening and ends with a wonderful night’s sleep.",
-            "Happy Sunday to me—may today wrap me in a sense of calm, gratitude, and quiet confidence as I rest and reset. Looking back over the past seven days, I acknowledge my growth, my patience, and the effort I poured into my life; I accomplished more than I realize. I am spending today doing things that bring me gentle joy and steady my spirit, free from pressure or hurry. As evening approaches, I will let my mind settle with the reassuring thought that a fresh week brings new possibilities. I hope my Sunday is deeply soothing and my night is completely peaceful."
-          ]
-        },
-        hi: {
-          1: [
-            "आज सोमवार है और मैं एक नए सप्ताह की शुरुआत शांत मन और ताजा ऊर्जा के साथ कर रहा हूं। मुझे आज सब कुछ एक साथ पूरा करने की जरूरत नहीं है, बस एक कदम आगे बढ़ाना काफी है। मेरा यह दिन सहज, केंद्रित और संतोषजनक बीतेगा।",
-            "इस सोमवार की सुबह मैं पुरानी चिंताओं को पीछे छोड़कर नई संभावनाओं का स्वागत करता हूं। मैं अपने काम को धैर्य और साफ सोच के साथ पूरा करूंगा। शाम तक मुझे अपने ईमानदार प्रयास पर गर्व होगा।",
-            "सोमवार मेरे लिए बोझ नहीं बल्कि अपने विचारों और मेहनत को नई दिशा देने का अवसर है। आज किया गया एक छोटा सार्थक काम पूरे सप्ताह की गति तय करेगा। मैं अपनी शांति की रक्षा करूंगा और शांत मन से आगे बढूंगा।",
-            "नए सप्ताह के इस पहले दिन मैं अपने मन को हल्का और लक्ष्य को स्पष्ट रखूंगा। बीच-बीच में पानी पीना और छोटा विराम लेना मुझे तरोताजा रखेगा। आज का दिन सुचारु और सुखद रहेगा।",
-            "मैं अपने लिए एक ऊर्जावान और शांत सोमवार की कामना करता हूं। छोटी शुरुआत से भी बड़ी प्रगति का रास्ता खुलता है। आज मुझे छोटे-छोटे सुंदर परिणाम मिलेंगे और रात को गहरी नींद आएगी।"
-          ],
-          2: [
-            "आज मंगलवार है और अब मैं अपने काम की सहज लय पकड़ चुका हूं। पूर्णता के पीछे भागने के बजाय मैं ठोस और ईमानदार प्रयास पर ध्यान दूंगा। मेरा आज का दिन सरल और सकारात्मक रहेगा।",
-            "असली प्रगति साधारण दिनों में चुपचाप किए गए निरंतर प्रयास से आती है। मैं अपनी गति पर भरोसा रखूंगा और किसी और से तुलना नहीं करूंगा। आज की हर चुनौती को मैं शांत मन से सुलझा लूंगा।",
-            "मैं अपने लिए एक संतुलित और स्पष्ट मंगलवार की कामना करता हूं। आज मैं दो या तीन जरूरी काम चुनकर उन पर पूरा ध्यान दूंगा। धैर्य और शांति के साथ मेरा काम आसानी से पूरा होगा।",
-            "मंगलवार की व्यस्तता के बीच भी मैं अपनी सेहत और मन की शांति का पूरा ध्यान रखूंगा। आज की छोटी सफलताओं के लिए मैं आभारी रहूंगा। शाम को मन हल्का और संतुष्ट रहेगा।",
-            "मंगलवार मेरे सप्ताह की योजनाओं को आगे बढ़ाने वाला मजबूत पुल है। छोटे बदलावों से मैं घबराऊंगा नहीं, बल्कि शांत रहकर आगे बढूंगा। आज का दिन स्पष्ट और फलदायी होगा।"
-          ],
-          3: [
-            "आज बुधवार है और मैं सप्ताह के मध्य तक पहुंच चुका हूं। मैं एक पल रुककर अब तक किए गए अपने प्रयासों की सराहना करता हूं। बाकी सप्ताह के लिए मैं शांत मन से अपनी ऊर्जा संभालूंगा।",
-            "इस बुधवार मैं खुद के प्रति थोड़ा और दयालु रहूंगा। यदि थकान लगे तो मैं ताजी हवा लूंगा और काम को छोटे हिस्सों में बांटकर पूरा करूंगा। मेरा आज का दिन कोमल और सुखद रहेगा।",
-            "सप्ताह के बीच का यह दिन मुझे आभार और नई स्पष्टता देता है। मैं अपनी क्षमताओं पर भरोसा रखूंगा और अनावश्यक तनाव को जाने दूंगा। आज की शाम मेरे लिए शांत और आरामदायक होगी।",
-            "साधारण बुधवार को ईमानदारी और धैर्य से निभाना ही मेरी असली ताकत है। आज मैं केवल जरूरी कामों को प्राथमिकता दूंगा और अपनी सेहत का ध्यान रखूंगा। दोपहर सहज और शाम सुकून भरी रहेगी।",
-            "आज बुधवार मेरे लिए मन को ताजा करने का सुंदर अवसर है। बीते दिनों की उलझनों को छोड़कर मैं आज के समाधान पर ध्यान दूंगा। मेरा दिन संतुलित और शांत बीतेगा।"
-          ],
-          4: [
-            "आज गुरुवार है और सप्ताहांत अब करीब दिखाई दे रहा है। मैं आज अधूरे कामों को शांत मन से समेटकर कल के दिन को आसान बनाऊंगा। मेरी मेहनत मुझे सुकून भरे आराम की ओर ले जा रही है।",
-            "इस गुरुवार मैं सप्ताह भर की अपनी प्रगति को सम्मान के साथ देखता हूं। जल्दबाजी करने के बजाय मैं स्थिर गति से अच्छा काम करूंगा। आज का दिन सुबह से शाम तक सहज रहेगा।",
-            "मैं अपने लिए एक प्रेरणादायक और शांत गुरुवार की कामना करता हूं। थककर नहीं बल्कि समझदारी से ध्यान केंद्रित करके मैं अपने काम पूरे करूंगा। आज कुछ पल अपनी खुशी के लिए भी निकालूंगा।",
-            "पूरे सप्ताह मैंने कठिन समय में भी धैर्य बनाए रखा है, इसके लिए मैं खुद को श्रेय देता हूं। मेरा मूल्य केवल काम की सूची से तय नहीं होता। आज का दिन सकारात्मक ऊर्जा से भरा रहेगा।",
-            "आज गुरुवार को मैं स्पष्ट सोच और शांत उत्साह के साथ आगे बढूंगा। एक-एक करके काम निपटाने से मन हल्का रहेगा। रात को मैं निश्चिंत होकर अच्छी नींद लूंगा।"
-          ],
-          5: [
-            "आज शुक्रवार है और मैंने एक और सप्ताह पूरी लगन से पूरा किया है। मैंने जो भी प्रयास किया, वह पर्याप्त और सराहनीय है। आज के काम निपटाकर मैं सुकून भरी शाम का स्वागत करूंगा।",
-            "शुक्रवार की सुबह अपने साथ संतोष और सप्ताहांत की हल्की खुशी लेकर आई है। मैं बचे हुए काम साफ-सुथरे ढंग से पूरे करके मन को मुक्त करूंगा। आज की शाम आनंद और आराम से भरी होगी।",
-            "मैं अपने लिए एक हल्के-फुल्के और सफल शुक्रवार की कामना करता हूं। जो काम आज पूरा हो वह अच्छा, और जो बचे वह सोमवार तक आराम से इंतजार कर सकता है। मेरी शाम ताजगी भरी रहेगी।",
-            "आज शुक्रवार को मैं अपने धैर्य और सहनशक्ति का उत्सव मनाता हूं। आराम मेरा स्वाभाविक अधिकार है, इसके लिए खुद को थकाना जरूरी नहीं। मेरा दिन सरल और शाम चिंतामुक्त रहेगी।",
-            "आज के शुक्रवार को मैं स्पष्टता और प्रसन्नता के साथ पूरा करूंगा। शाम को अच्छे भोजन, संगीत या शांत समय के साथ खुद को आराम दूंगा। यह सप्ताहांत मेरे लिए बहुत सुखद होगा।"
-          ],
-          6: [
-            "आज शनिवार है और मैं बिना किसी जल्दबाजी के धीमे चलने की अनुमति खुद को देता हूं। आज का दिन पूरी तरह मेरे आराम और पसंद के कामों के लिए है। मेरा शनिवार शांत और आनंददायक बीतेगा।",
-            "इस शनिवार मैं घड़ी और भारी योजनाओं को एक तरफ रखकर केवल जीवन का आनंद लूंगा। धीमे होना आलस्य नहीं बल्कि संतुलित जीवन की जरूरत है। आज मुझे ताजी हवा, मुस्कान और सुकून मिलेगा।",
-            "मैं अपने लिए एक ताजगी भरे और शांत शनिवार की कामना करता हूं। आज मैं धूप की गर्माहट और छोटी खुशियों को महसूस करूंगा। मेरी शाम हल्की और मन प्रसन्न रहेगा।",
-            "शनिवार एक व्यस्त सप्ताह के बाद गहरी और शांत सांस जैसा है। आज मैं अपनी शांति की रक्षा करूंगा और वही करूंगा जो मुझे ऊर्जा दे। रात को मुझे गहरा आराम मिलेगा।",
-            "आज शनिवार मेरे लिए खुद से फिर जुड़ने का सुंदर दिन है। मैं अपनी स्वाभाविक गति से चलूंगा और वर्तमान पल का पूरा आनंद लूंगा। मेरा पूरा दिन स्नेह और शांति से भरा रहेगा।"
-          ],
-          0: [
-            "आज रविवार है और मैं इसे अपने मन और शरीर को शांत करने का कोमल समय मानता हूं। सोमवार की चिंता किए बिना मैं आज धीमे चलूंगा और अच्छा आराम करूंगा। रात को मुझे शांत और गहरी नींद आएगी।",
-            "इस रविवार मैं अपने कमरे और मन दोनों को हल्का और व्यवस्थित करूंगा। कल की बात कल पर छोड़कर मैं आज के शांत पल में रहूंगा। मेरा रविवार सुकून से भरा रहेगा।",
-            "मैं अपने लिए एक शांत और पोषण देने वाले रविवार की कामना करता हूं। बीते सप्ताह की हर सीख को स्वीकार करके मैं हल्के मन से आगे बढूंगा। आज का दिन मेरे लिए बहुत कोमल रहेगा।",
-            "आज रविवार को मैं अपने आराम और मानसिक स्पष्टता को पूरा सम्मान देता हूं। शांत मन ही आने वाले सप्ताह की सबसे अच्छी तैयारी है। मेरा दिन शांतिपूर्ण और सुखद रहेगा।",
-            "इस रविवार मैं बीते सात दिनों के अपने धैर्य और प्रयास के लिए आभारी हूं। आज मैं वे छोटे काम करूंगा जो मेरे मन को प्रसन्न रखते हैं। मेरी शाम और रात पूरी तरह शांत रहेंगी।"
-          ]
-        },
-        bn: {
-          1: [
-            "আজ সোমবার, আর আমি শান্ত মন ও নতুন আশা নিয়ে একটি নতুন সপ্তাহ শুরু করছি। সব কাজ একসাথে শেষ করার চাপ না নিয়ে আমি একটি একটি করে এগোব। আমার সকাল, দুপুর ও সন্ধ্যা সহজ ও সুন্দর কাটবে।",
-            "এই সোমবারের সকালে পুরনো ভুলের কথা ভুলে আমি নতুন সুযোগের দিকে তাকাব। কাজের আগে একটু গভীর শ্বাস নিয়ে নিজের ওপর ভরসা রাখব। দিন শেষে নিজের সৎ চেষ্টার জন্য মনে শান্তি থাকবে।",
-            "সোমবার আমার কাছে ভারী বোঝা নয়, বরং নিজের ভাবনা সাজিয়ে নেওয়ার একটি খোলা দিন। আজ একটি ভালো কাজ করলেই পুরো সপ্তাহের ছন্দ তৈরি হবে। আমি অকারণ চাপ থেকে দূরে থেকে শান্ত মনে কাজ করব।",
-            "নতুন সপ্তাহের শুরুতে আমি গত সপ্তাহের ক্লান্তি ও দুশ্চিন্তা সরিয়ে রাখছি। মাঝে মাঝে জল খাব, একটু বিরতি নেব এবং নিজের সাথে বন্ধুর মতো কথা বলব। আজকের দিনটি মসৃণ ও আনন্দময় হবে।",
-            "আমি নিজের জন্য একটি উজ্জ্বল ও শান্ত সোমবার কামনা করছি। ছোট করে শুরু করলেও ধীরে ধীরে সুন্দর গতি তৈরি হয়। আজ ছোট ছোট সাফল্য আসবে এবং রাতে আরামের ঘুম হবে।"
-          ],
-          2: [
-            "আজ মঙ্গলবার, আর সোমবারের তাড়াহুড়ো পেরিয়ে আমি নিজের কাজের ছন্দ খুঁজে পাচ্ছি। নিখুঁত হওয়ার চাপ ছেড়ে আমি শান্ত মনে সৎ চেষ্টা করব। আজকের দিনটি সহজ ও স্বস্তিদায়ক কাটবে।",
-            "আসল উন্নতি সাধারণ দিনগুলোতে নীরবে নিজের কাজ করে যাওয়ার মধ্য দিয়ে আসে। কারো সাথে তুলনা না করে আমি নিজের গতিতে এগিয়ে যাব। কোনো বাধা এলে শান্ত মাথায় তার সমাধান করব।",
-            "আমি নিজের জন্য একটি স্থির ও ভারসাম্যপূর্ণ মঙ্গলবার চাইছি। আজ দুটি বা তিনটি দরকারি কাজ বেছে নিয়ে তাতে মন দেব। ধৈর্য ও শান্তি সাথে থাকলে কাজ অনেক সহজে শেষ হয়।",
-            "মঙ্গলবারের ব্যস্ততার মধ্যেও আমি নিজের শরীর ও মনের যত্ন নেব। আজকের ছোট ভালো মুহূর্তগুলোর জন্য আমি মনে মনে কৃতজ্ঞ থাকব। দিন শেষে মন হালকা ও খুশি থাকবে।",
-            "মঙ্গলবার আমার সপ্তাহের পরিকল্পনাগুলো এগিয়ে নেওয়ার শক্ত সাঁকো। ছোট কোনো বদলে মন খারাপ না করে আমি শান্ত থেকে মানিয়ে নেব। আজ আমার মন পরিষ্কার থাকবে এবং রাত শান্ত হবে।"
-          ],
-          3: [
-            "আজ বুধবার, আর আমি সপ্তাহের মাঝপথে পৌঁছে গেছি। একটু থেমে আমি সোমবার থেকে করা নিজের সব চেষ্টাকে মনে মনে সাধুবাদ জানাচ্ছি। বাকি সপ্তাহের জন্য আমি শান্তভাবে নিজের শক্তি গুছিয়ে নেব।",
-            "এই বুধবার আমি নিজের প্রতি একটু বেশি সদয় থাকব। ক্লান্ত লাগলে একটু তাজা হাওয়া নেব এবং কাজগুলো ছোট ভাগে ভাগ করে করব। আজকের দিনটি কোমল ও আনন্দময় কাটুক।",
-            "সপ্তাহের মাঝের এই দিনটি আমাকে কৃতজ্ঞতা ও নতুন স্পষ্টতা দেয়। মাঝসপ্তাহের ক্লান্তিতে আমি নিজের সামর্থ্যের ওপর ভরসা হারাব না। আজকের সন্ধ্যা আমার জন্য শান্ত ও আরামদায়ক হবে।",
-            "সাধারণ একটি বুধবারে ধৈর্য ও সততা নিয়ে কাজ করে যাওয়াই আমার আসল শক্তি। আজ কেবল জরুরি কাজগুলোকে গুরুত্ব দিয়ে আমি নিজের ভালো থাকার খেয়াল রাখব। বিকেল ও সন্ধ্যা স্বস্তিতে কাটবে।",
-            "আজ বুধবার আমার মনকে নতুন করে গুছিয়ে নেওয়ার সুন্দর সুযোগ। আগের দুদিনের ঝামেলা ছেড়ে আমি আজকের ভালো দিকগুলোতে মন দেব। আমার দিনটি শান্ত ও সুন্দরভাবে কাটবে।"
-          ],
-          4: [
-            "আজ বৃহস্পতিবার, আর ছুটির দিন এখন বেশ কাছাকাছি। আমি আজ বাকি কাজগুলো গুছিয়ে নিয়ে কালকের দিনটিকে সহজ করে তুলব। আমার আজকের চেষ্টা আগামীকালের আরামের পথ তৈরি করছে।",
-            "এই বৃহস্পতিবার আমি সারা সপ্তাহের নিজের অগ্রগতিকে সম্মান জানাই। তাড়াহুড়ো না করে আমি স্থির গতিতে সুন্দর কাজ করে যাব। সকাল থেকে সন্ধ্যা পর্যন্ত দিনটি শান্তভাবে কাটবে।",
-            "আমি নিজের জন্য একটি সতেজ ও তৃপ্তিদায়ক বৃহস্পতিবার কামনা করছি। নিজেকে ক্লান্ত না করে আমি কেবল দরকারি কাজে মন দেব। আজ নিজের আনন্দের জন্যও কিছুটা সময় রাখব।",
-            "সারা সপ্তাহ ব্যস্ততার মাঝেও আমি হাল ছাড়িনি, এর জন্য আমি নিজেকে ধন্যবাদ জানাই। কেবল কাজের তালিকা দিয়ে আমার মূল্য মাপা যায় না। আজকের দিনটি ভালো অনুভূতিতে ভরে উঠবে।",
-            "আজ বৃহস্পতিবার আমি পরিষ্কার মন ও হালকা আনন্দ নিয়ে কাজ করব। একটি একটি করে কাজ শেষ করলে মন অনেক হালকা লাগে। রাতে আমি নিশ্চিন্তে শান্তির ঘুম ঘুমাব।"
-          ],
-          5: [
-            "আজ শুক্রবার, আর আমি আরও একটি সপ্তাহ সুন্দরভাবে পার করলাম। আমি যতটা চেষ্টা করেছি, তা সত্যিই যথেষ্ট ও প্রশংসার যোগ্য। আজকের শেষ কাজগুলো গুছিয়ে আমি স্বস্তির সন্ধ্যা উপভোগ করব।",
-            "শুক্রবারের সকালে সারা সপ্তাহের চেষ্টার তৃপ্তি আর ছুটির দিনের আনন্দ মিশে আছে। বাকি কাজগুলো পরিচ্ছন্নভাবে শেষ করে আমি মনকে হালকা করব। আজকের সন্ধ্যা আনন্দ ও বিশ্রামে কাটবে।",
-            "আমি নিজের জন্য একটি হাসিখুশি ও হালকা শুক্রবার কামনা করছি। আজ যতটা হয় তাতেই আমি খুশি থাকব, আর বাকিটা সোমবারের জন্য রেখে দেব। আমার সন্ধ্যা সতেজ ও শান্ত হবে।",
-            "আজ শুক্রবার আমি নিজের ধৈর্য ও সহনশীলতাকে মনে মনে উদযাপন করছি। বিশ্রাম আমার স্বাভাবিক অধিকার, তার জন্য নিজেকে ভেঙে ফেলার দরকার নেই। আজকের দিন ও রাত আরামে কাটুক।",
-            "শুভ শুক্রবার—আজ আমি স্পষ্ট মন ও আনন্দ নিয়ে সপ্তাহের শেষ দিনটি কাটাব। সন্ধ্যায় প্রিয় গান, ভালো খাবার বা নীরব সময়ে নিজেকে আরাম দেব। আমার ছুটির দিনগুলো দারুণ কাটবে।"
-          ],
-          6: [
-            "আজ শনিবার, আর কোনো তাড়াহুড়ো ছাড়াই ধীরে চলার সুন্দর সুযোগ আমার সামনে। সারা সপ্তাহ অনেক দায়িত্ব সামলেছি, তাই আজ কেবল নিজের জন্য সময় দেব। আমার শনিবার আনন্দে ও শান্তিতে কাটুক।",
-            "এই শনিবার আমি ঘড়ি ও কাজের তালিকা সরিয়ে রেখে বিশ্রাম নেব। ধীরে চলা আলস্য নয়, বরং সুস্থ ও সুন্দর জীবনের জন্য খুব জরুরি। আজ তাজা হাওয়া, হাসি আর আরামে দিনটি কাটবে।",
-            "আমি নিজের জন্য একটি সতেজ ও আরামদায়ক শনিবার কামনা করছি। রোদের উষ্ণতা বা প্রিয় কোনো শখের মতো ছোট আনন্দে আজ মন ভরবে। দিনটি সুন্দরভাবে কেটে শান্ত সন্ধ্যায় পৌঁছাবে।",
-            "শনিবার ব্যস্ত সপ্তাহের পর একটি গভীর ও স্বস্তির নিশ্বাসের মতো। আজ আমি নিজের শান্তি রক্ষা করব এবং যা আমাকে আনন্দ দেয় তাই করব। রাতের ঘুম হবে গভীর ও তৃপ্তির।",
-            "শুভ শনিবার—আজ নিজের আসল ছন্দে ফিরে আসার দারুণ দিন। আমি তাড়াহুড়ো না করে প্রতিটি সুন্দর মুহূর্ত উপভোগ করব। আমার পুরো দিনটি উষ্ণতা ও সরল আনন্দে ভরে থাকুক।"
-          ],
-          0: [
-            "আজ রবিবার, আর আমি একে নিজের মন ও শরীরকে শান্ত করার কোমল দিন হিসেবে দেখছি। সোমবারের কথা ভেবে অস্থির না হয়ে আমি আজ ধীরে চলব ও বিশ্রাম নেব। রাতে শান্তির ঘুম হবে।",
-            "এই রবিবার আমি নিজের ঘর ও মনকে হালকাভাবে গুছিয়ে নেব। কালকের কাজ কাল ভাবা যাবে, এখন কেবল এই শান্ত মুহূর্তে থাকা জরুরি। আমার রবিবার স্বস্তিতে ভরে উঠবে।",
-            "আমি নিজের জন্য একটি শান্ত ও প্রাণবন্ত রবিবার কামনা করছি। গত সপ্তাহের সব অভিজ্ঞতা থেকে শিক্ষা নিয়ে আমি হালকা মনে সামনে এগোব। আজকের দিনটি কোমল ও আরামদায়ক কাটবে।",
-            "আজ রবিবার আমি নিজের বিশ্রাম ও মনের স্পষ্টতাকে গুরুত্ব দিচ্ছি। শান্ত মনই আগামী সপ্তাহের সবচেয়ে ভালো প্রস্তুতি। সকাল থেকে রাত পর্যন্ত আমার দিনটি নিরিবিলি ও সুন্দর কাটুক।",
-            "শুভ রবিবার—গত সাত দিনের নিজের ধৈর্য ও চেষ্টার জন্য আমি কৃতজ্ঞ। আজ আমি সেই ছোট কাজগুলো করব যা আমার মনকে শান্তি দেয়। আমার সন্ধ্যা ও রাত সম্পূর্ণ শান্তিপূর্ণ থাকবে।"
-          ]
-        }
-      };
-
-      const RADIO_MIRRORS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
-      const COMMENTS_API_URL = "https://script.google.com/macros/s/AKfycbwKaUVMHZwYCx-LtMY_kLz3g0xCAqAby9N2lTMtTra5qtHBVOYZxcELgv19rNsiP-Yq4A/exec";
-      const FONT_SCALES = [
-        { id: "sm", label: "SM", rem: 1.0 }, { id: "md", label: "MD", rem: 1.15 }, { id: "lg", label: "LG", rem: 1.35 },
-        { id: "xl", label: "XL", rem: 1.6 }, { id: "2xl", label: "2XL", rem: 1.9 }, { id: "3xl", label: "3XL", rem: 2.3 },
-        { id: "4xl", label: "4XL", rem: 2.8 }, { id: "5xl", label: "5XL", rem: 3.4 }, { id: "6xl", label: "6XL", rem: 4.1 },
-        { id: "7xl", label: "7XL", rem: 4.8 }, { id: "8xl", label: "8XL", rem: 5.6 }, { id: "9xl", label: "9XL", rem: 6.4 },
-        { id: "10xl", label: "10XL", rem: 7.2 }
-      ];
-
-      const PASTEL_PALETTES = [
-        { id: "warm-cream", name: "Warm Cream", bg: "#f5eee1", card: "#fbf7ef", ink: "#221e18", mid: "#e8decb", high: "#dcd0b9", accent: "#8c4a32" },
-        { id: "soft-sage", name: "Soft Sage", bg: "#e5efe5", card: "#f0f6f0", ink: "#1c261e", mid: "#d4e3d4", high: "#c5d8c5", accent: "#2b6b4c" },
-        { id: "dusty-rose", name: "Dusty Rose", bg: "#f4e5e8", card: "#faf0f2", ink: "#2a1d21", mid: "#e8d3d8", high: "#dcc2c8", accent: "#8f3b52" },
-        { id: "lavender-mist", name: "Lavender Mist", bg: "#ece7f5", card: "#f5f2fa", ink: "#211c2b", mid: "#dcd4ec", high: "#cec3e3", accent: "#5c4294" },
-        { id: "powder-blue", name: "Powder Blue", bg: "#e4edf6", card: "#eff5fb", ink: "#19242e", mid: "#d1e0ee", high: "#c0d3e6", accent: "#2c5f8a" },
-        { id: "butter-vanilla", name: "Butter Vanilla", bg: "#f7f1db", card: "#fcf9eb", ink: "#262216", mid: "#ebe2c2", high: "#dfd3ac", accent: "#85631b" },
-        { id: "peach-sorbet", name: "Peach Sorbet", bg: "#f7e9e0", card: "#fcf3ed", ink: "#2b1f19", mid: "#ebd6c9", high: "#dfc4b3", accent: "#9e4d29" },
-        { id: "mint-frost", name: "Mint Frost", bg: "#e2f0ec", card: "#edf7f4", ink: "#182724", mid: "#cfe4de", high: "#bdd8d0", accent: "#1f705e" },
-        { id: "lilac-blush", name: "Lilac Blush", bg: "#f1e6f2", card: "#f9f1f9", ink: "#281d28", mid: "#e4d2e6", high: "#d8c0da", accent: "#7c3f82" },
-        { id: "apricot-sand", name: "Apricot Sand", bg: "#f4e7d6", card: "#faf1e6", ink: "#292016", mid: "#e8d5bd", high: "#dcc4a6", accent: "#8f5424" },
-        { id: "periwinkle-fog", name: "Periwinkle Fog", bg: "#e5e9f6", card: "#eff2fb", ink: "#1c2130", mid: "#d3daf0", high: "#c2cbe8", accent: "#3c5096" },
-        { id: "pistachio-tea", name: "Pistachio Tea", bg: "#ebf2e0", card: "#f4f8eb", ink: "#202618", mid: "#dce6cc", high: "#cddbb8", accent: "#4b6e24" }
-      ];
-
-      // 4. STATE
-      const state = {
-        mode: "practice", // practice | free | student | code
-        theme: "dark",    // dark | light | pastel
-        pastelId: "warm-cream",
-        canvasSurface: "default",
-        genre: "none",
-        aspectRatio: "fluid",
-        deviceMode: "pc",
-        displayMode: "progressive",
-        zoom: 100,
-        fontScaleIdx: 2, // LG
-        fontPalette: "auto",
-        eyePowerActive: false,
-        eyePowerVal: 0,
-        eyeMag: 1,
-        uiBoost: false,
-        isStealth: false,
-
-        // Practice
-        title: CLASSICS.poe.title,
-        lang: "en",
-        isAffirmation: false,
-        affLang: "en",
-        affDay: new Date().getDay(),
-        affVariantIdx: 0,
-        graphemes: [],
-        statuses: [],
-        typedIndex: 0,
-        totalKeystrokes: 0,
-        correctKeystrokes: 0,
-        startTime: null,
-        elapsed: 0,
-        timer: null,
-        wpmHistory: [],
-        peakWpm: 0,
-        isComposing: false,
-
-        // Free Type
-        freeStart: null, freeElapsed: 0, freeTimer: null, freeHistory: [], freePeak: 0,
-
-        // Student
-        stuSubMode: "normal", // normal | exam
-        stuPinned: false,
-        stuPreset: 0,
-        stuElapsed: 0,
-        stuRunning: false,
-        stuFinished: false,
-        stuWarned: false,
-        stuTimer: null,
-        stuHistory: [],
-        stuPeak: 0,
-        examItems: [{ question: "", answer: "" }],
-        examActiveIdx: 0,
-
-        // Code Writer
-        codeStart: null,
-        codeElapsed: 0,
-        codeTimer: null,
-        codeHistory: [],
-        codePeak: 0,
-        codeTabSpaces: 2,
-
-        // Audio & Radio
-        audioMasterOn: true,
-        audioPlaying: false,
-        hasCustomAudio: false,
-        ambientCtx: null,
-        ambientGain: null,
-        radioResults: [],
-        activeRadioIdx: -1,
-        radioPlaying: false,
-
-        // Report
-        lastReportText: ""
-      };
-
-      // 5. UTILITIES
-      const _esc = document.createElement("div");
-      function esc(s) { _esc.textContent = s; return _esc.innerHTML; }
-
-      function splitGraphemes(str, norm = false) {
-        const t = norm ? str.replace(/\r\n/g, "\n").replace(/\s+/g, " ").trim() : str;
-        if (typeof Intl !== "undefined" && Intl.Segmenter) {
-          return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(t), s => s.segment);
-        }
-        return Array.from(t);
-      }
-
-      function normKey(c) { return c.replace(/[—–]/g, "-").replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); }
-
-      function detectScript(text) {
-        if (/[\u0980-\u09FF]/.test(text)) return "bn";
-        if (/[\u0900-\u097F]/.test(text)) return "hi";
-        return "en";
-      }
-
-      function fmtTime(sec) {
-        const safe = Math.max(0, Math.floor(sec));
-        const h = Math.floor(safe / 3600);
-        const m = Math.floor((safe % 3600) / 60);
-        const s = safe % 60;
-        return h > 0
-          ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
-          : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById("toast-notification");
-        el.textContent = msg;
-        el.classList.remove("opacity-0");
-        clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.add("opacity-0"), 2800);
-      }
-
-      function copySafe(text, msg) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); showToast(msg || "Copied to clipboard"); }
-        catch (e) { showToast("Press Ctrl+C to copy"); }
-        finally { document.body.removeChild(ta); }
-      }
-
-      function downloadTxt(filename, content) {
-        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        a.click();
-        URL.revokeObjectURL(a.href);
-      }
-
-      function updateAudioDot() {
-        document.getElementById("audio-live-dot").classList.toggle("hidden", !(state.audioPlaying || state.radioPlaying));
-      }
-
-      // 6. THEME & FIRST-VISIT COMFORT (Dark | Light | Pastel Matte 12 Swatches)
-      const THEME_HEX = { dark: "#10141a", light: "#f2efe9", pastel: "#f5eee1" };
-
-      function applyPastelVars(id) {
-        const p = PASTEL_PALETTES.find(x => x.id === id) || PASTEL_PALETTES[0];
-        state.pastelId = p.id;
-        const root = document.documentElement;
-        if (state.theme === "pastel") {
-          root.style.setProperty("--surface", p.bg);
-          root.style.setProperty("--surface-lowest", p.card);
-          root.style.setProperty("--surface-low", p.mid);
-          root.style.setProperty("--surface-mid", p.mid);
-          root.style.setProperty("--surface-high", p.high);
-          root.style.setProperty("--surface-highest", p.high);
-          root.style.setProperty("--primary", p.ink);
-          root.style.setProperty("--on-primary", p.card);
-          root.style.setProperty("--secondary", p.accent);
-          root.style.setProperty("--on-surface", p.ink);
-          root.style.setProperty("--on-surface-variant", p.ink);
-          root.style.setProperty("--canvas-bg", p.card);
-          root.style.setProperty("--canvas-ink", p.ink);
-          root.style.setProperty("--input-bg", p.card);
-          root.style.setProperty("--input-text", p.ink);
-          root.style.setProperty("--input-border", "rgba(40, 35, 30, 0.28)");
-          document.getElementById("meta-theme-color").setAttribute("content", p.bg);
-        } else {
-          ["--surface", "--surface-lowest", "--surface-low", "--surface-mid", "--surface-high", "--surface-highest",
-           "--primary", "--on-primary", "--secondary", "--on-surface", "--on-surface-variant",
-           "--canvas-bg", "--canvas-ink", "--input-bg", "--input-text", "--input-border"].forEach(k => root.style.removeProperty(k));
-        }
-        const nameEl = document.getElementById("active-pastel-name");
-        if (nameEl) nameEl.textContent = p.name;
-        renderPastelSwatches();
-      }
-
-      function renderPastelSwatches() {
-        const makeBtn = (p, sizeCls) => `
-          <button onclick="selectPastelSwatch('${p.id}')" type="button" title="${p.name}" aria-label="${p.name}"
-            class="${sizeCls} rounded-full border transition-transform hover:scale-110 ${state.theme === "pastel" && state.pastelId === p.id ? "ring-2 ring-offset-1 ring-primary scale-110" : "border-black/20"}"
-            style="background:${p.bg};"></button>`;
-        const hEl = document.getElementById("header-pastel-swatches");
-        const dEl = document.getElementById("drawer-pastel-swatches");
-        if (hEl) hEl.innerHTML = PASTEL_PALETTES.map(p => makeBtn(p, "w-5 h-5")).join("");
-        if (dEl) dEl.innerHTML = PASTEL_PALETTES.map(p => makeBtn(p, "w-7 h-7 mx-auto")).join("");
-      }
-
-      window.selectPastelSwatch = function (id, silent) {
-        state.pastelId = id;
-        try { localStorage.setItem("specs_pastel_pref", id); } catch (e) {}
-        if (state.theme !== "pastel") {
-          window.setPageTheme("pastel", true);
-        } else {
-          applyPastelVars(id);
-          applyAppearance();
-        }
-        const p = PASTEL_PALETTES.find(x => x.id === id);
-        if (!silent && p) showToast(`Pastel Matte: ${p.name}`);
-      };
-
-      window.setPageTheme = function (theme, silent) {
-        const cleanTheme = theme === "matte" ? "pastel" : theme;
-        state.theme = cleanTheme;
-        document.documentElement.setAttribute("data-theme", cleanTheme);
-        document.getElementById("meta-theme-color").setAttribute("content", THEME_HEX[cleanTheme] || "#10141a");
-        ["dark", "light", "pastel"].forEach(t => {
-          const b = document.getElementById("theme-btn-" + t);
-          if (b) b.className = t === cleanTheme
-            ? "px-2.5 py-1 rounded-full bg-surface-container-highest text-primary text-[11px] font-semibold transition-all"
-            : "px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold transition-all";
-        });
-        document.getElementById("pastel-swatch-bar").classList.toggle("hidden", cleanTheme !== "pastel");
-        applyPastelVars(state.pastelId);
-        try { localStorage.setItem("specs_theme_pref", cleanTheme); } catch (e) {}
-        applyAppearance();
-        if (!silent) showToast(`Surface: ${cleanTheme === "pastel" ? "Pastel Matte" : cleanTheme.charAt(0).toUpperCase() + cleanTheme.slice(1)}`);
-      };
-
-      window.chooseFirstVisitTheme = function (theme) {
-        window.setPageTheme(theme, true);
-        window.dismissFirstVisit();
-      };
-
-      window.dismissFirstVisit = function () {
-        document.getElementById("first-visit-modal").classList.add("hidden");
-        document.getElementById("first-visit-modal").classList.remove("flex");
-        try { localStorage.setItem("specs_theme_chosen", "1"); } catch (e) {}
-      };
-
-      // 7. WORKSPACE MODE SWITCHER (Practice | Free Type | Student | Code Writer)
-      window.switchWorkspaceMode = function (mode) {
-        state.mode = mode;
-        ["practice", "free", "student", "code"].forEach(m => {
-          const tab = document.getElementById("mode-tab-" + m);
-          const view = document.getElementById("view-" + m);
-          const active = m === mode;
-          tab.className = active
-            ? "flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all"
-            : "flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all";
-          view.classList.toggle("hidden", !active);
-          view.classList.toggle("flex", active);
-        });
-
-        const isP = mode === "practice";
-        document.getElementById("practice-quick-controls").classList.toggle("hidden", !isP);
-        document.getElementById("practice-hud-wrap").classList.toggle("hidden", !isP);
-        document.getElementById("affirmation-bar").classList.toggle("hidden", !(isP && state.isAffirmation));
-        document.getElementById("affirmation-bar").classList.toggle("flex", isP && state.isAffirmation);
-
-        if (isP) window.focusTypingInput();
-        else if (mode === "free") document.getElementById("free-type-input").focus();
-        else if (mode === "code") document.getElementById("code-writer-input").focus();
-      };
-
-      // 8. PRACTICE ENGINE (ZERO-BOUNCE + DUAL PC / MOBILE-TAB)
-      function loadPassage(text, title, lang, isAff = false) {
-        clearInterval(state.timer);
-        state.title = title || "CUSTOM TEXT";
-        state.lang = lang || detectScript(text);
-        state.isAffirmation = isAff;
-        state.graphemes = splitGraphemes(text, true);
-        state.statuses = new Array(state.graphemes.length).fill("pending");
-        state.typedIndex = 0;
-        state.totalKeystrokes = 0;
-        state.correctKeystrokes = 0;
-        state.startTime = null;
-        state.elapsed = 0;
-        state.wpmHistory = [];
-        state.peakWpm = 0;
-
-        document.getElementById("manuscript-title-tag").textContent = state.title;
-        document.getElementById("typing-status-dot").className = "w-2 h-2 rounded-full bg-outline shrink-0";
-        document.getElementById("mobile-typing-input").value = "";
-        document.getElementById("typing-scroll-container").scrollTop = 0;
-
-        document.getElementById("affirmation-bar").classList.toggle("hidden", !(state.mode === "practice" && isAff));
-        document.getElementById("affirmation-bar").classList.toggle("flex", state.mode === "practice" && isAff);
-
-        applyAppearance();
-        updatePracticeMetrics();
-        renderStream();
-      }
-
-      function startPracticeTimer() {
-        if (state.startTime !== null) return;
-        state.startTime = Date.now();
-        document.getElementById("typing-status-dot").className = "w-2 h-2 rounded-full bg-tertiary-container animate-pulse shrink-0";
-        state.timer = setInterval(() => {
-          state.elapsed = Math.floor((Date.now() - state.startTime) / 1000);
-          const w = calcPracticeWpm();
-          if (w > 0) {
-            state.wpmHistory.push(w);
-            if (w > state.peakWpm) state.peakWpm = w;
-          }
-          updatePracticeMetrics();
-        }, 1000);
-      }
-
-      function calcPracticeWpm() {
-        if (!state.startTime) return 0;
-        const mins = Math.max((Date.now() - state.startTime) / 60000, 1 / 30);
-        const ok = state.statuses.filter(s => s === "correct").length;
-        return Math.round((ok / 5) / mins);
-      }
-
-      function calcPracticeAcc() {
-        if (state.totalKeystrokes === 0) return 100;
-        return Math.round((state.correctKeystrokes / state.totalKeystrokes) * 1000) / 10;
-      }
-
-      function updatePracticeMetrics() {
-        const tot = state.graphemes.length || 1;
-        const wpm = calcPracticeWpm();
-        const acc = calcPracticeAcc();
-        const pct = Math.min(100, Math.round((state.typedIndex / tot) * 100));
-        document.getElementById("hud-wpm").textContent = `${wpm} WPM`;
-        document.getElementById("hud-accuracy").textContent = `${acc}%`;
-        document.getElementById("hud-timer").textContent = fmtTime(state.elapsed);
-        document.getElementById("hud-progress").textContent = `${pct}%`;
-        document.getElementById("hud-progress-bar").style.width = `${pct}%`;
-        document.getElementById("char-index-counter").textContent = `${state.typedIndex} / ${state.graphemes.length} CH`;
-        document.getElementById("wpm-gauge-circle").style.strokeDashoffset = 56.5 - (56.5 * (pct / 100));
-      }
-
-      function renderStream() {
-        const container = document.getElementById("character-rendering-stream");
-        const scrollBox = document.getElementById("typing-scroll-container");
-        const tot = state.graphemes.length;
-        const idx = state.typedIndex;
-        const isTele = state.eyePowerActive && state.eyeMag >= 5;
-        document.getElementById("teleprompter-badge").classList.toggle("hidden", !isTele);
-
-        let html = "";
-        for (let i = 0; i < idx; i++) {
-          const ch = esc(state.graphemes[i]);
-          const cls = state.statuses[i] === "error"
-            ? "ch ch-err"
-            : (state.displayMode === "progressive" ? "ch ch-done-prog" : "ch ch-done-op");
-          html += `<span class="${cls}">${ch}</span>`;
-        }
-
-        if (idx < tot) {
-          const ac = state.graphemes[idx] === " " ? "\u00A0" : esc(state.graphemes[idx]);
-          html += `<span id="active-caret-char" class="ch ch-active">${ac}</span>`;
-        }
-
-        if (state.displayMode === "progressive") {
-          for (let j = idx + 1; j < Math.min(tot, idx + 4); j++) {
-            const nc = state.graphemes[j] === " " ? "\u00A0" : esc(state.graphemes[j]);
-            html += `<span class="ch ch-next">${nc}</span>`;
-          }
-          if (tot - (idx + 4) > 0) html += `<span class="ch opacity-20"> •••</span>`;
-        } else {
-          html += `<span class="ch opacity-85">${state.graphemes.slice(idx + 1).map(esc).join("")}</span>`;
-        }
-
-        if (isTele) {
-          container.classList.add("teleprompter-box");
-          container.innerHTML = `<span id="teleprompter-track" class="teleprompter-track">${html}</span>`;
-          requestAnimationFrame(() => {
-            const tr = document.getElementById("teleprompter-track");
-            const ct = document.getElementById("active-caret-char");
-            if (tr && ct) tr.style.transform = `translateX(-${Math.max(0, ct.offsetLeft - container.clientWidth * 0.35)}px)`;
-          });
-        } else {
-          container.classList.remove("teleprompter-box");
-          container.innerHTML = html;
-          // Gentle internal container scroll (zero bounce!)
-          const ct = document.getElementById("active-caret-char");
-          if (ct && scrollBox) {
-            const ctTop = ct.offsetTop;
-            const viewH = scrollBox.clientHeight;
-            if (ctTop > scrollBox.scrollTop + viewH * 0.72) {
-              scrollBox.scrollTop = ctTop - viewH * 0.3;
-            } else if (ctTop < scrollBox.scrollTop) {
-              scrollBox.scrollTop = Math.max(0, ctTop - 24);
-            }
-          }
-        }
-      }
-
-      // PC Input
-      const rawInput = document.getElementById("raw-typing-input");
-      const mobileInput = document.getElementById("mobile-typing-input");
-
-      function processPcInput(str) {
-        if (!str || state.typedIndex >= state.graphemes.length) return;
-        startPracticeTimer();
-        for (const ch of splitGraphemes(str)) {
-          if (state.typedIndex >= state.graphemes.length) break;
-          state.totalKeystrokes++;
-          if (normKey(ch) === normKey(state.graphemes[state.typedIndex])) {
-            state.statuses[state.typedIndex] = "correct";
-            state.correctKeystrokes++;
-          } else {
-            state.statuses[state.typedIndex] = "error";
-          }
-          state.typedIndex++;
-        }
-        updatePracticeMetrics();
-        renderStream();
-        if (state.typedIndex >= state.graphemes.length) {
-          clearInterval(state.timer);
-          window.openStatReport("practice");
-        }
-      }
-
-      rawInput.addEventListener("compositionstart", () => { state.isComposing = true; });
-      rawInput.addEventListener("compositionend", e => {
-        state.isComposing = false;
-        if (state.deviceMode !== "pc") return;
-        processPcInput(e.target.value);
-        e.target.value = "";
-      });
-      rawInput.addEventListener("input", e => {
-        if (state.deviceMode !== "pc" || state.isComposing) return;
-        processPcInput(e.target.value);
-        e.target.value = "";
-      });
-      rawInput.addEventListener("keydown", e => {
-        if (state.deviceMode !== "pc") return;
-        if (e.key === "Backspace") {
-          e.preventDefault();
-          if (state.typedIndex > 0) {
-            state.typedIndex--;
-            state.statuses[state.typedIndex] = "pending";
-            updatePracticeMetrics();
-            renderStream();
-          }
-        } else if (e.key === "Tab") {
-          e.preventDefault();
-          window.resetPracticeSession();
-        }
-      });
-
-      // Mobile / Tab Live Buffer Input (Never clears mid-word)
-      function syncMobileBuffer() {
-        let s = "";
-        for (let i = 0; i < state.typedIndex; i++) s += state.graphemes[i];
-        if (mobileInput.value !== s) mobileInput.value = s;
-      }
-
-      function processMobileBuffer() {
-        if (state.deviceMode === "pc" || state.mode !== "practice") return;
-        const typed = splitGraphemes(mobileInput.value.replace(/\r?\n/g, " "));
-        const len = Math.min(typed.length, state.graphemes.length);
-        if (len > 0) startPracticeTimer();
-        if (len > state.typedIndex) {
-          for (let i = state.typedIndex; i < len; i++) {
-            state.totalKeystrokes++;
-            if (normKey(typed[i]) === normKey(state.graphemes[i])) state.correctKeystrokes++;
-          }
-        }
-        for (let i = 0; i < state.graphemes.length; i++) {
-          state.statuses[i] = i < len ? (normKey(typed[i]) === normKey(state.graphemes[i]) ? "correct" : "error") : "pending";
-        }
-        state.typedIndex = len;
-        updatePracticeMetrics();
-        renderStream();
-        if (state.typedIndex >= state.graphemes.length && state.graphemes.length > 0) {
-          clearInterval(state.timer);
-          window.openStatReport("practice");
-        }
-      }
-      mobileInput.addEventListener("input", processMobileBuffer);
-      mobileInput.addEventListener("compositionend", processMobileBuffer);
-
-      window.setDeviceMode = function (dev, silent) {
-        state.deviceMode = dev;
-        ["pc", "tab", "mobile"].forEach(d => {
-          document.getElementById("dev-" + d).className = d === dev
-            ? "px-2 py-1 rounded-full text-[11px] font-semibold bg-surface-container-high text-primary"
-            : "px-2 py-1 rounded-full text-[11px] font-semibold text-on-surface-variant hover:text-primary";
-        });
-        const touch = dev !== "pc";
-        mobileInput.classList.toggle("hidden", !touch);
-        if (touch) syncMobileBuffer();
-        document.getElementById("focus-hint-text").textContent = touch ? "Tap here & type" : "Click here & start typing";
-        if (!silent) showToast(`Device: ${dev.toUpperCase()}`);
-      };
-
-      window.focusTypingInput = function () {
-        if (state.mode !== "practice") return;
-        if (state.deviceMode !== "pc") {
-          mobileInput.focus();
-          try { mobileInput.setSelectionRange(mobileInput.value.length, mobileInput.value.length); } catch (e) {}
-        } else {
-          rawInput.focus({ preventScroll: true });
-        }
-      };
-
-      window.handleCanvasTap = function (e) {
-        if (state.mode !== "practice") return;
-        if (e && e.target && e.target.closest("button, select, input, textarea") && e.target.id !== "mobile-typing-input") return;
-        window.focusTypingInput();
-      };
-
-      window.switchDisplayMode = function (m) {
-        state.displayMode = m;
-        document.getElementById("btn-mode-a").className = m === "progressive"
-          ? "px-2.5 py-1 rounded-full bg-surface-container-highest text-primary text-[11px] font-semibold transition-all"
-          : "px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold transition-all";
-        document.getElementById("btn-mode-b").className = m === "opaque"
-          ? "px-2.5 py-1 rounded-full bg-surface-container-highest text-primary text-[11px] font-semibold transition-all"
-          : "px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold transition-all";
-        renderStream();
-        window.focusTypingInput();
-      };
-
-      window.toggleFullHud = function (show) {
-        document.getElementById("sticky-telemetry-hud").classList.toggle("hidden", !show);
-        document.getElementById("show-stats-pill").classList.toggle("hidden", show);
-        document.getElementById("show-stats-pill").classList.toggle("flex", !show);
-      };
-
-      window.resetPracticeSession = function () {
-        loadPassage(state.graphemes.join(""), state.title, state.lang, state.isAffirmation);
-        window.focusTypingInput();
-      };
-
-      // 9. DAILY AFFIRMATIONS (Local Weekday + 5-Week Rotation + 1 Bonus Switch/Day Cap)
-      function getLocalDateKey() {
-        const d = new Date();
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      }
-
-      function getWeekNumber() {
-        return Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
-      }
-
-      function getUserOrder() {
-        try {
-          const saved = localStorage.getItem("specs_aff_order");
-          if (saved) return JSON.parse(saved);
-          const arr = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5);
-          localStorage.setItem("specs_aff_order", JSON.stringify(arr));
-          return arr;
-        } catch (e) { return [0, 1, 2, 3, 4]; }
-      }
-
-      window.openDailyAffirmation = function () {
-        state.affDay = new Date().getDay();
-        const order = getUserOrder();
-        const baseIdx = order[(getWeekNumber() + state.affDay) % 5];
-        const todayKey = getLocalDateKey();
-        let bonusUsed = false;
-        try { bonusUsed = localStorage.getItem("specs_aff_bonus_" + todayKey) === "1"; } catch (e) {}
-        state.affVariantIdx = bonusUsed ? (baseIdx + 1) % 5 : baseIdx;
-        if (state.mode !== "practice") window.switchWorkspaceMode("practice");
-        loadCurrentAffirmation();
-      };
-
-      function loadCurrentAffirmation() {
-        const list = AFFIRMATIONS[state.affLang][state.affDay] || AFFIRMATIONS.en[1];
-        const text = list[state.affVariantIdx % list.length];
-        const dayName = DAYS[state.affDay];
-        document.getElementById("aff-weekday-badge").textContent = `${dayName} Affirmation`;
-        document.getElementById("aff-variant-badge").textContent = `Variant ${(state.affVariantIdx % 5) + 1} of 5`;
-        ["en", "hi", "bn"].forEach(l => {
-          document.getElementById("aff-lang-" + l).className = l === state.affLang
-            ? "px-2.5 py-1 rounded-full bg-surface-container-highest text-primary text-[11px] font-semibold"
-            : "px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary text-[11px] font-semibold";
-        });
-        loadPassage(text, `${dayName.toUpperCase()} AFFIRMATION`, state.affLang, true);
-        window.focusTypingInput();
-      }
-
-      window.setAffirmationLang = function (lang) {
-        state.affLang = lang;
-        loadCurrentAffirmation();
-        if (lang !== "en") showToast(lang === "hi" ? "Hindi Affirmation — switch keyboard to Hindi to type" : "Bengali Affirmation — switch keyboard to Bengali to type");
-      };
-
-      window.nextAffirmationVariant = function () {
-        const key = "specs_aff_bonus_" + getLocalDateKey();
-        let used = false;
-        try { used = localStorage.getItem(key) === "1"; } catch (e) {}
-        if (used) {
-          showToast("Today's bonus switch is already used — a fresh affirmation awaits tomorrow!");
-          return;
-        }
-        try { localStorage.setItem(key, "1"); } catch (e) {}
-        state.affVariantIdx = (state.affVariantIdx + 1) % 5;
-        loadCurrentAffirmation();
-        showToast("Loaded today's bonus affirmation variant");
-      };
-
-      // 10. FREE TYPE ENGINE
-      const freeInput = document.getElementById("free-type-input");
-      function updateFreeStats() {
-        const v = freeInput.value;
-        const words = v.trim() ? v.trim().split(/\s+/).length : 0;
-        const lines = v ? v.split("\n").length : 1;
-        const wpm = state.freeElapsed > 0 && words > 0 ? Math.round(words / (state.freeElapsed / 60)) : 0;
-        document.getElementById("free-time").textContent = fmtTime(state.freeElapsed);
-        document.getElementById("free-wpm").textContent = wpm;
-        document.getElementById("free-words").textContent = words;
-        document.getElementById("free-chars").textContent = v.length;
-        document.getElementById("free-lines").textContent = lines;
-      }
-      freeInput.addEventListener("input", () => {
-        if (!state.freeStart && freeInput.value.length > 0) {
-          state.freeStart = Date.now();
-          state.freeTimer = setInterval(() => {
-            state.freeElapsed = Math.floor((Date.now() - state.freeStart) / 1000);
-            const w = freeInput.value.trim() ? freeInput.value.trim().split(/\s+/).length : 0;
-            const wpm = state.freeElapsed > 0 ? Math.round(w / (state.freeElapsed / 60)) : 0;
-            if (wpm > 0) { state.freeHistory.push(wpm); if (wpm > state.freePeak) state.freePeak = wpm; }
-            updateFreeStats();
-          }, 1000);
-        }
-        updateFreeStats();
-      });
-      window.copyFreeText = () => freeInput.value ? copySafe(freeInput.value, "Text copied") : showToast("Nothing to copy");
-      window.downloadFreeText = () => freeInput.value ? downloadTxt("specs-free-type.txt", freeInput.value) : showToast("Nothing to download");
-      window.clearFreeText = () => {
-        clearInterval(state.freeTimer);
-        state.freeStart = null; state.freeElapsed = 0; state.freeHistory = []; state.freePeak = 0;
-        freeInput.value = "";
-        updateFreeStats();
-      };
-
-      // 11. STUDENT MODE (Normal Study + Exam Paper Mode + Full Timers)
-      const stuAnswer = document.getElementById("student-answer-input");
-      const stuExamQInput = document.getElementById("stu-exam-q-input");
-
-      window.toggleStudentInfo = function (which) {
-        const el = document.getElementById(which === "exam" ? "stu-exam-info" : "stu-normal-info");
-        if (el) el.classList.toggle("hidden");
-      };
-
-      window.setStudentSubMode = function (sub) {
-        state.stuSubMode = sub;
-        const isEx = sub === "exam";
-        document.getElementById("stu-sub-normal").className = !isEx
-          ? "px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all"
-          : "px-3 py-1 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all";
-        document.getElementById("stu-sub-exam").className = isEx
-          ? "px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-semibold transition-all"
-          : "px-3 py-1 rounded-full text-on-surface-variant hover:text-primary text-xs font-semibold transition-all";
-        document.getElementById("stu-exam-actions").classList.toggle("hidden", !isEx);
-        document.getElementById("stu-exam-actions").classList.toggle("flex", isEx);
-        document.getElementById("stu-normal-qbox").classList.toggle("hidden", isEx);
-        document.getElementById("stu-exam-nav").classList.toggle("hidden", !isEx);
-        document.getElementById("stu-exam-nav").classList.toggle("flex", isEx);
-        document.getElementById("stu-exam-qbox").classList.toggle("hidden", !isEx);
-        document.getElementById("stu-exam-qbox").classList.toggle("flex", isEx);
-        if (isEx) {
-          if (!state.examItems.length) state.examItems = [{ question: "", answer: "" }];
-          selectExamQuestion(Math.min(state.examActiveIdx, state.examItems.length - 1));
-        }
-      };
-
-      window.pinStudentQuestion = function () {
-        const q = document.getElementById("student-q-input").value.trim();
-        if (!q) return showToast("Type a question first");
-        state.stuPinned = true;
-        document.getElementById("student-q-display").textContent = q;
-        document.getElementById("student-q-edit").classList.add("hidden");
-        document.getElementById("student-q-pinned").classList.remove("hidden");
-        document.getElementById("student-q-pinned").classList.add("flex");
-        stuAnswer.focus();
-      };
-
-      window.editStudentQuestion = function () {
-        state.stuPinned = false;
-        document.getElementById("student-q-pinned").classList.add("hidden");
-        document.getElementById("student-q-pinned").classList.remove("flex");
-        document.getElementById("student-q-edit").classList.remove("hidden");
-        document.getElementById("student-q-input").focus();
-      };
-
-      function updateStuTimerDisplay() {
-        const disp = document.getElementById("student-timer");
-        if (!disp) return;
-        if (state.stuPreset > 0) {
-          const rem = Math.max(0, state.stuPreset - state.stuElapsed);
-          disp.textContent = fmtTime(rem);
-          disp.classList.toggle("text-error", rem <= 300 && rem > 0);
-        } else {
-          disp.textContent = fmtTime(state.stuElapsed);
-          disp.classList.remove("text-error");
-        }
-      }
-
-      window.setStudentTimerPreset = function (val) {
-        const customWrap = document.getElementById("student-custom-wrap");
-        if (val === "custom") {
-          customWrap.classList.remove("hidden");
-          customWrap.classList.add("flex");
-          document.getElementById("student-custom-mins").focus();
-          return;
-        }
-        customWrap.classList.add("hidden");
-        customWrap.classList.remove("flex");
-        state.stuPreset = (parseInt(val, 10) || 0) * 60;
-        window.resetStuTimer(true);
-        showToast(state.stuPreset > 0 ? `Exam timer set: ${val} min` : "Stopwatch mode active");
-      };
-
-      window.applyCustomStudentMinutes = function () {
-        const mins = parseInt(document.getElementById("student-custom-mins").value, 10);
-        if (!mins || mins < 1) return showToast("Enter valid minutes (1–360)");
-        state.stuPreset = Math.min(360, mins) * 60;
-        window.resetStuTimer(true);
-        showToast(`Custom timer set: ${Math.min(360, mins)} min`);
-      };
-
-      function startStuTimer() {
-        if (state.stuRunning) return;
-        state.stuRunning = true;
-        state.stuFinished = false;
-        const btn = document.getElementById("stu-pause-btn");
-        if (btn) btn.textContent = "Pause";
-        state.stuTimer = setInterval(() => {
-          state.stuElapsed++;
-          const txt = stuAnswer.value.trim();
-          const words = txt ? txt.split(/\s+/).length : 0;
-          const wpm = state.stuElapsed > 0 ? Math.round(words / (state.stuElapsed / 60)) : 0;
-          if (wpm > 0) {
-            state.stuHistory.push(wpm);
-            if (wpm > state.stuPeak) state.stuPeak = wpm;
-          }
-          if (state.stuPreset > 0) {
-            const rem = state.stuPreset - state.stuElapsed;
-            if (rem === 300 && !state.stuWarned) {
-              state.stuWarned = true;
-              showToast("5 minutes remaining");
-            }
-            if (rem <= 0) {
-              clearInterval(state.stuTimer);
-              state.stuRunning = false;
-              state.stuFinished = true;
-              if (btn) btn.textContent = "Start";
-              const banner = document.getElementById("stu-timeup-banner");
-              banner.classList.remove("hidden");
-              banner.classList.add("flex");
-            }
-          }
-          updateStuTimerDisplay();
-        }, 1000);
-      }
-
-      window.toggleStuTimer = function () {
-        const btn = document.getElementById("stu-pause-btn");
-        if (state.stuRunning) {
-          clearInterval(state.stuTimer);
-          state.stuRunning = false;
-          if (btn) btn.textContent = "Resume";
-        } else {
-          startStuTimer();
-        }
-      };
-
-      window.resetStuTimer = function (silent) {
-        clearInterval(state.stuTimer);
-        state.stuRunning = false;
-        state.stuFinished = false;
-        state.stuWarned = false;
-        state.stuElapsed = 0;
-        state.stuHistory = [];
-        state.stuPeak = 0;
-        const btn = document.getElementById("stu-pause-btn");
-        if (btn) btn.textContent = "Start";
-        document.getElementById("stu-timeup-banner").classList.add("hidden");
-        document.getElementById("stu-timeup-banner").classList.remove("flex");
-        updateStuTimerDisplay();
-        if (!silent) showToast("Timer reset");
-      };
-
-      function updateStuStats() {
-        const v = stuAnswer.value;
-        const words = v.trim() ? v.trim().split(/\s+/).length : 0;
-        document.getElementById("student-words").textContent = words;
-        document.getElementById("student-chars").textContent = v.length;
-      }
-
-      stuAnswer.addEventListener("input", () => {
-        if (!state.stuRunning && !state.stuFinished && stuAnswer.value.length > 0) startStuTimer();
-        if (state.stuSubMode === "exam" && state.examItems[state.examActiveIdx]) {
-          state.examItems[state.examActiveIdx].answer = stuAnswer.value;
-          try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
-        }
-        updateStuStats();
-      });
-
-      stuExamQInput.addEventListener("input", () => {
-        if (state.examItems[state.examActiveIdx]) {
-          state.examItems[state.examActiveIdx].question = stuExamQInput.value;
-          refreshFullPaperPreview();
-          try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
-        }
-      });
-
-      window.openExamPaperModal = () => {
-        document.getElementById("exam-paper-modal").classList.remove("hidden");
-        document.getElementById("exam-paper-modal").classList.add("flex");
-      };
-      window.closeExamPaperModal = () => {
-        document.getElementById("exam-paper-modal").classList.add("hidden");
-        document.getElementById("exam-paper-modal").classList.remove("flex");
-      };
-
-      function parseExamQuestions(raw) {
-        const cleaned = raw.replace(/\r\n/g, "\n").trim();
-        const byPrefix = cleaned.split(/\n(?=(?:Q\s*\d+[\.\):]?|\d+[\.\)])\s+)/i).map(s => s.trim()).filter(Boolean);
-        if (byPrefix.length > 1) return byPrefix;
-        const byBlank = cleaned.split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
-        return byBlank.length ? byBlank : [cleaned];
-      }
-
-      function activateExamQuestions(qs) {
-        state.examItems = qs.map(q => ({ question: q, answer: "" }));
-        state.examActiveIdx = 0;
-        try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
-        refreshFullPaperPreview();
-        selectExamQuestion(0);
-        window.closeExamPaperModal();
-      }
-
-      function refreshFullPaperPreview() {
-        document.getElementById("stu-full-paper-box").innerHTML = state.examItems.map((item, i) =>
-          `<div><strong class="text-secondary">Q${i + 1}:</strong> ${esc(item.question || "(No question text yet)")}</div>`
-        ).join("");
-      }
-
-      function renderExamNav() {
-        const nav = document.getElementById("stu-exam-nav");
-        nav.innerHTML = state.examItems.map((_, i) => `
-          <button onclick="selectExamQuestion(${i})" type="button"
-            class="px-3 py-1 rounded-full text-xs font-semibold transition-all ${i === state.examActiveIdx ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface-variant hover:text-primary"}">Q${i + 1}</button>
-        `).join("") + `<button onclick="addExamQuestionSlot()" type="button" class="px-3 py-1 rounded-full bg-secondary-container/80 hover:bg-secondary text-on-secondary-container hover:text-on-secondary text-xs font-semibold transition-colors">+ Add Question</button>`;
-      }
-
-      window.selectExamQuestion = function (idx, focusQuestion = false) {
-        if (!state.examItems.length) state.examItems = [{ question: "", answer: "" }];
-        state.examActiveIdx = Math.max(0, Math.min(state.examItems.length - 1, idx));
-        const current = state.examItems[state.examActiveIdx];
-        document.getElementById("stu-exam-qnum").textContent = `Question ${state.examActiveIdx + 1} of ${state.examItems.length}`;
-        stuExamQInput.placeholder = `Type Question ${state.examActiveIdx + 1} here...`;
-        stuExamQInput.value = current.question || "";
-        stuAnswer.value = current.answer || "";
-        document.getElementById("stu-exam-del-btn").classList.toggle("hidden", state.examItems.length <= 1);
-        renderExamNav();
-        refreshFullPaperPreview();
-        updateStuStats();
-        if (focusQuestion) stuExamQInput.focus(); else stuAnswer.focus();
-      };
-
-      window.addExamQuestionSlot = function () {
-        state.examItems.push({ question: "", answer: "" });
-        try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
-        selectExamQuestion(state.examItems.length - 1, true);
-        showToast(`Added Question ${state.examItems.length}`);
-      };
-
-      window.deleteCurrentExamQuestion = function () {
-        if (state.examItems.length <= 1) return;
-        state.examItems.splice(state.examActiveIdx, 1);
-        try { localStorage.setItem("specs_exam_items", JSON.stringify(state.examItems)); } catch (e) {}
-        selectExamQuestion(Math.max(0, state.examActiveIdx - 1));
-        showToast("Question removed");
-      };
-
-      window.commitExamPaperPaste = function () {
-        const raw = document.getElementById("exam-paper-paste").value.trim();
-        if (!raw) return showToast("Paste questions first");
-        activateExamQuestions(parseExamQuestions(raw));
-        document.getElementById("exam-paper-paste").value = "";
-        showToast(`Loaded ${state.examItems.length} questions`);
-      };
-
-      window.toggleFullPaperPreview = () => document.getElementById("stu-full-paper-box").classList.toggle("hidden");
-
-      window.handleExamFileUpload = async function (e) {
-        const text = await extractUploadedFileText(e.target.files && e.target.files[0]);
-        if (text) {
-          document.getElementById("exam-paper-paste").value = text;
-          activateExamQuestions(parseExamQuestions(text));
-          showToast("Question paper loaded");
-        }
-      };
-
-      function buildStudentExportText() {
-        if (state.stuSubMode === "exam" && state.examItems.length) {
-          return state.examItems.map((item, i) => `Q${i + 1}: ${item.question || "(No question)"}\nAnswer:\n${item.answer || "(Unanswered)"}\n`).join("\n---\n\n");
-        }
-        const q = document.getElementById("student-q-input").value.trim();
-        return (q ? `Question:\n${q}\n\n` : "") + `Answer:\n${stuAnswer.value}`;
-      }
-      window.copyStudentAnswer = () => copySafe(buildStudentExportText(), "Copied answer sheet");
-      window.downloadStudentAnswer = () => downloadTxt("specs-student-answers.txt", buildStudentExportText());
-
-      // 12. CODE WRITER ENGINE
-      const codeInput = document.getElementById("code-writer-input");
-      const codeGutter = document.getElementById("code-gutter");
-
-      function updateCodeStats() {
-        const v = codeInput.value;
-        const lines = v ? v.split("\n").length : 1;
-        const words = v.trim() ? v.trim().split(/\s+/).length : 0;
-        const wpm = state.codeElapsed > 0 && words > 0 ? Math.round(words / (state.codeElapsed / 60)) : 0;
-        document.getElementById("code-time").textContent = fmtTime(state.codeElapsed);
-        document.getElementById("code-wpm").textContent = wpm;
-        document.getElementById("code-lines").textContent = lines;
-        document.getElementById("code-chars").textContent = v.length;
-        document.getElementById("code-words").textContent = words;
-        const nums = [];
-        for (let i = 1; i <= lines; i++) nums.push(i);
-        codeGutter.textContent = nums.join("\n");
-      }
-
-      codeInput.addEventListener("input", () => {
-        if (!state.codeStart && codeInput.value.length > 0) {
-          state.codeStart = Date.now();
-          state.codeTimer = setInterval(() => {
-            state.codeElapsed = Math.floor((Date.now() - state.codeStart) / 1000);
-            const w = codeInput.value.trim() ? codeInput.value.trim().split(/\s+/).length : 0;
-            const wpm = state.codeElapsed > 0 ? Math.round(w / (state.codeElapsed / 60)) : 0;
-            if (wpm > 0) {
-              state.codeHistory.push(wpm);
-              if (wpm > state.codePeak) state.codePeak = wpm;
-            }
-            updateCodeStats();
-          }, 1000);
-        }
-        updateCodeStats();
-      });
-
-      codeInput.addEventListener("keydown", e => {
-        if (e.key === "Tab") {
-          e.preventDefault();
-          const start = codeInput.selectionStart;
-          const end = codeInput.selectionEnd;
-          const spaces = " ".repeat(state.codeTabSpaces);
-          codeInput.value = codeInput.value.substring(0, start) + spaces + codeInput.value.substring(end);
-          codeInput.selectionStart = codeInput.selectionEnd = start + spaces.length;
-          updateCodeStats();
-        }
-      });
-
-      codeInput.addEventListener("scroll", () => {
-        codeGutter.scrollTop = codeInput.scrollTop;
-      });
-
-      window.toggleCodeTabSize = function () {
-        state.codeTabSpaces = state.codeTabSpaces === 2 ? 4 : 2;
-        document.getElementById("code-tabsize-btn").textContent = `Tab: ${state.codeTabSpaces} spaces`;
-      };
-      window.copyCodeText = () => codeInput.value ? copySafe(codeInput.value, "Code copied") : showToast("No code to copy");
-      window.downloadCodeText = () => codeInput.value ? downloadTxt(document.getElementById("code-filename").value.trim() || "code.txt", codeInput.value) : showToast("No code to download");
-      window.resetCodeWriter = () => {
-        clearInterval(state.codeTimer);
-        state.codeStart = null; state.codeElapsed = 0; state.codeHistory = []; state.codePeak = 0;
-        codeInput.value = "";
-        updateCodeStats();
-      };
-
-      // 13. UNIFIED STAT REPORT MODAL (All 4 Modes)
-      window.openStatReport = function (src) {
-        let tag = "Practice Report", wpm = 0, peak = 0, m2L = "Accuracy", m2V = "100%", m2S = "0 mistakes", m3L = "Completed", m3V = "0%", m3S = "0 chars", time = 0, hist = [];
-
-        if (src === "practice") {
-          clearInterval(state.timer);
-          wpm = calcPracticeWpm(); peak = Math.max(wpm, state.peakWpm);
-          const acc = calcPracticeAcc();
-          const errs = state.statuses.filter(s => s === "error").length;
-          const pct = Math.min(100, Math.round((state.typedIndex / (state.graphemes.length || 1)) * 100));
-          m2V = `${acc}%`; m2S = `${errs} mistakes`; m3V = `${pct}%`; m3S = `${state.typedIndex}/${state.graphemes.length} ch`;
-          time = state.elapsed; hist = state.wpmHistory;
-        } else if (src === "free") {
-          tag = "Free Type Report";
-          const v = freeInput.value;
-          const words = v.trim() ? v.trim().split(/\s+/).length : 0;
-          const lines = v ? v.split("\n").length : 1;
-          wpm = state.freeElapsed > 0 ? Math.round(words / (state.freeElapsed / 60)) : 0;
-          peak = Math.max(wpm, state.freePeak);
-          m2L = "Words"; m2V = words; m2S = `${lines} lines`; m3L = "Characters"; m3V = v.length; m3S = "Free writing";
-          time = state.freeElapsed; hist = state.freeHistory;
-        } else if (src === "student") {
-          tag = state.stuSubMode === "exam" ? "Exam Mode Report" : "Student Study Report";
-          const txt = buildStudentExportText();
-          const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-          wpm = state.stuElapsed > 0 ? Math.round(words / (state.stuElapsed / 60)) : 0;
-          peak = Math.max(wpm, state.stuPeak);
-          m2L = "Words"; m2V = words; m2S = state.stuSubMode === "exam" ? `${state.examItems.length} Qs` : "Study session";
-          m3L = "Characters"; m3V = txt.length; m3S = "Written";
-          time = state.stuElapsed; hist = state.stuHistory;
-        } else if (src === "code") {
-          tag = "Code Writer Report";
-          const v = codeInput.value;
-          const words = v.trim() ? v.trim().split(/\s+/).length : 0;
-          const lines = v ? v.split("\n").length : 1;
-          wpm = state.codeElapsed > 0 ? Math.round(words / (state.codeElapsed / 60)) : 0;
-          peak = Math.max(wpm, state.codePeak);
-          m2L = "Lines"; m2V = lines; m2S = `${words} words`; m3L = "Characters"; m3V = v.length; m3S = document.getElementById("code-filename").value;
-          time = state.codeElapsed; hist = state.codeHistory;
-        }
-
-        document.getElementById("stat-mode-tag").textContent = tag;
-        document.getElementById("rep-wpm").textContent = wpm;
-        document.getElementById("rep-peak").textContent = `Peak ${peak} WPM`;
-        document.getElementById("rep-m2-label").textContent = m2L;
-        document.getElementById("rep-m2-val").textContent = m2V;
-        document.getElementById("rep-m2-sub").textContent = m2S;
-        document.getElementById("rep-m3-label").textContent = m3L;
-        document.getElementById("rep-m3-val").textContent = m3V;
-        document.getElementById("rep-m3-sub").textContent = m3S;
-        document.getElementById("rep-time").textContent = fmtTime(time);
-
-        const pts = hist.length >= 2 ? hist : [wpm, wpm];
-        const maxV = Math.max(...pts, 20);
-        const path = "M" + pts.map((val, i) => `${((i / (pts.length - 1)) * 400).toFixed(1)},${(54 - (val / maxV) * 44).toFixed(1)}`).join(" L");
-        document.getElementById("rep-spark-line").setAttribute("d", path);
-        document.getElementById("rep-spark-area").setAttribute("d", `${path} L400,60 L0,60 Z`);
-
-        state.lastReportText = `Specs.typing (${tag}) — ${wpm} WPM | ${m2L}: ${m2V} | ${m3L}: ${m3V} | Time: ${fmtTime(time)}`;
-        document.getElementById("stat-report-modal").classList.remove("hidden");
-        document.getElementById("stat-report-modal").classList.add("flex");
-      };
-
-      window.closeStatReport = () => { document.getElementById("stat-report-modal").classList.add("hidden"); document.getElementById("stat-report-modal").classList.remove("flex"); };
-      window.copyStatReport = () => copySafe(state.lastReportText, "Stat report copied");
-
-      // 14. APPEARANCE, TYPOGRAPHY (SM–10XL) & EYE POWER
-      function buildFontScaleGrid() {
-        const grid = document.getElementById("font-scale-grid");
-        grid.innerHTML = FONT_SCALES.map((f, i) => `
-          <button id="fscale-${i}" onclick="setFontScaleIdx(${i})" type="button"
-            class="py-1.5 rounded-lg text-[11px] font-semibold transition-all ${i === state.fontScaleIdx ? "bg-surface-container-high text-primary" : "text-on-surface-variant hover:text-primary"}">${f.label}</button>
-        `).join("");
-      }
-
-      window.setFontScaleIdx = function (idx) {
-        state.fontScaleIdx = Math.max(0, Math.min(FONT_SCALES.length - 1, idx));
-        document.getElementById("font-scale-indicator").textContent = FONT_SCALES[state.fontScaleIdx].label;
-        buildFontScaleGrid();
-        applyAppearance();
-      };
-      window.stepFontScale = delta => window.setFontScaleIdx(state.fontScaleIdx + delta);
-
-      window.adjustZoom = function (delta) {
-        state.zoom = Math.min(200, Math.max(80, state.zoom + delta));
-        document.getElementById("zoom-label").textContent = `${state.zoom}%`;
-        applyAppearance();
-      };
-
-      window.setFontPalette = function (p) {
-        state.fontPalette = p;
-        document.querySelectorAll(".ink-btn").forEach(b => b.classList.remove("bg-surface-container-high"));
-        const el = document.getElementById("ink-" + p);
-        if (el) el.classList.add("bg-surface-container-high");
-        applyAppearance();
-      };
-
-      window.applyGenrePreset = function (g) {
-        state.genre = g;
-        document.querySelectorAll(".genre-btn").forEach(b => b.classList.remove("ring-2", "ring-secondary"));
-        const el = document.getElementById("preset-" + g);
-        if (el) el.classList.add("ring-2", "ring-secondary");
-        applyAppearance();
-      };
-
-      window.setCanvasSurface = function (s) { state.canvasSurface = s; applyAppearance(); };
-
-      window.setAspectRatio = function (r) {
-        state.aspectRatio = r;
-        document.querySelectorAll(".ratio-btn").forEach(b => {
-          b.className = b.dataset.r === r
-            ? "ratio-btn py-2 rounded-xl bg-surface-container-high text-primary text-[11px] font-semibold"
-            : "ratio-btn py-2 rounded-xl bg-surface-container text-on-surface-variant text-[11px] font-semibold";
-        });
-        applyAppearance();
-      };
-
-      function applyAppearance() {
-        const card = document.getElementById("manuscript-canvas-card");
-        const stream = document.getElementById("character-rendering-stream");
-        const g1 = document.getElementById("canvas-glow-1");
-        const g2 = document.getElementById("canvas-glow-2");
-
-        const ratios = { fluid: "max-w-[96ch] min-h-[58vh]", "16-9": "max-w-[900px] aspect-video", "9-16": "max-w-[400px] aspect-[9/16]", "1-1": "max-w-[540px] aspect-square" };
-        card.className = `relative w-full ${ratios[state.aspectRatio] || ratios.fluid} rounded-2xl border border-outline-variant/25 p-5 sm:p-8 shadow-2xl flex flex-col justify-between overflow-hidden transition-all duration-300`;
-
-        const surfaces = { default: "var(--canvas-bg)", pastel: "#222634", emerald: "#0c1d1a", gradient: "linear-gradient(135deg,#121622 0%,#1e192b 100%)" };
-        card.style.background = surfaces[state.canvasSurface] || "var(--canvas-bg)";
-
-        const glows = {
-          none: ["rgba(255,181,154,0.08)", "rgba(111,251,190,0.08)"],
-          horror: ["rgba(185,28,28,0.28)", "rgba(88,28,135,0.2)"],
-          mystery: ["rgba(217,119,6,0.22)", "rgba(120,113,108,0.22)"],
-          jolly: ["rgba(251,191,36,0.24)", "rgba(52,211,153,0.2)"],
-          romantic: ["rgba(244,114,182,0.24)", "rgba(192,132,252,0.22)"]
-        };
-        const cg = glows[state.genre] || glows.none;
-        g1.style.backgroundColor = cg[0];
-        g2.style.backgroundColor = cg[1];
-
-        const baseRem = FONT_SCALES[state.fontScaleIdx].rem;
-        const finalRem = (baseRem * (state.zoom / 100) * (state.eyePowerActive ? state.eyeMag : 1)).toFixed(2);
-        const inks = { auto: "var(--canvas-ink)", amber: "#fbbf24", cyan: "#5eead4", rose: "#fb7185", charcoal: "#1e293b" };
-        const ink = inks[state.fontPalette] || "var(--canvas-ink)";
-
-        const fontCls = state.lang === "hi" ? "font-hindi" : state.lang === "bn" ? "font-bengali" : "font-mono";
-        const lh = state.lang !== "en" ? "1.9" : (state.eyePowerActive ? "1.9" : "1.65");
-
-        stream.className = `${fontCls} select-none`;
-        stream.style.fontSize = `${finalRem}rem`;
-        stream.style.lineHeight = lh;
-        stream.style.color = ink;
-
-        const cappedRem = Math.min(parseFloat(finalRem), 6.5);
-        freeInput.style.fontSize = `${cappedRem}rem`;
-        freeInput.style.color = ink;
-        stuAnswer.style.fontSize = `${cappedRem}rem`;
-        stuAnswer.style.setProperty("color", ink, "important");
-        const stuQInput = document.getElementById("student-q-input");
-        const stuQDisp = document.getElementById("student-q-display");
-        if (stuQInput) stuQInput.style.setProperty("color", ink, "important");
-        if (stuExamQInput) stuExamQInput.style.setProperty("color", ink, "important");
-        if (stuQDisp) stuQDisp.style.color = ink;
-        codeInput.style.fontSize = `${Math.min(cappedRem, 3.5)}rem`;
-        codeGutter.style.fontSize = `${Math.min(cappedRem, 3.5)}rem`;
-        codeInput.style.lineHeight = "1.6";
-        codeGutter.style.lineHeight = "1.6";
-        codeInput.style.color = ink;
-      }
-
-      // Eye Power Modal
-      window.openEyePowerModal = () => { document.getElementById("eye-power-modal").classList.remove("hidden"); document.getElementById("eye-power-modal").classList.add("flex"); };
-      window.closeEyePowerModal = () => { document.getElementById("eye-power-modal").classList.add("hidden"); document.getElementById("eye-power-modal").classList.remove("flex"); };
-
-      window.applyEyePowerInput = function () {
-        const v = parseFloat(document.getElementById("eye-power-input").value);
-        if (Number.isNaN(v)) return showToast("Enter a valid number like -7");
-        state.eyePowerVal = v;
-        if (v >= 0) return window.resetEyePower();
-        state.eyePowerActive = true;
-        const a = Math.abs(v);
-        state.eyeMag = a < 4 ? 1.5 : a < 7 ? 2.25 : a < 10 ? 3.5 : 5.0;
-        if (a >= 7) { state.uiBoost = true; document.getElementById("eye-ui-boost").checked = true; }
-        syncEyePowerUI();
-        showToast(`Eye Power ${v}D calibrated`);
-      };
-
-      window.setEyeMagnification = function (v) {
-        state.eyeMag = Math.max(1, Math.min(10, parseFloat(v) || 1));
-        state.eyePowerActive = state.eyeMag > 1 || state.eyePowerVal < 0;
-        syncEyePowerUI();
-      };
-
-      window.toggleUiBoost = function (on) {
-        state.uiBoost = on;
-        document.documentElement.style.fontSize = on ? "19.5px" : "16px";
-      };
-
-      window.resetEyePower = function () {
-        state.eyePowerActive = false; state.eyePowerVal = 0; state.eyeMag = 1; state.uiBoost = false;
-        document.getElementById("eye-power-input").value = "";
-        document.getElementById("eye-ui-boost").checked = false;
-        document.documentElement.style.fontSize = "16px";
-        syncEyePowerUI();
-      };
-
-      function syncEyePowerUI() {
-        document.body.classList.toggle("eye-power-active", state.eyePowerActive);
-        document.getElementById("eye-mag-slider").value = state.eyeMag;
-        document.getElementById("eye-mag-label").textContent = `${state.eyeMag.toFixed(state.eyeMag % 1 === 0 ? 1 : 2)}x`;
-        document.getElementById("header-eye-label").textContent = state.eyePowerActive ? (state.eyePowerVal < 0 ? `${state.eyePowerVal}D` : `${state.eyeMag}x`) : "Eye Power";
-        document.documentElement.style.fontSize = state.uiBoost ? "19.5px" : "16px";
-        applyAppearance();
-        renderStream();
-      }
-
-      // 15. CUSTOMIZE DRAWER & STEALTH VIEW
-      window.openCustomizeDrawer = function (section) {
-        document.getElementById("customize-drawer").classList.remove("translate-x-full");
-        document.getElementById("drawer-backdrop").classList.remove("hidden");
-        if (section === "audio") document.getElementById("drawer-section-audio").scrollIntoView({ behavior: "smooth" });
-      };
-      window.closeCustomizeDrawer = function () {
-        document.getElementById("customize-drawer").classList.add("translate-x-full");
-        document.getElementById("drawer-backdrop").classList.add("hidden");
-      };
-
-      window.toggleStealthMode = function () {
-        state.isStealth = !state.isStealth;
-        ["app-header", "top-mode-bar", "app-footer"].forEach(id => document.getElementById(id).classList.toggle("hidden", state.isStealth));
-        document.getElementById("exit-stealth-btn").classList.toggle("hidden", !state.isStealth);
-        document.getElementById("exit-stealth-btn").classList.toggle("flex", state.isStealth);
-      };
-
-      window.toggleFullscreen = function () {
-        if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(() => {}); document.getElementById("fullscreen-icon").textContent = "fullscreen_exit"; }
-        else { document.exitFullscreen().catch(() => {}); document.getElementById("fullscreen-icon").textContent = "fullscreen"; }
-      };
-
-      // 16. LOAD TEXT MODAL & FILE EXTRACTION
-      window.openIngestionModal = () => { document.getElementById("ingestion-modal").classList.remove("hidden"); document.getElementById("ingestion-modal").classList.add("flex"); };
-      window.closeIngestionModal = () => { document.getElementById("ingestion-modal").classList.add("hidden"); document.getElementById("ingestion-modal").classList.remove("flex"); };
-
-      window.loadClassic = key => {
-        const c = CLASSICS[key];
-        if (c) loadPassage(c.text, c.title, c.lang, false);
-      };
-
-      window.renderDykList = function (lang) {
-        ["en", "hi", "bn"].forEach(l => {
-          document.getElementById("dyk-tab-" + l).className = l === lang
-            ? "px-2.5 py-0.5 rounded-full bg-surface-container-highest text-primary text-[11px] font-semibold"
-            : "px-2.5 py-0.5 rounded-full text-on-surface-variant text-[11px] font-semibold";
-        });
-        document.getElementById("dyk-list").innerHTML = DYK[lang].map((item, i) => `
-          <button onclick="loadDyk('${lang}', ${i}); closeIngestionModal();" type="button"
-            class="p-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/20 text-left text-xs font-medium text-primary truncate">${esc(item.title)}</button>
-        `).join("");
-      };
-
-      window.loadDyk = (lang, i) => {
-        const item = DYK[lang][i];
-        if (item) loadPassage(item.text, `DID YOU KNOW? — ${item.title.toUpperCase()}`, lang, false);
-      };
-
-      window.commitCustomText = function () {
-        const v = document.getElementById("custom-text-input").value.trim();
-        if (!v) return showToast("Paste some text first");
-        const lang = detectScript(v);
-        loadPassage(v, "CUSTOM TEXT", lang, false);
-        window.closeIngestionModal();
-        if (lang !== "en") showToast(lang === "hi" ? "Hindi detected — switch your keyboard to Hindi" : "Bengali detected — switch your keyboard to Bengali");
-      };
-
-      async function extractUploadedFileText(file) {
-        if (!file) return "";
-        try {
-          const ext = file.name.split(".").pop().toLowerCase();
-          if (ext === "txt") return (await file.text()).trim();
-          if (ext === "docx" && typeof mammoth !== "undefined") {
-            return (await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value.trim();
-          }
-          if (ext === "pdf" && typeof pdfjsLib !== "undefined") {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-            const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-            const pages = [];
-            for (let p = 1; p <= pdf.numPages; p++) {
-              const content = await (await pdf.getPage(p)).getTextContent();
-              pages.push(content.items.map(i => i.str).join(" "));
-            }
-            return pages.join("\n").trim();
-          }
-          showToast("Unsupported format");
-        } catch (err) { showToast("Could not read file"); }
-        return "";
-      }
-
-      window.handleTextFileUpload = async function (e) {
-        const file = e.target.files && e.target.files[0];
-        const text = await extractUploadedFileText(file);
-        if (text) {
-          const lang = detectScript(text);
-          loadPassage(text, file.name.toUpperCase(), lang, false);
-          window.closeIngestionModal();
-          showToast(`Loaded ${file.name}`);
-        }
-      };
-
-      // 17. AUDIO ENGINE (Soft Rain + Local Loop + Spotify + Radio Browser)
-      function startRain() {
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!state.ambientCtx) {
-            state.ambientCtx = new AC();
-            const len = 2 * state.ambientCtx.sampleRate;
-            const buf = state.ambientCtx.createBuffer(1, len, state.ambientCtx.sampleRate);
-            const out = buf.getChannelData(0);
-            let last = 0;
-            for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; out[i] = last * 0.25; }
-            const src = state.ambientCtx.createBufferSource();
-            src.buffer = buf; src.loop = true;
-            const flt = state.ambientCtx.createBiquadFilter();
-            flt.type = "lowpass"; flt.frequency.value = 480;
-            state.ambientGain = state.ambientCtx.createGain();
-            state.ambientGain.gain.value = 0.35;
-            src.connect(flt); flt.connect(state.ambientGain); state.ambientGain.connect(state.ambientCtx.destination);
-            src.start(0);
-          } else if (state.ambientCtx.state === "suspended") state.ambientCtx.resume();
-        } catch (e) {}
-      }
-
-      window.toggleMasterAudio = function (on) {
-        state.audioMasterOn = on;
-        document.getElementById("audio-module-body").classList.toggle("opacity-40", !on);
-        document.getElementById("audio-module-body").classList.toggle("pointer-events-none", !on);
-        if (!on) { if (state.audioPlaying) window.toggleAudioPlayback(); if (state.radioPlaying) window.stopRadioPlayback(); }
-      };
-
-      window.toggleAudioPlayback = function () {
-        const p = document.getElementById("local-audio-player");
-        state.audioPlaying = !state.audioPlaying;
-        if (state.audioPlaying) {
-          if (state.radioPlaying) window.stopRadioPlayback();
-          if (state.hasCustomAudio) p.play().catch(() => {}); else startRain();
-          document.getElementById("play-pause-icon").textContent = "pause";
-          document.getElementById("visualizer-bars").classList.add("eq-playing");
-          document.getElementById("track-sub-label").textContent = "Playing • Loop";
-        } else {
-          p.pause();
-          if (state.ambientCtx && state.ambientCtx.state === "running") state.ambientCtx.suspend();
-          document.getElementById("play-pause-icon").textContent = "play_arrow";
-          document.getElementById("visualizer-bars").classList.remove("eq-playing");
-          document.getElementById("track-sub-label").textContent = "Paused";
-        }
-        updateAudioDot();
-      };
-
-      window.handleAudioUpload = function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        if (state.ambientCtx && state.ambientCtx.state === "running") state.ambientCtx.suspend();
-        const p = document.getElementById("local-audio-player");
-        p.src = URL.createObjectURL(f);
-        state.hasCustomAudio = true;
-        document.getElementById("track-name-label").textContent = f.name;
-        if (!state.audioPlaying) window.toggleAudioPlayback(); else p.play().catch(() => {});
-      };
-
-      window.updateAudioVolume = val => {
-        document.getElementById("volume-indicator").textContent = `${val}%`;
-        document.getElementById("local-audio-player").volume = val / 100;
-        if (state.ambientGain) state.ambientGain.gain.value = (val / 100) * 0.5;
-      };
-
-      window.switchAudioTab = tab => {
-        const loc = tab === "local";
-        document.getElementById("audio-panel-local").classList.toggle("hidden", !loc);
-        document.getElementById("audio-panel-local").classList.toggle("flex", loc);
-        document.getElementById("audio-panel-external").classList.toggle("hidden", loc);
-        document.getElementById("audio-panel-external").classList.toggle("flex", !loc);
-        document.getElementById("tab-local-audio").className = loc ? "py-1.5 rounded-lg bg-surface-container-high text-primary text-xs font-medium" : "py-1.5 rounded-lg text-on-surface-variant text-xs font-medium";
-        document.getElementById("tab-external-stream").className = !loc ? "py-1.5 rounded-lg bg-surface-container-high text-primary text-xs font-medium" : "py-1.5 rounded-lg text-on-surface-variant text-xs font-medium";
-      };
-
-      window.setExternalPlatform = plat => {
-        const sp = plat === "spotify";
-        document.getElementById("ext-panel-spotify").classList.toggle("hidden", !sp);
-        document.getElementById("ext-panel-spotify").classList.toggle("flex", sp);
-        document.getElementById("ext-panel-radio").classList.toggle("hidden", sp);
-        document.getElementById("ext-panel-radio").classList.toggle("flex", !sp);
-        document.getElementById("btn-stream-spotify").className = sp ? "py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold" : "py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold";
-        document.getElementById("btn-stream-radio").className = !sp ? "py-1.5 rounded-lg bg-surface-container-high text-primary text-[11px] font-semibold" : "py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-[11px] font-semibold";
-      };
-
-      window.loadExternalStream = function () {
-        const u = document.getElementById("stream-url-field").value.trim();
-        const m = u.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
-        if (!m) return showToast("Paste a valid Spotify link");
-        document.getElementById("embed-player-container").innerHTML = `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-        showToast("Spotify updated");
-      };
-
-      window.quickSearchRadio = tag => { document.getElementById("radio-search-field").value = tag; window.searchRadioStations(tag); };
-
-      window.searchRadioStations = async function (override) {
-        const q = (typeof override === "string" ? override : document.getElementById("radio-search-field").value).trim();
-        if (!q) return;
-        const listEl = document.getElementById("radio-results-list");
-        listEl.innerHTML = `<div class="p-3 text-center text-xs text-outline">Searching "${esc(q)}"...</div>`;
-        for (const base of RADIO_MIRRORS) {
-          try {
-            const res = await fetch(`${base}/json/stations/search?tag=${encodeURIComponent(q)}&hidebroken=true&order=clickcount&reverse=true&limit=18`);
-            if (!res.ok) continue;
-            const data = await res.json();
-            state.radioResults = data.filter(s => (s.url_resolved || "").startsWith("https://") && !/\.m3u8?|\.pls/i.test(s.url_resolved)).slice(0, 10);
-            listEl.innerHTML = state.radioResults.length
-              ? state.radioResults.map((s, i) => `<button onclick="playRadioStation(${i})" type="button" class="w-full px-3 py-2 flex items-center justify-between text-left hover:bg-surface-container text-xs text-on-surface"><span class="truncate">${esc(s.name)}</span><span class="material-symbols-outlined text-[16px] text-outline shrink-0">play_circle</span></button>`).join("")
-              : `<div class="p-3 text-center text-xs text-outline">No stations found.</div>`;
-            return;
-          } catch (e) {}
-        }
-        listEl.innerHTML = `<div class="p-3 text-center text-xs text-error">Radio directory unreachable.</div>`;
-      };
-
-      window.playRadioStation = function (i) {
-        const st = state.radioResults[i];
-        const rp = document.getElementById("radio-audio-player");
-        if (!st) return;
-        if (state.audioPlaying) window.toggleAudioPlayback();
-        state.activeRadioIdx = i; state.radioPlaying = true;
-        document.getElementById("radio-now-playing").classList.remove("hidden");
-        document.getElementById("radio-now-playing").classList.add("flex");
-        document.getElementById("radio-station-title").textContent = st.name;
-        document.getElementById("radio-station-meta").textContent = "Live";
-        document.getElementById("radio-play-icon").textContent = "pause";
-        rp.src = st.url_resolved;
-        rp.play().catch(() => showToast("Station offline — try another"));
-        updateAudioDot();
-      };
-
-      window.toggleRadioPlayback = function () {
-        const rp = document.getElementById("radio-audio-player");
-        if (!rp.src) return;
-        if (state.radioPlaying) { rp.pause(); state.radioPlaying = false; document.getElementById("radio-play-icon").textContent = "play_arrow"; }
-        else { rp.play().catch(() => {}); state.radioPlaying = true; document.getElementById("radio-play-icon").textContent = "pause"; }
-        updateAudioDot();
-      };
-
-      window.stopRadioPlayback = function () {
-        const rp = document.getElementById("radio-audio-player");
-        rp.pause(); rp.removeAttribute("src"); rp.load();
-        state.radioPlaying = false;
-        document.getElementById("radio-now-playing").classList.add("hidden");
-        updateAudioDot();
-      };
-
-      window.updateRadioVolume = val => {
-        document.getElementById("radio-volume-indicator").textContent = `${val}%`;
-        document.getElementById("radio-audio-player").volume = val / 100;
-      };
-
-      // 18. COMMENTS & ABOUT MODALS
-      window.openCommentsModal = function () {
-        document.getElementById("comments-modal").classList.remove("hidden");
-        document.getElementById("comments-modal").classList.add("flex");
-        loadComments();
-      };
-      window.closeCommentsModal = () => { document.getElementById("comments-modal").classList.add("hidden"); document.getElementById("comments-modal").classList.remove("flex"); };
-
-      async function loadComments() {
-        const el = document.getElementById("gb-comments-list");
-        try {
-          const res = await fetch(COMMENTS_API_URL, { redirect: "follow" });
-          const data = await res.json();
-          const items = Array.isArray(data.comments) ? data.comments : [];
-          el.innerHTML = items.length ? items.map(c => `<div class="p-3"><div class="flex justify-between text-xs"><strong class="text-primary">${esc(c.name || "Anonymous")}</strong><span class="text-[10px] text-outline">${esc(c.date || "")}</span></div><p class="text-xs text-on-surface-variant mt-1">${esc(c.message || "")}</p></div>`).join("") : `<div class="p-4 text-center text-xs text-outline">No comments yet.</div>`;
-        } catch (e) { el.innerHTML = `<div class="p-4 text-center text-xs text-error">Could not load comments.</div>`; }
-      }
-
-      window.submitGuestbookComment = async function (e) {
-        e.preventDefault();
-        const btn = document.getElementById("gb-submit-btn");
-        const msg = document.getElementById("gb-message").value.trim();
-        if (!msg) return;
-        btn.disabled = true; btn.textContent = "Sending...";
-        try {
-          await fetch(COMMENTS_API_URL, {
-            method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ name: document.getElementById("gb-name").value.trim() || "Anonymous", message: msg, website: document.getElementById("gb-website").value })
-          });
-          document.getElementById("gb-name").value = "";
-          document.getElementById("gb-message").value = "";
-          document.getElementById("gb-status").textContent = "Sent! It will appear after review.";
-        } catch (err) { document.getElementById("gb-status").textContent = "Could not send right now."; }
-        finally { btn.disabled = false; btn.textContent = "Post Comment"; }
-      };
-
-      window.openAboutModal = () => { document.getElementById("about-modal").classList.remove("hidden"); document.getElementById("about-modal").classList.add("flex"); };
-      window.closeAboutModal = () => { document.getElementById("about-modal").classList.add("hidden"); document.getElementById("about-modal").classList.remove("flex"); };
-
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape") {
-          window.closeCustomizeDrawer(); window.closeEyePowerModal(); window.closeIngestionModal();
-          window.closeExamPaperModal(); window.closeStatReport(); window.closeCommentsModal(); window.closeAboutModal();
-          if (state.isStealth) window.toggleStealthMode();
-        }
-      });
-
-      // 19. BOOT
-      buildFontScaleGrid();
-      renderPastelSwatches();
-      window.renderDykList("en");
-      const savedPastel = (() => { try { return localStorage.getItem("specs_pastel_pref"); } catch (e) { return null; } })();
-      if (savedPastel) state.pastelId = savedPastel;
-      const savedTheme = (() => { try { return localStorage.getItem("specs_theme_pref"); } catch (e) { return null; } })();
-      window.setPageTheme(savedTheme || "dark", true);
-      const hasChosen = (() => { try { return localStorage.getItem("specs_theme_chosen") === "1"; } catch (e) { return true; } })();
-      if (!hasChosen) {
-        document.getElementById("first-visit-modal").classList.remove("hidden");
-        document.getElementById("first-visit-modal").classList.add("flex");
-      }
-      const touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
-      window.setDeviceMode(touch && window.innerWidth < 768 ? "mobile" : (touch && window.innerWidth <= 1180 ? "tab" : "pc"), true);
-      try {
-        const savedExam = localStorage.getItem("specs_exam_items");
-        if (savedExam) {
-          const parsed = JSON.parse(savedExam);
-          if (Array.isArray(parsed) && parsed.length) state.examItems = parsed;
-        }
-      } catch (e) {}
-      updateStuTimerDisplay();
-      updateCodeStats();
-      loadPassage(CLASSICS.poe.text, CLASSICS.poe.title, "en", false);
-    })();
-  </script>
+  <!-- Application Data & Logic -->
+  <script src="./content.js"></script>
+  <script src="./app.js"></script>
 
   <!-- Service Worker Registration -->
   <script>
