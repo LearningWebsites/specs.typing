@@ -1,25 +1,33 @@
 {
-  "name": "Specs.typing",
+  "id": "./",
+  "name": "Specs.typing — Calm Big-Font Typing Space",
   "short_name": "Specs.typing",
-  "description": "A calm, readymade big-font typing website built for spectacle wearers.",
-  "start_url": "./index.html",
+  "description": "A calm, ad-free large-print typing space built by Anamika Mukherji for spectacle wearers, students, daily affirmations, and code practice.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#10141a",
-  "theme_color": "#10141a",
+  "background_color": "#1f222a",
+  "theme_color": "#1f222a",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
