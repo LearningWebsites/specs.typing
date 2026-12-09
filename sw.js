@@ -1,115 +1,120 @@
-/* ==========================================================================
-   Specs.typing — Service Worker (Single-File App + Safe Offline Caching)
-   ========================================================================== */
+/* =========================================================================
+   SPECS.TYPING — SERVICE WORKER (GitHub Pages PWA)
+   Bump CACHE_NAME (e.g. v3, v4) whenever you push major file updates.
+   ========================================================================= */
+const CACHE_NAME = "specs-typing-v2";
 
-const CACHE_NAME = "specs-typing-v1";
-
-// Required core files (install fails only if index.html cannot be fetched)
 const CORE_ASSETS = [
   "./",
-  "./index.html"
-];
-
-// Optional local assets (cached safely so a missing/renamed image never breaks SW install)
-const OPTIONAL_LOCAL_ASSETS = [
+  "./index.html",
+  "./style.css",
+  "./content.js",
+  "./app.js",
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png",
+  "./icon-512.png"
+];
+
+// Cached opportunistically so a missing photo never blocks install
+const OPTIONAL_ASSETS = [
   "./creator.jpg"
 ];
 
-// External hosts cached for fast/offline font, styling & document-parser loading
-const CACHEABLE_CDN_HOSTS = [
-  "cdn.tailwindcss.com",
-  "fonts.googleapis.com",
-  "fonts.gstatic.com",
-  "cdnjs.cloudflare.com"
-];
-
-// Live APIs & streams that must ALWAYS go straight to the network
-const NETWORK_ONLY_HOSTS = [
-  "script.google.com",
-  "script.googleusercontent.com",
-  "open.spotify.com"
-];
-
+// 1. INSTALL — Precache core files fresh from network & activate immediately
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
-      await Promise.allSettled(
-        OPTIONAL_LOCAL_ASSETS.map((asset) => cache.add(asset))
+      await Promise.all(
+        CORE_ASSETS.map(async (url) => {
+          const response = await fetch(new Request(url, { cache: "reload" }));
+          if (response.ok) {
+            await cache.put(url, response);
+          }
+        })
       );
-    })
+
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (url) => {
+          const response = await fetch(new Request(url, { cache: "reload" }));
+          if (response.ok) {
+            await cache.put(url, response);
+          }
+        })
+      );
+    }).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
+// 2. ACTIVATE — Remove all older Specs.typing caches & take control cleanly
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((oldKey) => caches.delete(oldKey))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
+// 3. FETCH — Smart strategy split for GitHub Pages static files
 self.addEventListener("fetch", (event) => {
   const { request } = event;
 
-  // Never intercept POST requests (e.g., Guestbook comment submissions)
+  // Skip POST/PUT requests (such as Google Sheets comment submissions)
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
 
-  // Bypass live audio streams, Radio Browser API, Spotify, and Google Apps Script comments
-  if (
-    request.destination === "audio" ||
-    url.hostname.includes("radio-browser.info") ||
-    NETWORK_ONLY_HOSTS.some((host) => url.hostname.includes(host))
-  ) {
+  // Skip cross-origin traffic (Radio Browser streams, Spotify, Comments API, CDNs)
+  if (url.origin !== self.location.origin) return;
+
+  // Cache-First for static images & icons (rarely change)
+  if (/\.(png|jpg|jpeg|webp|svg|ico)$/i.test(url.pathname)) {
+    event.respondWith(cacheFirst(request));
     return;
   }
 
-  // 1. Page Navigations: Network-first so updates to index.html appear right away, with offline fallback
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match("./index.html"))
-    );
-    return;
-  }
-
-  // 2. Same-origin files & approved CDNs (Tailwind, Google Fonts, Material Symbols, Mammoth, PDF.js)
-  const isSameOrigin = url.origin === self.location.origin;
-  const isCacheableCdn = CACHEABLE_CDN_HOSTS.some((host) => url.hostname.includes(host));
-
-  if (isSameOrigin || isCacheableCdn) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        const networkFetch = fetch(request)
-          .then((response) => {
-            if (response && (response.status === 200 || response.type === "opaque")) {
-              const copy = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-            }
-            return response;
-          })
-          .catch(() => cached);
-
-        return cached || networkFetch;
-      })
-    );
-  }
+  // Network-First for HTML, CSS, JS & manifest (fresh updates when online, offline fallback)
+  event.respondWith(networkFirst(request));
 });
+
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch (err) {
+    return Response.error();
+  }
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse.ok) {
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch (err) {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    if (request.mode === "navigate") {
+      const fallback = await cache.match("./index.html");
+      if (fallback) return fallback;
+    }
+
+    return Response.error();
+  }
+}
